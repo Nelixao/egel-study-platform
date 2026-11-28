@@ -3,7 +3,7 @@
 
 :root {
   color-scheme: dark;
-  --background: #172337;
+  --background: #171c26;
   --foreground: #e2e8f0;
   --accent-primary-start: #6366f1;
   --accent-primary-end: #8b5cf6;
@@ -27,7 +27,7 @@ body {
 
 body.focus-mode-active {
   overflow: hidden;
-  background: #172337;
+  background: var(--background);
 }
 
 body.focus-mode-active > nav,
@@ -36,7 +36,7 @@ body.focus-mode-active > footer {
 }
 
 body.reading-mode-active {
-  background: #1b2b42;
+  background: #292621;
 }
 
 body.reading-mode-active > nav,
@@ -47,8 +47,8 @@ body.reading-mode-active > div.cookie-banner {
 
 .reading-page {
   background:
-    radial-gradient(ellipse 75% 40% at 50% 0%, rgba(96, 165, 250, 0.08), transparent 70%),
-    linear-gradient(180deg, #1b2b42 0%, #172337 100%);
+    radial-gradient(ellipse 75% 40% at 50% 0%, rgba(190, 166, 120, 0.09), transparent 70%),
+    linear-gradient(180deg, #292621 0%, #211f1c 100%);
 }
 
 .reading-content {
@@ -90,7 +90,7 @@ html {
 }
 
 .glass-nav {
-  background: rgba(23, 35, 55, 0.82);
+  background: rgba(23, 28, 38, 0.84);
   backdrop-filter: saturate(160%) blur(24px);
   -webkit-backdrop-filter: saturate(160%) blur(24px);
   border-bottom: 1px solid rgba(148, 163, 184, 0.14);
@@ -98,7 +98,7 @@ html {
 }
 
 .glass-nav-scrolled {
-  background: rgba(23, 35, 55, 0.96);
+  background: rgba(23, 28, 38, 0.96);
   border-bottom-color: rgba(148, 163, 184, 0.18);
   box-shadow: 0 8px 28px -18px rgba(0, 0, 0, 0.8);
 }
@@ -122,7 +122,7 @@ html {
     radial-gradient(ellipse 78% 48% at 8% 0%, rgba(59, 130, 246, 0.12), transparent 70%),
     radial-gradient(ellipse 62% 45% at 96% 12%, rgba(139, 92, 246, 0.1), transparent 72%),
     radial-gradient(ellipse 60% 40% at 68% 100%, rgba(16, 185, 129, 0.045), transparent 72%),
-    #172337;
+    #171c26;
   min-height: 100vh;
 }
 
@@ -299,7 +299,7 @@ html {
     radial-gradient(ellipse 80% 60% at 15% 10%, rgba(59, 130, 246, 0.1) 0%, transparent 55%),
     radial-gradient(ellipse 70% 50% at 85% 20%, rgba(139, 92, 246, 0.09) 0%, transparent 55%),
     radial-gradient(ellipse 60% 50% at 50% 95%, rgba(16, 185, 129, 0.04) 0%, transparent 60%),
-    linear-gradient(180deg, #172337 0%, #1b2b42 100%);
+    linear-gradient(180deg, #171c26 0%, #202938 100%);
   background-attachment: fixed;
   min-height: 100vh;
 }

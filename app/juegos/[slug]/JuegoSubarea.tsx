@@ -181,7 +181,7 @@ function JuegoVerdaderoFalso({ preguntas, slug }: { preguntas: PreguntaJuego[]; 
           <p className="text-xs font-medium text-slate-500">La respuesta correcta es:</p>
           <p className="mt-2 text-lg font-semibold leading-snug text-white">{pregunta.opcionAfirmada}</p>
         </div>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {[true, false].map((valor) => (
             <button key={String(valor)} type="button" disabled={respuesta !== null} onClick={() => responder(valor)} className={`min-h-[76px] rounded-2xl border text-lg font-bold transition-[transform,border-color,background-color,color] duration-150 active:scale-[0.98] disabled:cursor-default focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 ${estiloOpcion(valor)}`}>
               {valor ? 'Verdadero' : 'Falso'}

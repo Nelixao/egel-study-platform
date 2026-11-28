@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
+import { auth } from '@/auth';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import CookieBanner from '@/components/CookieBanner';
@@ -28,15 +29,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const session = await auth();
+
   return (
     <html lang="es">
       <body className={`${inter.className} bg-ios-canvas min-h-screen flex flex-col overflow-x-hidden`}>
-        <Navbar />
+        <Navbar isAuthenticated={Boolean(session?.user)} />
         <div className="flex-1">{children}</div>
         <Footer />
         <CookieBanner />

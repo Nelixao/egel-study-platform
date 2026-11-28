@@ -85,14 +85,14 @@ const componentesMarkdown: Components = {
   ),
   li: ({ children }) => (
     <li
-      className="rounded-2xl border border-white/10 bg-slate-800/65 px-5 py-4 text-lg leading-relaxed text-slate-200 shadow-[0_8px_24px_-18px_rgba(0,0,0,0.8)] marker:text-cyan-300"
+      className="rounded-2xl border border-white/10 bg-[#332f28]/80 px-5 py-4 text-lg leading-loose text-slate-200 shadow-[0_8px_24px_-18px_rgba(0,0,0,0.8)] marker:text-cyan-300"
     >
       {children}
     </li>
   ),
   blockquote: ({ children }) => (
     <blockquote
-      className="my-7 rounded-2xl border border-cyan-300/20 border-l-4 border-l-cyan-300/70 bg-cyan-300/[0.07] px-5 py-4 text-lg leading-relaxed text-slate-200 [&>p]:my-1"
+      className="my-7 rounded-2xl border border-amber-200/10 border-l-4 border-l-amber-200/40 bg-[#332f28]/70 px-5 py-4 text-lg leading-loose text-slate-200 [&>p]:my-1"
     >
       {children}
     </blockquote>
@@ -114,11 +114,30 @@ export default function LectorLeccion({
   const router = useRouter();
   const articleRef = useRef<HTMLElement>(null);
   const [modoLectura, setModoLectura] = useState(false);
+  const [preferirModoLectura, setPreferirModoLectura] = useState(false);
   const [errorProgreso, setErrorProgreso] = useState<string | null>(null);
   const [progresoLectura, setProgresoLectura] = useState(0);
   const [iniciandoPractica, setIniciandoPractica] = useState(false);
   const lecturaCompletada = progresoLectura >= 100;
   const rutaIndice = `/subarea/${encodeURIComponent(slug)}`;
+
+  useEffect(() => {
+    const frameId = window.requestAnimationFrame(() => {
+      try {
+        const preferencia = window.localStorage.getItem('modo-lectura-preferido');
+        if (preferencia === 'true') {
+          setPreferirModoLectura(true);
+          setModoLectura(true);
+        }
+      } catch {
+        setErrorProgreso(
+          'No pudimos leer tu preferencia de modo lectura desde este navegador.'
+        );
+      }
+    });
+
+    return () => window.cancelAnimationFrame(frameId);
+  }, []);
 
   useEffect(() => {
     let frameId: number | null = null;
@@ -178,6 +197,24 @@ export default function LectorLeccion({
     };
   }, [modoLectura]);
 
+  function alternarPreferenciaModoLectura() {
+    const siguientePreferencia = !preferirModoLectura;
+    try {
+      window.localStorage.setItem(
+        'modo-lectura-preferido',
+        String(siguientePreferencia)
+      );
+    } catch {
+      setErrorProgreso(
+        'No pudimos guardar tu preferencia de modo lectura en este navegador.'
+      );
+      return;
+    }
+
+    setPreferirModoLectura(siguientePreferencia);
+    if (siguientePreferencia) setModoLectura(true);
+  }
+
   function marcarComoLeida() {
     try {
       marcarLeccionLeida(slug, leccionId);
@@ -212,7 +249,7 @@ export default function LectorLeccion({
   return (
     <main className="reading-page min-h-screen">
       <div
-        className={`reading-progress-bar sticky z-40 border-b border-white/10 bg-slate-900/90 px-4 py-3 backdrop-blur-xl sm:px-6 ${
+        className={`reading-progress-bar sticky z-40 border-b border-white/10 bg-[#292621]/95 px-4 py-3 backdrop-blur-xl sm:px-6 ${
           modoLectura ? 'top-0' : 'top-16'
         }`}
       >
@@ -338,12 +375,50 @@ export default function LectorLeccion({
                 <span className="hidden sm:inline">Modo Lectura</span>
                 <span className="sm:hidden">Leer</span>
               </button>
+              <button
+                type="button"
+                onClick={alternarPreferenciaModoLectura}
+                aria-pressed={preferirModoLectura}
+                aria-label={
+                  preferirModoLectura
+                    ? 'Desactivar modo lectura predeterminado'
+                    : 'Recordar modo lectura como predeterminado'
+                }
+                title={
+                  preferirModoLectura
+                    ? 'Modo lectura predeterminado activado'
+                    : 'Recordar modo lectura'
+                }
+                className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-3 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 ${
+                  preferirModoLectura
+                    ? 'border-amber-200/25 bg-amber-200/10 text-amber-100'
+                    : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
+                }`}
+              >
+                <svg
+                  className="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.8}
+                    d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-3.5L6 21V4.75Z"
+                  />
+                </svg>
+                <span className="hidden sm:inline">
+                  {preferirModoLectura ? 'Predeterminado' : 'Recordar'}
+                </span>
+              </button>
             </div>
           )}
         </div>
       </div>
 
-      <div className="mx-auto max-w-3xl px-5 pb-16 pt-8 sm:px-8 sm:pt-12">
+      <div className="mx-auto max-w-2xl px-5 pb-16 pt-8 sm:px-8 sm:pt-12">
         {!modoLectura && (
           <Link
             href={rutaIndice}
@@ -371,11 +446,11 @@ export default function LectorLeccion({
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-cyan-300">
             {subareaNombre} · Lección {String(numero).padStart(2, '0')}
           </p>
-          <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-slate-100 sm:text-4xl">
             {titulo}
           </h1>
           <div className="my-8 h-px bg-gradient-to-r from-cyan-300/40 via-white/10 to-transparent sm:my-10" />
-          <div className="prose prose-invert max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-slate-100 prose-h1:text-3xl prose-h3:mt-8 prose-h3:text-xl prose-p:text-lg prose-p:leading-relaxed prose-p:text-slate-200 prose-li:text-lg prose-li:leading-relaxed prose-li:text-slate-200 prose-strong:text-cyan-200 prose-a:text-cyan-300 prose-pre:overflow-x-auto prose-pre:rounded-2xl prose-pre:border prose-pre:border-white/10 prose-pre:bg-slate-950/60 prose-table:text-base">
+          <div className="prose prose-invert max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-slate-100 prose-h1:text-3xl prose-h3:mt-8 prose-h3:text-xl prose-p:text-lg prose-p:leading-loose prose-p:text-slate-200 prose-li:text-lg prose-li:leading-loose prose-li:text-slate-200 prose-strong:text-amber-200 prose-a:text-cyan-300 prose-pre:overflow-x-auto prose-pre:rounded-2xl prose-pre:border prose-pre:border-white/10 prose-pre:bg-[#1d1b18]/80 prose-table:text-base">
             <ReactMarkdown
               components={componentesMarkdown}
               remarkPlugins={[remarkGfm]}

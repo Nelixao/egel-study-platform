@@ -94,7 +94,7 @@ export default function Flashcards({
   return (
     <div className="space-y-5">
       {/* Barra de progreso */}
-      <div className="glass-card-strong rounded-[20px] p-4">
+      <div className="rounded-[20px] border border-[#746b5c]/30 bg-[#2b2824] p-4">
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="text-sm font-mono text-slate-400">
@@ -131,8 +131,8 @@ export default function Flashcards({
       </div>
 
       {/* Tarjeta */}
-      <div className="glass-card-strong rounded-[22px] p-5 sm:p-6 md:p-8 animate-slide-up">
-        <p className="text-lg font-medium text-white leading-relaxed mb-6">
+      <div className="rounded-[22px] border border-[#746b5c]/30 bg-[#292621] p-5 shadow-[0_18px_48px_-26px_rgba(0,0,0,0.7)] sm:p-6 md:p-8 animate-slide-up">
+        <p className="mb-6 text-lg font-medium leading-loose text-slate-100">
           {p.enunciado}
         </p>
 
@@ -190,7 +190,7 @@ export default function Flashcards({
                     op.letra
                   )}
                 </span>
-                <span className="text-base leading-relaxed text-white md:text-lg">
+                <span className="text-base leading-loose text-slate-200 md:text-lg">
                   {op.texto}
                 </span>
               </button>
