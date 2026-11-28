@@ -5,6 +5,7 @@ import {
   actualizarPregunta,
   type PreguntaActionState,
 } from '@/app/actions/preguntas';
+import VinculoLeccionFields from './VinculoLeccionFields';
 
 type Subarea = {
   id: number;
@@ -15,6 +16,7 @@ type Subarea = {
 type Pregunta = {
   id: number;
   subareaId: number | null;
+  leccionId: number | null;
   enunciado: string;
   opcionA: string;
   opcionB: string;
@@ -24,15 +26,23 @@ type Pregunta = {
   dificultad: string | null;
 };
 
+type Leccion = {
+  id: number;
+  subareaId: number | null;
+  titulo: string;
+};
+
 const fieldClass =
   'w-full rounded-xl border border-slate-600/70 bg-slate-900/80 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400/50';
 
 export default function PreguntaForm({
   pregunta,
   subareas,
+  lecciones,
 }: {
   pregunta: Pregunta;
   subareas: Subarea[];
+  lecciones: Leccion[];
 }) {
   const [state, formAction, pending] = useActionState<
     PreguntaActionState,
@@ -43,26 +53,13 @@ export default function PreguntaForm({
     <form action={formAction} className="glass-card-strong divide-y divide-white/10 overflow-hidden rounded-[22px]">
       <input type="hidden" name="id" value={pregunta.id} />
 
-      <div className="space-y-2 px-5 py-4">
-        <label htmlFor="subareaId" className="block text-sm font-medium text-slate-200">
-          Subárea
-        </label>
-        <select
-          id="subareaId"
-          name="subareaId"
-          required
-          defaultValue={pregunta.subareaId ?? ''}
-          className={fieldClass}
-        >
-          <option value="">Selecciona una subárea</option>
-          {subareas.map((subarea) => (
-            <option key={subarea.id} value={subarea.id}>
-              {subarea.areaNombre ? `${subarea.areaNombre} → ` : ''}
-              {subarea.nombre}
-            </option>
-          ))}
-        </select>
-      </div>
+      <VinculoLeccionFields
+        subareas={subareas}
+        lecciones={lecciones}
+        subareaInicial={pregunta.subareaId}
+        leccionInicial={pregunta.leccionId}
+        dark
+      />
 
       <div className="space-y-2 px-5 py-4">
         <label htmlFor="enunciado" className="block text-sm font-medium text-slate-200">

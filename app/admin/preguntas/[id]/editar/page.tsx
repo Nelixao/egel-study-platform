@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { asc, eq } from 'drizzle-orm';
 import { db } from '@/db';
-import { areas, preguntas, subareas } from '@/db/schema';
+import { areas, preguntas, subareas, lecciones } from '@/db/schema';
 import PreguntaForm from '../../PreguntaForm';
 
 type Props = {
@@ -35,6 +35,15 @@ export default async function EditarPreguntaPage({ params }: Props) {
     .leftJoin(areas, eq(subareas.areaId, areas.id))
     .orderBy(asc(areas.orden), asc(subareas.id));
 
+  const todasLecciones = await db
+    .select({
+      id: lecciones.id,
+      subareaId: lecciones.subareaId,
+      titulo: lecciones.titulo,
+    })
+    .from(lecciones)
+    .orderBy(asc(lecciones.orden), asc(lecciones.id));
+
   return (
     <main className="bg-ios-canvas min-h-screen animate-slide-up">
       <header className="glass-nav sticky top-16 z-40">
@@ -55,7 +64,11 @@ export default async function EditarPreguntaPage({ params }: Props) {
       </header>
 
       <div className="mx-auto max-w-3xl space-y-5 px-5 py-6">
-        <PreguntaForm pregunta={pregunta} subareas={todasSubareas} />
+        <PreguntaForm
+          pregunta={pregunta}
+          subareas={todasSubareas}
+          lecciones={todasLecciones}
+        />
       </div>
     </main>
   );

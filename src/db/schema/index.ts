@@ -58,6 +58,7 @@ export const fragmentos = pgTable('fragmentos', {
 export const preguntas = pgTable('preguntas', {
   id: serial('id').primaryKey(),
   subareaId: integer('subarea_id').references(() => subareas.id),
+  leccionId: integer('leccion_id').references(() => lecciones.id),
   documentoId: integer('documento_id').references(() => documentos.id),
   enunciado: text('enunciado').notNull(),
   opcionA: text('opcion_a').notNull(),

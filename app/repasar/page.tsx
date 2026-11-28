@@ -18,6 +18,7 @@ export default async function RepasarPage() {
       respuestaCorrecta: preguntas.respuestaCorrecta,
       explicacion: preguntas.explicacion,
       dificultad: preguntas.dificultad,
+      leccionId: preguntas.leccionId,
       subareaSlug: subareas.slug,
       subareaNombre: subareas.nombre,
     })

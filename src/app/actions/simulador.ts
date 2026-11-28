@@ -2,7 +2,7 @@
 
 import { db } from '@/db';
 import { preguntas, subareas } from '@/db/schema';
-import { inArray, and, eq, sql } from 'drizzle-orm';
+import { inArray, and, eq, sql, getTableColumns } from 'drizzle-orm';
 
 export async function obtenerPreguntasAleatorias(
   subareaIds: number[],
@@ -13,8 +13,12 @@ export async function obtenerPreguntasAleatorias(
   }
 
   const resultado = await db
-    .select()
+    .select({
+      ...getTableColumns(preguntas),
+      subareaSlug: subareas.slug,
+    })
     .from(preguntas)
+    .innerJoin(subareas, eq(preguntas.subareaId, subareas.id))
     .where(
       and(
         inArray(preguntas.subareaId, subareaIds),

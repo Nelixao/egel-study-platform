@@ -1,8 +1,8 @@
 'use server';
 
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { db } from '@/db';
-import { preguntas } from '@/db/schema';
+import { lecciones, preguntas } from '@/db/schema';
 import { revalidatePath } from 'next/cache';
 import { requireAdmin } from '@/lib/auth-guard';
 
@@ -20,10 +20,25 @@ function revalidarPreguntas() {
   revalidatePath('/repasar');
 }
 
+async function validarLeccion(subareaId: number, leccionId: number | null) {
+  if (leccionId === null) return true;
+  if (!Number.isInteger(leccionId) || leccionId < 1) return false;
+
+  const [leccion] = await db
+    .select({ id: lecciones.id })
+    .from(lecciones)
+    .where(and(eq(lecciones.id, leccionId), eq(lecciones.subareaId, subareaId)))
+    .limit(1);
+
+  return Boolean(leccion);
+}
+
 export async function crearPregunta(formData: FormData) {
   await requireAdmin();
 
   const subareaId = Number(formData.get('subareaId'));
+  const rawLeccionId = String(formData.get('leccionId') ?? '').trim();
+  const leccionId = rawLeccionId ? Number(rawLeccionId) : null;
   const enunciado = String(formData.get('enunciado') ?? '').trim();
   const opcionA = String(formData.get('opcionA') ?? '').trim();
   const opcionB = String(formData.get('opcionB') ?? '').trim();
@@ -43,6 +58,10 @@ export async function crearPregunta(formData: FormData) {
     return { error: 'Faltan campos obligatorios' };
   }
 
+  if (!(await validarLeccion(subareaId, leccionId))) {
+    return { error: 'La lección seleccionada no pertenece a esta subárea' };
+  }
+
   if (!['A', 'B', 'C'].includes(respuestaCorrecta)) {
     return { error: 'La respuesta correcta debe ser A, B o C' };
   }
@@ -53,6 +72,7 @@ export async function crearPregunta(formData: FormData) {
 
   await db.insert(preguntas).values({
     subareaId,
+    leccionId,
     enunciado,
     opcionA,
     opcionB,
@@ -75,6 +95,8 @@ export async function actualizarPregunta(
 
   const id = Number(formData.get('id'));
   const subareaId = Number(formData.get('subareaId'));
+  const rawLeccionId = String(formData.get('leccionId') ?? '').trim();
+  const leccionId = rawLeccionId ? Number(rawLeccionId) : null;
   const enunciado = String(formData.get('enunciado') ?? '').trim();
   const opcionA = String(formData.get('opcionA') ?? '').trim();
   const opcionB = String(formData.get('opcionB') ?? '').trim();
@@ -96,6 +118,10 @@ export async function actualizarPregunta(
     return { error: 'Completa todos los campos obligatorios.' };
   }
 
+  if (!(await validarLeccion(subareaId, leccionId))) {
+    return { error: 'La lección seleccionada no pertenece a esta subárea.' };
+  }
+
   if (!['A', 'B', 'C'].includes(respuestaCorrecta)) {
     return { error: 'La respuesta correcta debe ser A, B o C.' };
   }
@@ -108,6 +134,7 @@ export async function actualizarPregunta(
     .update(preguntas)
     .set({
       subareaId,
+      leccionId,
       enunciado,
       opcionA,
       opcionB,

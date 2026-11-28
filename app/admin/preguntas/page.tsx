@@ -2,11 +2,12 @@ export const dynamic = 'force-dynamic';
 
 import Link from 'next/link';
 import { db } from '@/db';
-import { subareas, areas, preguntas } from '@/db/schema';
+import { subareas, areas, preguntas, lecciones } from '@/db/schema';
 import { asc, eq, desc } from 'drizzle-orm';
 import { crearPregunta } from '@/app/actions/preguntas';
 import EliminarPreguntaButton from './EliminarPreguntaButton';
 import AdminListFilters from '../AdminListFilters';
+import VinculoLeccionFields from './VinculoLeccionFields';
 
 export default async function AdminPreguntasPage() {
   const todasSubareas = await db
@@ -31,6 +32,15 @@ export default async function AdminPreguntasPage() {
     .from(preguntas)
     .leftJoin(subareas, eq(preguntas.subareaId, subareas.id))
     .orderBy(desc(preguntas.id));
+
+  const todasLecciones = await db
+    .select({
+      id: lecciones.id,
+      subareaId: lecciones.subareaId,
+      titulo: lecciones.titulo,
+    })
+    .from(lecciones)
+    .orderBy(asc(lecciones.orden), asc(lecciones.id));
 
   return (
     <main className="min-h-screen bg-ios-canvas">
@@ -62,24 +72,10 @@ export default async function AdminPreguntasPage() {
             }}
             className="divide-y divide-white/10"
           >
-            {/* Subárea */}
-            <div className="px-5 py-4">
-              <label className="block text-sm font-medium text-black mb-2">
-                Subárea
-              </label>
-              <select
-                name="subareaId"
-                required
-                className="w-full bg-[#F2F2F7] border-0 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40"
-              >
-                <option value="">Selecciona una subárea</option>
-                {todasSubareas.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.areaNombre} → {s.nombre}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <VinculoLeccionFields
+              subareas={todasSubareas}
+              lecciones={todasLecciones}
+            />
 
             {/* Enunciado */}
             <div className="px-5 py-4">

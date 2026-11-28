@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { guardarIntento } from '@/lib/progreso';
 
 type Pregunta = {
@@ -12,6 +13,7 @@ type Pregunta = {
   respuestaCorrecta: string;
   explicacion: string | null;
   dificultad: string | null;
+  leccionId?: number | null;
   subareaSlug?: string;
 };
 
@@ -237,6 +239,14 @@ export default function Flashcards({
               <p className="text-sm leading-relaxed text-slate-100 md:text-base">
                 {p.explicacion}
               </p>
+            )}
+            {p.leccionId && (p.subareaSlug ?? subareaSlug) && (
+              <Link
+                href={`/subarea/${p.subareaSlug ?? subareaSlug}/${p.leccionId}`}
+                className="mt-4 inline-flex min-h-11 items-center rounded-xl border border-indigo-300/25 bg-indigo-400/10 px-4 text-sm font-semibold text-indigo-100 transition-[transform,background-color] duration-150 hover:bg-indigo-400/20 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-300"
+              >
+                📖 Ver lección relacionada
+              </Link>
             )}
           </div>
         )}

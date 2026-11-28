@@ -17,6 +17,7 @@ type PreguntaRepaso = {
   respuestaCorrecta: string;
   explicacion: string | null;
   dificultad: string | null;
+  leccionId: number | null;
   subareaSlug: string;
   subareaNombre: string;
 };

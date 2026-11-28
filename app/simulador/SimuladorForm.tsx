@@ -13,6 +13,8 @@ type Seccion = { id: number; nombre: string; areas: Area[] };
 type Pregunta = {
   id: number;
   subareaId: number | null;
+  leccionId: number | null;
+  subareaSlug: string;
   enunciado: string;
   opcionA: string;
   opcionB: string;
@@ -707,6 +709,14 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
                   {p.explicacion}
                 </p>
               )}
+              {p.leccionId && (
+                <Link
+                  href={`/subarea/${p.subareaSlug}/${p.leccionId}`}
+                  className="mt-4 inline-flex min-h-11 items-center rounded-xl border border-indigo-300/25 bg-indigo-400/10 px-4 text-sm font-semibold text-indigo-100 transition-[transform,background-color] duration-150 hover:bg-indigo-400/20 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-300"
+                >
+                  📖 Ver lección relacionada
+                </Link>
+              )}
             </div>
           )}
         </div>
@@ -848,6 +858,14 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
                     {p.explicacion}
                   </p>
                 </div>
+              )}
+              {!esCorrecta && p.leccionId && (
+                <Link
+                  href={`/subarea/${p.subareaSlug}/${p.leccionId}`}
+                  className="mt-4 inline-flex min-h-11 items-center rounded-xl border border-indigo-300/25 bg-indigo-400/10 px-4 text-sm font-semibold text-indigo-100 transition-[transform,background-color] duration-150 hover:bg-indigo-400/20 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-300"
+                >
+                  📖 Ver lección relacionada
+                </Link>
               )}
             </div>
           );
