@@ -16,6 +16,7 @@
     "importar": "dotenv -e .env.local -- tsx scripts/importar.ts"
   },
   "dependencies": {
+    "@tiptap/extension-image": "^3.34.0",
     "@tiptap/extension-placeholder": "^3.34.0",
     "@tiptap/extension-table": "^3.34.0",
     "@tiptap/markdown": "^3.34.0",

@@ -97,6 +97,15 @@ const componentesMarkdown: Components = {
       {children}
     </blockquote>
   ),
+  img: (props) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      {...props}
+      alt={props.alt ?? ''}
+      loading="lazy"
+      className="my-8 h-auto max-w-full rounded-2xl shadow-lg shadow-black/25"
+    />
+  ),
 };
 
 export default function LectorLeccion({
