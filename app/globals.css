@@ -151,7 +151,7 @@ html {
 }
 
 .dashboard-enter {
-  animation: dashboardEnter 260ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation: dashboardEnter 260ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
 }
 
 .dashboard-enter-delay-1 {
@@ -160,6 +160,14 @@ html {
 
 .dashboard-enter-delay-2 {
   animation-delay: 110ms;
+}
+
+.dashboard-enter-delay-3 {
+  animation-delay: 160ms;
+}
+
+.dashboard-enter-delay-4 {
+  animation-delay: 210ms;
 }
 
 .dashboard-streak-icon {
@@ -181,6 +189,10 @@ html {
     transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
     border-color 180ms ease,
     background-color 180ms ease;
+}
+
+.dashboard-map-card:active {
+  transform: translateY(-1px) scale(0.99);
 }
 
 .dashboard-action {

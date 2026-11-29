@@ -46,11 +46,11 @@ export default function Navbar({
   return (
     <nav
       aria-label={isAdmin ? 'Navegación de administración' : 'Navegación de estudio'}
-      className={`glass-nav sticky top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 ${
+      className={`glass-nav sticky top-3 z-50 mx-auto mt-3 w-[calc(100%_-_1rem)] max-w-6xl rounded-2xl border border-white/[0.08] shadow-[0_12px_36px_-24px_rgba(0,0,0,0.8)] transition-[background-color,box-shadow,border-color] duration-200 ${
         desplazado ? 'glass-nav-scrolled' : ''
       }`}
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="px-3 sm:px-5">
         <div className="flex items-center justify-between h-16">
           <Link
             href="/"
@@ -76,10 +76,10 @@ export default function Navbar({
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`nav-link min-h-[48px] flex items-center gap-1.5 px-3.5 py-1.5 text-sm rounded-full transition-all duration-300 font-medium ${
+                  className={`nav-link min-h-[48px] flex items-center gap-1.5 px-3.5 py-1.5 text-sm rounded-full transition-[background-color,color,box-shadow] duration-200 font-medium ${
                     activo
                       ? 'nav-link-active text-blue-300 shadow-inner'
-                      : 'text-slate-300 hover:text-slate-100'
+                      : 'text-slate-300 hover:bg-white/[0.04] hover:text-slate-100'
                   }`}
                 >
                   {link.href === '/estadisticas' && (

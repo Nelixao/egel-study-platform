@@ -132,9 +132,15 @@ export default function FocusDashboard({
   const subareasConContenido = subareas.filter(
     (subarea) => subarea.tieneContenido
   ).length;
+  const subareasPorUrgencia = subareas
+    .filter((subarea) => subarea.tieneContenido)
+    .sort(
+      (a, b) =>
+        (precisionPorSlug[a.slug] ?? 0) - (precisionPorSlug[b.slug] ?? 0)
+    );
   const subareasVisibles = mostrarTodas
     ? subareas
-    : subareas.filter((subarea) => subarea.tieneContenido);
+    : subareasPorUrgencia.slice(0, 3);
   const porcentajeMeta =
     metaDiaria > 0 ? Math.min(100, (preguntasHoy / metaDiaria) * 100) : 0;
   const subareaReciente = subareas.find(
@@ -315,7 +321,7 @@ export default function FocusDashboard({
                     strokeLinecap="round"
                     strokeDasharray="138.23"
                     strokeDashoffset={138.23 * (1 - porcentajeMeta / 100)}
-                    className="transition-[stroke-dashoffset] duration-200 ease-out"
+                    className="transition-[stroke-dashoffset] duration-[900ms] ease-out"
                   />
                 </svg>
                 <span className="text-sm font-bold tabular-nums text-slate-100">
@@ -343,7 +349,7 @@ export default function FocusDashboard({
           aria-labelledby="avance-titulo"
           className="mt-12 grid gap-5 md:grid-cols-[1.15fr_0.85fr]"
         >
-          <div className="glass-card dashboard-card rounded-[26px] p-6 sm:p-7">
+          <div className="glass-card dashboard-card dashboard-enter dashboard-enter-delay-3 rounded-[26px] p-6 sm:p-7">
             <div className="flex items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
@@ -379,7 +385,7 @@ export default function FocusDashboard({
             </p>
           </div>
 
-          <div className="glass-card dashboard-card flex items-center gap-4 rounded-[26px] p-6 sm:p-7">
+          <div className="glass-card dashboard-card dashboard-enter dashboard-enter-delay-4 flex items-center gap-4 rounded-[26px] p-6 sm:p-7">
             <span
               aria-hidden="true"
               className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-400/10 text-emerald-300"
@@ -413,7 +419,10 @@ export default function FocusDashboard({
           </div>
         </section>
 
-        <section className="mt-20" aria-labelledby="mapa-titulo">
+        <section
+          className="mt-16 dashboard-enter dashboard-enter-delay-3"
+          aria-labelledby="mapa-titulo"
+        >
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
@@ -425,6 +434,11 @@ export default function FocusDashboard({
               >
                 Tus subáreas
               </h2>
+              <p className="mt-1 text-sm text-slate-400">
+                {mostrarTodas
+                  ? 'Explora el temario completo.'
+                  : 'Empieza por los temas que más necesitan práctica.'}
+              </p>
             </div>
             <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400">
               <span className="inline-flex items-center gap-2">
@@ -434,17 +448,17 @@ export default function FocusDashboard({
               <button
                 type="button"
                 onClick={() => setMostrarTodas((mostrar) => !mostrar)}
-                className="rounded-lg px-2 py-1 font-semibold text-cyan-300 transition-colors duration-150 hover:bg-cyan-300/10 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                className="min-h-12 rounded-lg px-3 py-2 font-semibold text-cyan-300 transition-colors duration-150 hover:bg-cyan-300/10 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
                 aria-expanded={mostrarTodas}
               >
-                {mostrarTodas ? 'Ver solo disponibles' : 'Ver todas'}
+                {mostrarTodas ? 'Mostrar menos' : 'Ver todas las subáreas'}
               </button>
             </div>
           </div>
 
           {subareas.length > 0 ? (
             subareasVisibles.length > 0 ? (
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
                 {subareasVisibles.map((subarea) => {
                   const precision = precisionPorSlug[subarea.slug] ?? 0;
                   const practicada = subarea.slug in precisionPorSlug;
@@ -469,11 +483,14 @@ export default function FocusDashboard({
                           ? ''
                           : `, ${precision}% de respuestas correctas`
                       }`}
-                      className={`dashboard-map-card group min-h-28 rounded-2xl p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 ${
+                      className={`dashboard-map-card dashboard-enter group min-h-28 rounded-2xl p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 ${
                         subarea.tieneContenido
                           ? 'border-white/[0.08] text-slate-200 hover:border-violet-300/25 hover:bg-violet-400/[0.04]'
                           : 'border-slate-700/40 opacity-50'
                       }`}
+                      style={{
+                        animationDelay: `${230 + Math.min(indice, 6) * 45}ms`,
+                      }}
                       onClick={(event) => {
                         if (!subarea.tieneContenido) event.preventDefault();
                       }}

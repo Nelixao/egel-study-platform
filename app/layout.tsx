@@ -4,6 +4,7 @@ import './globals.css';
 import { auth } from '@/auth';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import ConditionalFooter from '@/components/ConditionalFooter';
 import CookieBanner from '@/components/CookieBanner';
 
 const inter = Inter({ subsets: ['latin'] });
@@ -41,7 +42,9 @@ export default async function RootLayout({
       <body className={`${inter.className} bg-ios-canvas min-h-screen flex flex-col overflow-x-hidden`}>
         <Navbar isAuthenticated={Boolean(session?.user)} />
         <div className="flex-1">{children}</div>
-        <Footer />
+        <ConditionalFooter>
+          <Footer />
+        </ConditionalFooter>
         <CookieBanner />
       </body>
     </html>
