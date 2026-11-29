@@ -7,6 +7,8 @@ import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { marcarLeccionLeida } from '@/lib/progreso-lectura';
 import { guardarPracticaPendiente } from '@/lib/practica-pendiente';
+import remarkMath from 'remark-math'; 
+import rehypeKatex from 'rehype-katex'; 
 
 type LectorLeccionProps = {
   slug: string;
