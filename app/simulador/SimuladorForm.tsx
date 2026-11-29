@@ -257,6 +257,9 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
   function responder(opcion: string) {
     const preguntaActual = preguntas[indice];
     if (modo === 'practica' && respuestasRef.current[preguntaActual.id]) return;
+    if (opcion !== preguntaActual.respuestaCorrecta) {
+      console.log('Pregunta fallada, leccionId:', preguntaActual.leccionId);
+    }
 
     const actualizadas = {
       ...respuestasRef.current,
@@ -279,6 +282,20 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
         });
       }
     }
+  }
+
+  function abrirEstudioError(pregunta: Pregunta) {
+    setEstudioError({
+      pregunta,
+      leccion:
+        pregunta.leccionId && pregunta.leccionTitulo
+          ? {
+              id: pregunta.leccionId,
+              titulo: pregunta.leccionTitulo,
+              slug: pregunta.subareaSlug,
+            }
+          : null,
+    });
   }
 
   function siguiente() {
@@ -720,6 +737,15 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
                   📖 Ver lección relacionada
                 </Link>
               )}
+              {respuestas[p.id] !== p.respuestaCorrecta && (
+                <button
+                  type="button"
+                  onClick={() => abrirEstudioError(p)}
+                  className="mt-4 inline-flex min-h-12 items-center rounded-xl border border-violet-300/25 bg-violet-400/10 px-4 text-sm font-semibold text-violet-100 transition-[transform,background-color] duration-150 hover:bg-violet-400/20 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300"
+                >
+                  ✍️ Anotar en la lección
+                </button>
+              )}
             </div>
           )}
         </div>
@@ -754,6 +780,14 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
         </div>
         </div>
         </div>
+        {estudioError && (
+          <EstudioErrorModal
+            isOpen
+            pregunta={estudioError.pregunta}
+            leccion={estudioError.leccion}
+            onClose={() => setEstudioError(null)}
+          />
+        )}
       </div>
     );
   }
@@ -862,30 +896,19 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
                   </p>
                 </div>
               )}
-              {!esCorrecta && p.leccionId && (
+              {!esCorrecta && (
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <Link
-                    href={`/subarea/${p.subareaSlug}/${p.leccionId}`}
-                    className="inline-flex min-h-11 items-center rounded-xl border border-indigo-300/25 bg-indigo-400/10 px-4 text-sm font-semibold text-indigo-100 transition-[transform,background-color] duration-150 hover:bg-indigo-400/20 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-300"
-                  >
-                    📖 Ver lección relacionada
-                  </Link>
+                  {p.leccionId && (
+                    <Link
+                      href={`/subarea/${p.subareaSlug}/${p.leccionId}`}
+                      className="inline-flex min-h-11 items-center rounded-xl border border-indigo-300/25 bg-indigo-400/10 px-4 text-sm font-semibold text-indigo-100 transition-[transform,background-color] duration-150 hover:bg-indigo-400/20 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-300"
+                    >
+                      📖 Ver lección relacionada
+                    </Link>
+                  )}
                   <button
                     type="button"
-                    onClick={() => {
-                      const leccionId = p.leccionId;
-                      setEstudioError({
-                        pregunta: p,
-                        leccion:
-                          leccionId && p.leccionTitulo && p.subareaSlug
-                            ? {
-                                id: leccionId,
-                                titulo: p.leccionTitulo,
-                                slug: p.subareaSlug,
-                              }
-                            : null,
-                      });
-                    }}
+                    onClick={() => abrirEstudioError(p)}
                     className="inline-flex min-h-12 items-center rounded-xl border border-violet-300/25 bg-violet-400/10 px-4 text-sm font-semibold text-violet-100 transition-[transform,background-color] duration-150 hover:bg-violet-400/20 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300"
                   >
                     ✍️ Anotar en la lección
