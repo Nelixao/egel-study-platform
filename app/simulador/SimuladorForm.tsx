@@ -6,21 +6,20 @@ import { obtenerPreguntasAleatorias } from '@/app/actions/simulador';
 import { guardarIntento } from '@/lib/progreso';
 import LogroModal from '@/components/LogroModal';
 import Pomodoro from '@/components/Pomodoro';
+import EstudioErrorModal, {
+  type EstudioErrorLeccion,
+  type EstudioErrorPregunta,
+} from '@/components/EstudioErrorModal';
 
 type Subarea = { id: number; nombre: string; slug: string };
 type Area = { id: number; nombre: string; subareas: Subarea[] };
 type Seccion = { id: number; nombre: string; areas: Area[] };
-type Pregunta = {
+type Pregunta = EstudioErrorPregunta & {
   id: number;
   subareaId: number | null;
   leccionId: number | null;
   subareaSlug: string;
-  enunciado: string;
-  opcionA: string;
-  opcionB: string;
-  opcionC: string;
-  respuestaCorrecta: string;
-  explicacion: string | null;
+  leccionTitulo: string | null;
 };
 
 type Modo = 'practica' | 'examen';
@@ -36,6 +35,10 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
   const [preguntas, setPreguntas] = useState<Pregunta[]>([]);
   const [indice, setIndice] = useState(0);
   const [respuestas, setRespuestas] = useState<Record<number, string>>({});
+  const [estudioError, setEstudioError] = useState<{
+    pregunta: EstudioErrorPregunta;
+    leccion: EstudioErrorLeccion;
+  } | null>(null);
   const [segundos, setSegundos] = useState(0);
   const [mostrarCelebracion, setMostrarCelebracion] = useState(false);
   const [detalleCelebracion, setDetalleCelebracion] = useState('');
@@ -860,12 +863,34 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
                 </div>
               )}
               {!esCorrecta && p.leccionId && (
-                <Link
-                  href={`/subarea/${p.subareaSlug}/${p.leccionId}`}
-                  className="mt-4 inline-flex min-h-11 items-center rounded-xl border border-indigo-300/25 bg-indigo-400/10 px-4 text-sm font-semibold text-indigo-100 transition-[transform,background-color] duration-150 hover:bg-indigo-400/20 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-300"
-                >
-                  📖 Ver lección relacionada
-                </Link>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <Link
+                    href={`/subarea/${p.subareaSlug}/${p.leccionId}`}
+                    className="inline-flex min-h-11 items-center rounded-xl border border-indigo-300/25 bg-indigo-400/10 px-4 text-sm font-semibold text-indigo-100 transition-[transform,background-color] duration-150 hover:bg-indigo-400/20 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-300"
+                  >
+                    📖 Ver lección relacionada
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const leccionId = p.leccionId;
+                      setEstudioError({
+                        pregunta: p,
+                        leccion:
+                          leccionId && p.leccionTitulo && p.subareaSlug
+                            ? {
+                                id: leccionId,
+                                titulo: p.leccionTitulo,
+                                slug: p.subareaSlug,
+                              }
+                            : null,
+                      });
+                    }}
+                    className="inline-flex min-h-12 items-center rounded-xl border border-violet-300/25 bg-violet-400/10 px-4 text-sm font-semibold text-violet-100 transition-[transform,background-color] duration-150 hover:bg-violet-400/20 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300"
+                  >
+                    ✍️ Anotar en la lección
+                  </button>
+                </div>
               )}
             </div>
           );
@@ -886,6 +911,14 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
           Volver al inicio
         </Link>
       </div>
+      {estudioError && (
+        <EstudioErrorModal
+          isOpen
+          pregunta={estudioError.pregunta}
+          leccion={estudioError.leccion}
+          onClose={() => setEstudioError(null)}
+        />
+      )}
     </div>
   );
 }

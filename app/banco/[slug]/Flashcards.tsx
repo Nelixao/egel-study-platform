@@ -3,17 +3,16 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { guardarIntento } from '@/lib/progreso';
+import EstudioErrorModal, {
+  type EstudioErrorLeccion,
+  type EstudioErrorPregunta,
+} from '@/components/EstudioErrorModal';
 
-type Pregunta = {
+type Pregunta = EstudioErrorPregunta & {
   id: number;
-  enunciado: string;
-  opcionA: string;
-  opcionB: string;
-  opcionC: string;
-  respuestaCorrecta: string;
-  explicacion: string | null;
   dificultad: string | null;
   leccionId?: number | null;
+  leccionTitulo?: string | null;
   subareaSlug?: string;
 };
 
@@ -35,6 +34,10 @@ export default function Flashcards({
   const [preguntasRespondidas, setPreguntasRespondidas] = useState<Set<number>>(
     () => new Set()
   );
+  const [estudioError, setEstudioError] = useState<{
+    pregunta: EstudioErrorPregunta;
+    leccion: EstudioErrorLeccion;
+  } | null>(null);
 
   const p = preguntas[indice];
   const total = preguntas.length;
@@ -248,6 +251,28 @@ export default function Flashcards({
                 📖 Ver lección relacionada
               </Link>
             )}
+            {!esCorrecta && (
+              <button
+                type="button"
+                onClick={() => {
+                  const slug = p.subareaSlug ?? subareaSlug;
+                  setEstudioError({
+                    pregunta: p,
+                    leccion:
+                      p.leccionId && p.leccionTitulo && slug
+                        ? {
+                            id: p.leccionId,
+                            titulo: p.leccionTitulo,
+                            slug,
+                          }
+                        : null,
+                  });
+                }}
+                className="mt-4 inline-flex min-h-12 items-center rounded-xl border border-violet-300/25 bg-violet-400/10 px-4 text-sm font-semibold text-violet-100 transition-[transform,background-color] duration-150 hover:bg-violet-400/20 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300"
+              >
+                ✍️ Anotar en la lección
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -308,6 +333,14 @@ export default function Flashcards({
           </button>
         ))}
       </div>
+      {estudioError && (
+        <EstudioErrorModal
+          isOpen
+          pregunta={estudioError.pregunta}
+          leccion={estudioError.leccion}
+          onClose={() => setEstudioError(null)}
+        />
+      )}
     </div>
   );
 }

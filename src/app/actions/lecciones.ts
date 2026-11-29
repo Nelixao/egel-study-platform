@@ -120,3 +120,61 @@ export async function actualizarLeccion(formData: FormData) {
   }
   return { success: true };
 }
+
+export type AgregarNotaErrorResult =
+  | { success: true }
+  | { error: string };
+
+export async function agregarNotaError(
+  leccionId: number,
+  nota: string
+): Promise<AgregarNotaErrorResult> {
+  await requireAdmin();
+
+  if (!Number.isSafeInteger(leccionId) || leccionId < 1) {
+    return { error: 'El identificador de la lección no es válido.' };
+  }
+
+  if (typeof nota !== 'string' || !nota.trim() || nota.trim().length > 10000) {
+    return { error: 'Escribe una nota de hasta 10,000 caracteres.' };
+  }
+
+  const [leccion] = await db
+    .select({
+      id: lecciones.id,
+      contenido: lecciones.contenido,
+      subareaSlug: subareas.slug,
+    })
+    .from(lecciones)
+    .leftJoin(subareas, eq(lecciones.subareaId, subareas.id))
+    .where(eq(lecciones.id, leccionId))
+    .limit(1);
+
+  if (!leccion) {
+    return { error: 'No se encontró la lección vinculada.' };
+  }
+
+  const fecha = new Intl.DateTimeFormat('es-MX', {
+    dateStyle: 'long',
+  }).format(new Date());
+  const separador = leccion.contenido.trim() ? '\n\n---\n\n' : '';
+  const contenidoActualizado = `${leccion.contenido.trimEnd()}${separador}### Nota de estudio (${fecha})\n\n${nota.trim()}`;
+
+  const actualizacion = await db
+    .update(lecciones)
+    .set({ contenido: contenidoActualizado })
+    .where(eq(lecciones.id, leccionId))
+    .returning({ id: lecciones.id });
+
+  if (actualizacion.length === 0) {
+    return { error: 'No se encontró la lección vinculada.' };
+  }
+
+  revalidatePath('/subarea/[slug]/[leccionId]', 'page');
+  revalidatePath(`/admin/lecciones/${leccionId}/editar`);
+  if (leccion.subareaSlug) {
+    revalidatePath(`/subarea/${leccion.subareaSlug}/${leccionId}`);
+  }
+
+  return { success: true };
+}

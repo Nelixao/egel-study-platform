@@ -1,6 +1,6 @@
 import { asc, eq } from 'drizzle-orm';
 import { db } from '@/db';
-import { preguntas, subareas } from '@/db/schema';
+import { preguntas, subareas, lecciones } from '@/db/schema';
 import RepasarSession from './RepasarSession';
 
 export const metadata = {
@@ -19,11 +19,13 @@ export default async function RepasarPage() {
       explicacion: preguntas.explicacion,
       dificultad: preguntas.dificultad,
       leccionId: preguntas.leccionId,
+      leccionTitulo: lecciones.titulo,
       subareaSlug: subareas.slug,
       subareaNombre: subareas.nombre,
     })
     .from(preguntas)
     .innerJoin(subareas, eq(preguntas.subareaId, subareas.id))
+    .leftJoin(lecciones, eq(preguntas.leccionId, lecciones.id))
     .where(eq(preguntas.esBorrador, false))
     .orderBy(asc(preguntas.id));
 

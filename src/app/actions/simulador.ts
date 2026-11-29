@@ -1,7 +1,7 @@
 'use server';
 
 import { db } from '@/db';
-import { preguntas, subareas } from '@/db/schema';
+import { preguntas, subareas, lecciones } from '@/db/schema';
 import { inArray, and, eq, sql, getTableColumns } from 'drizzle-orm';
 
 export async function obtenerPreguntasAleatorias(
@@ -16,9 +16,11 @@ export async function obtenerPreguntasAleatorias(
     .select({
       ...getTableColumns(preguntas),
       subareaSlug: subareas.slug,
+      leccionTitulo: lecciones.titulo,
     })
     .from(preguntas)
     .innerJoin(subareas, eq(preguntas.subareaId, subareas.id))
+    .leftJoin(lecciones, eq(preguntas.leccionId, lecciones.id))
     .where(
       and(
         inArray(preguntas.subareaId, subareaIds),
