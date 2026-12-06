@@ -37,19 +37,19 @@ export default async function EditarLeccionPage({ params }: Props) {
     .orderBy(asc(areas.orden), asc(subareas.id));
 
   return (
-    <main className="bg-ios-canvas min-h-screen animate-slide-up">
-      <header className="glass-nav sticky top-16 z-40">
+    <main className="bg-canvas min-h-screen animate-slide-up">
+      <header className="border-b border-line bg-surface sticky top-16 z-40">
         <div className="mx-auto max-w-3xl px-4 py-4 sm:px-6">
           <Link
             href="/admin/lecciones"
-            className="mb-3 inline-flex min-h-12 items-center text-sm text-blue-300 transition-colors hover:text-blue-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+            className="mb-3 inline-flex min-h-12 items-center text-sm text-accent transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
           >
             ← Volver a lecciones
           </Link>
-          <h1 className="text-2xl font-semibold text-white tracking-tight">
+          <h1 className="text-2xl font-semibold text-ink tracking-tight">
             Editar lección
           </h1>
-          <p className="text-sm text-[#8E8E93] mt-0.5">{leccion.titulo}</p>
+          <p className="text-sm text-ink-muted mt-0.5">{leccion.titulo}</p>
         </div>
       </header>
 
@@ -58,14 +58,14 @@ export default async function EditarLeccionPage({ params }: Props) {
           <input type="hidden" name="id" value={leccion.id} />
 
           <div className="px-5 py-4">
-            <label className="block text-sm font-medium text-black mb-2">
+            <label className="block text-sm font-medium text-ink mb-2">
               Subárea
             </label>
             <select
               name="subareaId"
               required
               defaultValue={leccion.subareaId ?? ''}
-              className="w-full bg-[#F2F2F7] border-0 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40"
+              className="w-full bg-surface-muted border-0 rounded-xl px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/40"
             >
               <option value="">Selecciona una subárea</option>
               {todasSubareas.map((s) => (
@@ -78,7 +78,7 @@ export default async function EditarLeccionPage({ params }: Props) {
 
           <div className="grid grid-cols-1 gap-3 px-5 py-4 sm:grid-cols-3">
             <div className="sm:col-span-2">
-              <label className="block text-sm font-medium text-black mb-2">
+              <label className="block text-sm font-medium text-ink mb-2">
                 Título
               </label>
               <input
@@ -86,18 +86,18 @@ export default async function EditarLeccionPage({ params }: Props) {
                 name="titulo"
                 required
                 defaultValue={leccion.titulo}
-                className="w-full bg-[#F2F2F7] border-0 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40"
+                className="w-full bg-surface-muted border-0 rounded-xl px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/40"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-black mb-2">
+              <label className="block text-sm font-medium text-ink mb-2">
                 Orden
               </label>
               <input
                 type="number"
                 name="orden"
                 defaultValue={leccion.orden}
-                className="w-full bg-[#F2F2F7] border-0 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40"
+                className="w-full bg-surface-muted border-0 rounded-xl px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/40"
               />
             </div>
           </div>
@@ -105,7 +105,7 @@ export default async function EditarLeccionPage({ params }: Props) {
           <div className="px-5 py-4">
             <label
               htmlFor="contenido"
-              className="mb-2 block text-sm font-medium text-black"
+              className="mb-2 block text-sm font-medium text-ink"
             >
               Contenido de la lección
             </label>

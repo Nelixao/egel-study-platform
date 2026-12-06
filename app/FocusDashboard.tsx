@@ -156,10 +156,8 @@ export default function FocusDashboard({
       .sort((a, b) => b.preguntas - a.preguntas)[0];
   const colorMeta =
     porcentajeMeta >= 100
-      ? '#34d399'
-      : porcentajeMeta >= 75
-        ? '#a78bfa'
-        : '#22d3ee';
+      ? 'var(--success)'
+      : 'var(--accent)';
   const diasRecientes = Array.from({ length: 7 }, (_, indice) => {
     const fecha = desplazarDia(claveDia(new Date()), indice - 6);
     return {
@@ -170,25 +168,21 @@ export default function FocusDashboard({
   });
 
   return (
-    <main className="bg-ios-canvas-v2 min-h-screen">
+    <main className="bg-canvas min-h-screen">
       <div className="mx-auto max-w-6xl px-5 py-10 sm:px-7 md:py-16 lg:px-8">
         <section
           aria-label="Tu espacio de estudio"
           className="grid gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(300px,0.8fr)]"
         >
-          <div className="glass-elevated dashboard-card dashboard-enter relative min-h-[300px] overflow-hidden rounded-[32px] p-7 sm:p-9 lg:p-12">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full bg-violet-500/15 blur-3xl"
-            />
+          <div className="card dashboard-card dashboard-enter relative min-h-[300px] overflow-hidden rounded-card p-7 sm:p-9 lg:p-12">
             <div className="relative flex h-full flex-col items-start justify-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-200/80">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent/80">
                 EGEL Plus ICOMPU
               </p>
-              <h1 className="mt-4 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl">
+              <h1 className="mt-4 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl">
                 Cada sesión te acerca a tu meta.
               </h1>
-              <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
+              <p className="mt-5 max-w-xl text-sm leading-7 text-ink-muted sm:text-base">
                 Avanza a tu ritmo, celebra cada respuesta y construye un hábito
                 que te acerque al EGEL.
               </p>
@@ -200,9 +194,9 @@ export default function FocusDashboard({
                     guardarPracticaPendiente([subareaParaContinuar.id]);
                   }
                 }}
-                className="dashboard-action group relative mt-8 inline-flex min-h-14 w-full items-center justify-center gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-violet-600 via-indigo-500 to-cyan-400 px-7 py-4 text-base font-bold text-white shadow-[0_14px_38px_-12px_rgba(99,102,241,0.72)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200 sm:w-auto sm:text-lg"
+                className="dashboard-action group relative mt-8 inline-flex min-h-14 w-full items-center justify-center gap-3 overflow-hidden rounded-card bg-accent px-7 py-4 text-base font-bold text-on-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:w-auto sm:text-lg"
               >
-                <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+                <span className="pointer-events-none absolute inset-0 bg-surface-muted opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
                 <span className="relative">Continuar estudiando</span>
                 <svg
                   aria-hidden="true"
@@ -226,11 +220,11 @@ export default function FocusDashboard({
             aria-label="Tu actividad de estudio"
             className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1"
           >
-            <div className="glass-card-strong dashboard-card dashboard-enter dashboard-enter-delay-1 rounded-[28px] p-6 sm:col-span-2 lg:col-span-1">
+            <div className="card dashboard-card dashboard-enter dashboard-enter-delay-1 rounded-card p-6 sm:col-span-2 lg:col-span-1">
               <div className="flex items-center gap-4">
                 <span
                   aria-hidden="true"
-                  className="dashboard-streak-icon flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-orange-400/15 text-orange-300 shadow-[0_0_28px_rgba(251,146,60,0.16)]"
+                  className="dashboard-streak-icon flex h-14 w-14 shrink-0 items-center justify-center rounded-card bg-warning-soft text-warning "
                 >
                   <svg
                     className="h-8 w-8"
@@ -253,12 +247,12 @@ export default function FocusDashboard({
                   </svg>
                 </span>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
                     {rachaDias > 0 ? 'Racha actual' : 'Empieza hoy'}
                   </p>
-                  <p className="mt-1 text-3xl font-bold tabular-nums text-white">
+                  <p className="mt-1 text-3xl font-bold tabular-nums text-ink">
                     {rachaDias}
-                    <span className="ml-2 text-sm font-medium text-slate-400">
+                    <span className="ml-2 text-sm font-medium text-ink-muted">
                       {rachaDias === 1 ? 'día' : 'días'}
                     </span>
                   </p>
@@ -266,10 +260,10 @@ export default function FocusDashboard({
               </div>
 
               <div
-                className="mt-6 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-4"
+                className="mt-6 flex items-center justify-between gap-3 border-t border-line pt-4"
                 aria-label="Actividad de los últimos siete días"
               >
-                <p className="text-xs text-slate-400">Últimos 7 días</p>
+                <p className="text-xs text-ink-muted">Últimos 7 días</p>
                 <div className="flex gap-1.5">
                   {diasRecientes.map((dia) => (
                     <span
@@ -278,8 +272,8 @@ export default function FocusDashboard({
                       aria-label={`${dia.etiqueta}: ${dia.activo ? 'estudiaste' : 'sin actividad'}`}
                       className={`flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-semibold ${
                         dia.activo
-                          ? 'bg-emerald-400 text-emerald-950 shadow-[0_0_14px_rgba(52,211,153,0.35)]'
-                          : 'bg-slate-700 text-slate-400'
+                          ? 'bg-success text-surface '
+                          : 'bg-surface-muted text-ink-muted'
                       }`}
                     >
                       {dia.etiqueta}
@@ -289,7 +283,7 @@ export default function FocusDashboard({
               </div>
             </div>
 
-            <div className="glass-card-strong dashboard-card dashboard-enter dashboard-enter-delay-2 flex items-center gap-5 rounded-[28px] p-6">
+            <div className="card dashboard-card dashboard-enter dashboard-enter-delay-2 flex items-center gap-5 rounded-card p-6">
               <div
                 className="relative grid h-24 w-24 shrink-0 place-items-center"
                 role="progressbar"
@@ -308,7 +302,7 @@ export default function FocusDashboard({
                     cy="24"
                     r="22"
                     fill="none"
-                    stroke="rgba(71,85,105,0.65)"
+                    stroke="var(--line)"
                     strokeWidth="3"
                   />
                   <circle
@@ -324,22 +318,22 @@ export default function FocusDashboard({
                     className="transition-[stroke-dashoffset] duration-[900ms] ease-out"
                   />
                 </svg>
-                <span className="text-sm font-bold tabular-nums text-slate-100">
+                <span className="text-sm font-bold tabular-nums text-ink">
                   {Math.round(porcentajeMeta)}%
                 </span>
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
                   Meta diaria
                 </p>
-                <p className="mt-2 text-xl font-semibold tracking-tight text-white">
+                <p className="mt-2 text-xl font-semibold tracking-tight text-ink">
                   {preguntasHoy}
-                  <span className="text-sm font-medium text-slate-400">
+                  <span className="text-sm font-medium text-ink-muted">
                     {' '}
                     / {metaDiaria}
                   </span>
                 </p>
-                <p className="mt-1 text-xs text-slate-400">preguntas respondidas</p>
+                <p className="mt-1 text-xs text-ink-muted">preguntas respondidas</p>
               </div>
             </div>
           </aside>
@@ -349,25 +343,25 @@ export default function FocusDashboard({
           aria-labelledby="avance-titulo"
           className="mt-12 grid gap-5 md:grid-cols-[1.15fr_0.85fr]"
         >
-          <div className="glass-card dashboard-card dashboard-enter dashboard-enter-delay-3 rounded-[26px] p-6 sm:p-7">
+          <div className="card dashboard-card dashboard-enter dashboard-enter-delay-3 rounded-card p-6 sm:p-7">
             <div className="flex items-end justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-subtle">
                   Tu avance de práctica
                 </p>
                 <h2
                   id="avance-titulo"
-                  className="mt-2 text-2xl font-semibold tracking-tight text-slate-100"
+                  className="mt-2 text-2xl font-semibold tracking-tight text-ink"
                 >
                   {subareasPracticadas} de {totalSubareas} subáreas
                 </h2>
               </div>
-              <span className="text-xl font-semibold tabular-nums text-blue-300">
+              <span className="text-xl font-semibold tabular-nums text-accent">
                 {porcentaje}%
               </span>
             </div>
             <div
-              className="mt-5 h-2 overflow-hidden rounded-full bg-slate-700/70"
+              className="mt-5 h-2 overflow-hidden rounded-full bg-surface-muted"
               role="progressbar"
               aria-label="Subáreas practicadas"
               aria-valuenow={subareasPracticadas}
@@ -375,20 +369,20 @@ export default function FocusDashboard({
               aria-valuemax={Math.max(1, totalSubareas)}
             >
               <div
-                className="h-full rounded-full bg-gradient-to-r from-blue-400 to-violet-400 transition-[width] duration-200 ease-out"
+                className="h-full rounded-full bg-accent transition-[width] duration-200 ease-out"
                 style={{ width: `${porcentaje}%` }}
               />
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-slate-500">
+            <p className="mt-3 text-xs leading-relaxed text-ink-subtle">
               Subáreas en las que ya has respondido preguntas en este
               dispositivo.
             </p>
           </div>
 
-          <div className="glass-card dashboard-card dashboard-enter dashboard-enter-delay-4 flex items-center gap-4 rounded-[26px] p-6 sm:p-7">
+          <div className="card dashboard-card dashboard-enter dashboard-enter-delay-4 flex items-center gap-4 rounded-card p-6 sm:p-7">
             <span
               aria-hidden="true"
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-400/10 text-emerald-300"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-card bg-success-soft text-success"
             >
               <svg
                 className="h-6 w-6"
@@ -405,14 +399,14 @@ export default function FocusDashboard({
               </svg>
             </span>
             <div>
-              <p className="text-2xl font-semibold tabular-nums text-slate-100">
+              <p className="text-2xl font-semibold tabular-nums text-ink">
                 {subareasConContenido}
-                <span className="text-base font-medium text-slate-500">
+                <span className="text-base font-medium text-ink-subtle">
                   {' '}
                   / {totalSubareas}
                 </span>
               </p>
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-sm text-ink-muted">
                 subáreas con material disponible
               </p>
             </div>
@@ -425,30 +419,30 @@ export default function FocusDashboard({
         >
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-subtle">
                 Mapa de estudio
               </p>
               <h2
                 id="mapa-titulo"
-                className="mt-1 text-xl font-semibold tracking-tight text-slate-200"
+                className="mt-1 text-xl font-semibold tracking-tight text-ink"
               >
                 Tus subáreas
               </h2>
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-sm text-ink-muted">
                 {mostrarTodas
                   ? 'Explora el temario completo.'
                   : 'Empieza por los temas que más necesitan práctica.'}
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400">
+            <div className="flex flex-wrap items-center gap-4 text-xs text-ink-muted">
               <span className="inline-flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
+                <span className="h-2 w-2 rounded-full bg-success" />
                 Con contenido
               </span>
               <button
                 type="button"
                 onClick={() => setMostrarTodas((mostrar) => !mostrar)}
-                className="min-h-12 rounded-lg px-3 py-2 font-semibold text-cyan-300 transition-colors duration-150 hover:bg-cyan-300/10 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                className="min-h-12 rounded-lg px-3 py-2 font-semibold text-accent transition-colors duration-150 hover:bg-accent-soft hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 aria-expanded={mostrarTodas}
               >
                 {mostrarTodas ? 'Mostrar menos' : 'Ver todas las subáreas'}
@@ -483,10 +477,10 @@ export default function FocusDashboard({
                           ? ''
                           : `, ${precision}% de respuestas correctas`
                       }`}
-                      className={`dashboard-map-card dashboard-enter group min-h-28 rounded-2xl p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 ${
+                      className={`dashboard-map-card dashboard-enter group min-h-28 rounded-card p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                         subarea.tieneContenido
-                          ? 'border-white/[0.08] text-slate-200 hover:border-violet-300/25 hover:bg-violet-400/[0.04]'
-                          : 'border-slate-700/40 opacity-50'
+                          ? 'border-line text-ink hover:border-accent/25 hover:bg-accent-soft'
+                          : 'border-line opacity-50'
                       }`}
                       style={{
                         animationDelay: `${230 + Math.min(indice, 6) * 45}ms`,
@@ -496,7 +490,7 @@ export default function FocusDashboard({
                       }}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold tabular-nums text-slate-500">
+                        <span className="text-xs font-semibold tabular-nums text-ink-subtle">
                           {String(indice + 1).padStart(2, '0')}
                         </span>
                         <span
@@ -518,7 +512,7 @@ export default function FocusDashboard({
                               cy="20"
                               r="16"
                               fill="none"
-                              stroke="rgba(148,163,184,0.18)"
+                              stroke="var(--line)"
                               strokeWidth="3"
                             />
                             <circle
@@ -526,7 +520,7 @@ export default function FocusDashboard({
                               cy="20"
                               r="16"
                               fill="none"
-                              stroke={practicada ? '#34d399' : 'transparent'}
+                              stroke={practicada ? 'var(--success)' : 'transparent'}
                               strokeWidth="3"
                               strokeLinecap="round"
                               strokeDasharray={perimetro}
@@ -534,15 +528,15 @@ export default function FocusDashboard({
                               className="transition-[stroke-dashoffset] duration-200 ease-out"
                             />
                           </svg>
-                          <span className="text-[9px] font-bold tabular-nums text-slate-300">
+                          <span className="text-[9px] font-bold tabular-nums text-ink-muted">
                             {precision}%
                           </span>
                         </span>
                       </div>
-                      <p className="mt-3 line-clamp-2 text-sm font-medium leading-snug text-slate-300 transition-colors duration-150 group-hover:text-white">
+                      <p className="mt-3 line-clamp-2 text-sm font-medium leading-snug text-ink-muted transition-colors duration-150 group-hover:text-ink">
                         {subarea.nombre}
                       </p>
-                      <p className="mt-1 truncate text-[11px] text-slate-500">
+                      <p className="mt-1 truncate text-[11px] text-ink-subtle">
                         {subarea.area}
                       </p>
                     </Link>
@@ -550,13 +544,13 @@ export default function FocusDashboard({
                 })}
               </div>
             ) : (
-              <p className="glass-card rounded-2xl p-6 text-sm text-slate-400">
+              <p className="card rounded-card p-6 text-sm text-ink-muted">
                 Aún no hay subáreas con material disponible. Puedes consultar el
                 temario completo con “Ver todas”.
               </p>
             )
           ) : (
-            <p className="glass-card rounded-2xl p-6 text-sm text-slate-400">
+            <p className="card rounded-card p-6 text-sm text-ink-muted">
               Aún no hay subáreas en el temario.
             </p>
           )}

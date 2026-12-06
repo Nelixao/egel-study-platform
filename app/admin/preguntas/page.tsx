@@ -43,14 +43,14 @@ export default async function AdminPreguntasPage() {
     .orderBy(asc(lecciones.orden), asc(lecciones.id));
 
   return (
-    <main className="min-h-screen bg-ios-canvas">
+    <main className="min-h-screen bg-canvas">
       {/* Header estilo iOS */}
-      <header className="glass-nav sticky top-16 z-40">
+      <header className="border-b border-line bg-surface sticky top-16 z-40">
         <div className="max-w-3xl mx-auto px-5 py-4">
-          <h1 className="text-2xl font-semibold text-white tracking-tight">
+          <h1 className="text-2xl font-semibold text-ink tracking-tight">
             Preguntas
           </h1>
-          <p className="text-sm text-[#8E8E93] mt-0.5">
+          <p className="text-sm text-ink-muted mt-0.5">
             Crea y revisa reactivos del banco
           </p>
         </div>
@@ -58,9 +58,9 @@ export default async function AdminPreguntasPage() {
 
       <div className="max-w-3xl mx-auto px-5 py-6 space-y-6">
         {/* Formulario agrupado estilo iOS Settings */}
-        <section className="glass-card-strong rounded-[20px] overflow-hidden">
+        <section className="card rounded-card overflow-hidden">
           <div className="px-5 pt-5 pb-2">
-            <h2 className="text-sm font-semibold text-[#8E8E93] uppercase tracking-wide">
+            <h2 className="text-sm font-semibold text-ink-muted uppercase tracking-wide">
               Nueva pregunta
             </h2>
           </div>
@@ -70,7 +70,7 @@ export default async function AdminPreguntasPage() {
               'use server';
               await crearPregunta(formData);
             }}
-            className="divide-y divide-white/10"
+            className="divide-y divide-line"
           >
             <VinculoLeccionFields
               subareas={todasSubareas}
@@ -79,21 +79,21 @@ export default async function AdminPreguntasPage() {
 
             {/* Enunciado */}
             <div className="px-5 py-4">
-              <label className="block text-sm font-medium text-black mb-2">
+              <label className="block text-sm font-medium text-ink mb-2">
                 Enunciado
               </label>
               <textarea
                 name="enunciado"
                 required
                 rows={3}
-                className="w-full bg-[#F2F2F7] border-0 rounded-xl px-4 py-3 text-sm text-black placeholder-[#8E8E93] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40 resize-none"
+                className="w-full bg-surface-muted border-0 rounded-xl px-4 py-3 text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-accent/40 resize-none"
                 placeholder="Escribe la pregunta aquí..."
               />
             </div>
 
             {/* Opciones */}
             <div className="px-5 py-4 space-y-3">
-              <label className="block text-sm font-medium text-black">
+              <label className="block text-sm font-medium text-ink">
                 Opciones de respuesta
               </label>
               {[
@@ -102,14 +102,14 @@ export default async function AdminPreguntasPage() {
                 { name: 'opcionC', label: 'C' },
               ].map((op) => (
                 <div key={op.name} className="flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-[#007AFF] text-white text-sm font-semibold flex items-center justify-center flex-shrink-0">
+                  <span className="w-8 h-8 rounded-full bg-accent text-on-accent text-sm font-semibold flex items-center justify-center flex-shrink-0">
                     {op.label}
                   </span>
                   <input
                     type="text"
                     name={op.name}
                     required
-                    className="flex-1 bg-[#F2F2F7] border-0 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40"
+                    className="flex-1 bg-surface-muted border-0 rounded-xl px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/40"
                     placeholder={`Texto de la opción ${op.label}`}
                   />
                 </div>
@@ -119,13 +119,13 @@ export default async function AdminPreguntasPage() {
             {/* Respuesta correcta y dificultad */}
             <div className="px-5 py-4 grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm font-medium text-black mb-2">
+                <label className="block text-sm font-medium text-ink mb-2">
                   Correcta
                 </label>
                 <select
                   name="respuestaCorrecta"
                   required
-                  className="w-full bg-[#F2F2F7] border-0 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40"
+                  className="w-full bg-surface-muted border-0 rounded-xl px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/40"
                 >
                   <option value="A">A</option>
                   <option value="B">B</option>
@@ -133,12 +133,12 @@ export default async function AdminPreguntasPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-black mb-2">
+                <label className="block text-sm font-medium text-ink mb-2">
                   Dificultad
                 </label>
                 <select
                   name="dificultad"
-                  className="w-full bg-[#F2F2F7] border-0 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40"
+                  className="w-full bg-surface-muted border-0 rounded-xl px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/40"
                 >
                   <option value="facil">Fácil</option>
                   <option value="media">Media</option>
@@ -149,30 +149,30 @@ export default async function AdminPreguntasPage() {
 
             {/* Explicación */}
             <div className="px-5 py-4">
-              <label className="block text-sm font-medium text-black mb-2">
+              <label className="block text-sm font-medium text-ink mb-2">
                 Explicación
               </label>
               <textarea
                 name="explicacion"
                 rows={2}
-                className="w-full bg-[#F2F2F7] border-0 rounded-xl px-4 py-3 text-sm text-black placeholder-[#8E8E93] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40 resize-none"
+                className="w-full bg-surface-muted border-0 rounded-xl px-4 py-3 text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-accent/40 resize-none"
                 placeholder="¿Por qué esa es la respuesta correcta?"
               />
             </div>
 
             {/* Pista */}
             <div className="px-5 py-4">
-              <label htmlFor="pista-nueva" className="block text-sm font-medium text-black mb-1">
+              <label htmlFor="pista-nueva" className="block text-sm font-medium text-ink mb-1">
                 Pista (opcional)
               </label>
-              <p className="mb-2 text-xs text-[#8E8E93]">
+              <p className="mb-2 text-xs text-ink-muted">
                 Ayuda al estudiante sin darle la respuesta directa.
               </p>
               <textarea
                 id="pista-nueva"
                 name="pista"
                 rows={2}
-                className="w-full bg-[#F2F2F7] border-0 rounded-xl px-4 py-3 text-sm text-black placeholder-[#8E8E93] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40 resize-none"
+                className="w-full bg-surface-muted border-0 rounded-xl px-4 py-3 text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-accent/40 resize-none"
                 placeholder="Ej. Recuerda qué magnitud se conserva en un nodo."
               />
             </div>
@@ -181,7 +181,7 @@ export default async function AdminPreguntasPage() {
             <div className="px-5 py-4">
               <button
                 type="submit"
-                className="w-full bg-[#007AFF] hover:bg-[#0066DD] active:scale-[0.98] text-white font-semibold py-3.5 rounded-xl transition-all"
+                className="w-full bg-accent hover:bg-accent-hover active:scale-[0.98] text-on-accent font-semibold py-3.5 rounded-xl transition-all"
               >
                 Guardar pregunta
               </button>
@@ -190,9 +190,9 @@ export default async function AdminPreguntasPage() {
         </section>
 
         {/* Lista de últimas preguntas estilo iOS */}
-        <section className="glass-card-strong rounded-[20px] overflow-hidden">
-          <div className="px-5 pt-5 pb-3 border-b border-white/10">
-            <h2 className="text-sm font-semibold text-[#8E8E93] uppercase tracking-wide">
+        <section className="card rounded-card overflow-hidden">
+          <div className="px-5 pt-5 pb-3 border-b border-line">
+            <h2 className="text-sm font-semibold text-ink-muted uppercase tracking-wide">
               Banco de preguntas
             </h2>
           </div>
@@ -209,19 +209,19 @@ export default async function AdminPreguntasPage() {
           >
           {ultimasPreguntas.length === 0 ? (
             <div className="px-5 py-10 text-center">
-              <p className="text-sm text-[#8E8E93]">
+              <p className="text-sm text-ink-muted">
                 Aún no hay preguntas en el banco.
               </p>
             </div>
           ) : (
-            <ul className="divide-y divide-white/10">
+            <ul className="divide-y divide-line">
               {ultimasPreguntas.map((p) => {
                 const colores: Record<string, string> = {
-                  facil: 'bg-[#34C759]',
-                  media: 'bg-[#FF9500]',
-                  dificil: 'bg-[#FF3B30]',
+                  facil: 'bg-success',
+                  media: 'bg-warning',
+                  dificil: 'bg-danger',
                 };
-                const color = colores[p.dificultad || 'media'] || 'bg-[#8E8E93]';
+                const color = colores[p.dificultad || 'media'] || 'bg-ink-subtle';
 
                 return (
                   <li
@@ -230,23 +230,23 @@ export default async function AdminPreguntasPage() {
                     data-search={`${p.enunciado} ${p.subareaNombre ?? ''}`}
                     data-subarea={p.subareaId ?? ''}
                     data-difficulty={p.dificultad ?? 'media'}
-                    className="px-5 py-4 transition-colors hover:bg-white/[0.03]"
+                    className="px-5 py-4 transition-colors hover:bg-surface-muted"
                   >
                     <div className="flex items-start gap-3">
                       <div className={`w-2 h-2 rounded-full ${color} mt-2 flex-shrink-0`} />
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm text-black leading-snug">
+                        <p className="text-sm text-ink leading-snug">
                           {p.enunciado}
                         </p>
                         <div className="flex items-center gap-3 mt-2">
-                          <span className="text-xs text-[#8E8E93]">
-                            Correcta: <span className="font-semibold text-black">{p.respuestaCorrecta}</span>
+                          <span className="text-xs text-ink-muted">
+                            Correcta: <span className="font-semibold text-ink">{p.respuestaCorrecta}</span>
                           </span>
-                          <span className="text-xs text-[#8E8E93] capitalize">
+                          <span className="text-xs text-ink-muted capitalize">
                             {p.dificultad}
                           </span>
                           {p.subareaNombre && (
-                            <span className="truncate text-xs text-slate-400">
+                            <span className="truncate text-xs text-ink-muted">
                               {p.subareaNombre}
                             </span>
                           )}
@@ -255,7 +255,7 @@ export default async function AdminPreguntasPage() {
                       <div className="flex shrink-0 items-center gap-1">
                         <Link
                           href={`/admin/preguntas/${p.id}/editar`}
-                          className="inline-flex min-h-12 items-center rounded-lg px-3 text-xs font-medium text-blue-300 transition-[transform,background-color] duration-150 hover:bg-blue-400/10 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-300"
+                          className="inline-flex min-h-12 items-center rounded-lg px-3 text-xs font-medium text-accent transition-[transform,background-color] duration-150 hover:bg-accent-soft active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
                         >
                           Editar
                         </Link>
@@ -271,7 +271,7 @@ export default async function AdminPreguntasPage() {
         </section>
 
         {/* Info footer estilo iOS */}
-        <p className="text-xs text-[#8E8E93] text-center px-5 pb-4">
+        <p className="text-xs text-ink-muted text-center px-5 pb-4">
           Los cambios se aplican automáticamente
         </p>
       </div>

@@ -33,12 +33,12 @@ export default function EliminarVideoButton({ subareaId }: { subareaId: number }
         type="button"
         onClick={eliminar}
         disabled={pending}
-        className="rounded-xl border border-rose-400/25 px-4 py-3 text-sm font-semibold text-rose-300 transition hover:bg-rose-400/10 disabled:opacity-50"
+        className="rounded-xl border border-danger/25 px-4 py-3 text-sm font-semibold text-danger transition hover:bg-danger-soft disabled:opacity-50"
       >
         {pending ? 'Eliminando...' : 'Eliminar video'}
       </button>
       {error && (
-        <p role="alert" className="text-sm text-rose-300">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}

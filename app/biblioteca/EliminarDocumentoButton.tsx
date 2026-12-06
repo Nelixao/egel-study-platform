@@ -40,12 +40,12 @@ export default function EliminarDocumentoButton({ id }: { id: number }) {
         type="button"
         onClick={eliminar}
         disabled={pending}
-        className="rounded-xl border border-rose-400/30 bg-rose-400/10 px-5 py-2.5 text-sm font-semibold text-rose-200 transition hover:bg-rose-400/20 disabled:cursor-wait disabled:opacity-60"
+        className="rounded-xl border border-danger/30 bg-danger-soft px-5 py-2.5 text-sm font-semibold text-danger transition hover:bg-danger-soft disabled:cursor-wait disabled:opacity-60"
       >
         {pending ? 'Eliminando...' : 'Eliminar documento'}
       </button>
       {error && (
-        <p role="alert" className="max-w-xl text-sm text-rose-300">
+        <p role="alert" className="max-w-xl text-sm text-danger">
           {error}
         </p>
       )}

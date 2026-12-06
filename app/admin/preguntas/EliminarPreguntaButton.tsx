@@ -33,12 +33,12 @@ export default function EliminarPreguntaButton({ id }: { id: number }) {
         type="button"
         onClick={eliminar}
         disabled={pending}
-        className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-rose-300 transition hover:bg-rose-400/10 disabled:opacity-50"
+        className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-danger transition hover:bg-danger-soft disabled:opacity-50"
       >
         {pending ? 'Eliminando...' : 'Eliminar'}
       </button>
       {error && (
-        <p role="alert" className="max-w-48 text-right text-xs text-rose-300">
+        <p role="alert" className="max-w-48 text-right text-xs text-danger">
           {error}
         </p>
       )}

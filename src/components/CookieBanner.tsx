@@ -31,21 +31,21 @@ export default function CookieBanner() {
 
   return (
     <div className="cookie-banner fixed bottom-4 left-4 right-4 z-[100] animate-slide-up md:left-auto md:right-6 md:max-w-md">
-      <div className="glass-card-strong rounded-[22px] p-5 shadow-xl shadow-black/10 border border-black/5">
+      <div className="card p-5">
         <div className="flex items-start gap-3 mb-3">
-          <div className="w-9 h-9 rounded-full bg-[#007AFF]/10 flex items-center justify-center flex-shrink-0">
+          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-accent-soft">
             <span className="text-lg">🍪</span>
           </div>
           <div>
-            <h3 className="font-semibold text-black text-sm">
+            <h3 className="text-sm font-semibold text-ink">
               Usamos cookies
             </h3>
-            <p className="text-xs text-black/60 mt-1 leading-relaxed">
+            <p className="mt-1 text-xs leading-relaxed text-ink-muted">
               Utilizamos almacenamiento local para guardar tu progreso de
               estudio. No usamos cookies de rastreo publicitario.{' '}
               <Link
                 href="/legal/cookies"
-                className="text-[#007AFF] font-medium hover:underline"
+                className="font-medium text-accent hover:underline"
               >
                 Más información
               </Link>
@@ -56,13 +56,13 @@ export default function CookieBanner() {
         <div className="flex gap-2">
           <button
             onClick={rechazar}
-            className="flex-1 px-4 py-2.5 rounded-xl bg-black/[0.05] text-black/70 text-sm font-medium hover:bg-black/[0.08] tap-scale"
+            className="btn btn-secondary flex-1 text-sm"
           >
             Solo esenciales
           </button>
           <button
             onClick={aceptar}
-            className="flex-1 px-4 py-2.5 rounded-xl bg-[#007AFF] text-white text-sm font-semibold hover:bg-[#0066DD] tap-scale"
+            className="btn btn-primary flex-1 text-sm"
           >
             Aceptar
           </button>

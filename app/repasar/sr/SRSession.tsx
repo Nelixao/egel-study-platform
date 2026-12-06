@@ -63,23 +63,23 @@ export default function SRSession({
   }
 
   return (
-    <main className="bg-ios-canvas min-h-screen">
-      <header className="glass-nav">
-        <div className="max-w-3xl mx-auto px-5 py-6">
+    <main className="min-h-screen bg-canvas">
+      <header>
+        <div className="mx-auto max-w-3xl px-5 pb-2 pt-10 sm:pt-14">
           <Link
             href="/hoy"
-            className="text-sm text-[#007AFF] hover:underline mb-3 inline-block"
+            className="mb-4 inline-block text-sm font-medium text-accent hover:text-accent-hover"
           >
             ← Volver a Hoy
           </Link>
-          <p className="text-xs font-semibold text-violet-300 uppercase tracking-widest">
+          <p className="eyebrow">
             Repaso espaciado
           </p>
-          <h1 className="text-3xl font-bold text-slate-100 tracking-tight mt-1">
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
             Tarjetas de hoy
           </h1>
           {cargado && (
-            <p className="text-sm text-slate-300 mt-2">
+            <p className="mt-2 text-sm text-ink-muted">
               {completadas} de {total}{' '}
               {total === 1 ? 'tarjeta completada' : 'tarjetas completadas'}
             </p>
@@ -89,24 +89,24 @@ export default function SRSession({
 
       <div className="max-w-3xl mx-auto px-5 py-8">
         {!cargado ? (
-          <div className="glass-card-strong rounded-[22px] p-8 text-center text-sm text-slate-400">
+          <div className="card p-8 text-center text-sm text-ink-muted">
             Cargando tarjetas de repaso…
           </div>
         ) : total === 0 ? (
-          <div className="glass-card-strong rounded-[22px] p-8 text-center">
+          <div className="card p-8 text-center">
             <p className="text-4xl mb-3" aria-hidden="true">
               🎉
             </p>
-            <h2 className="text-xl font-semibold text-slate-100">
+            <h2 className="text-xl font-semibold text-ink">
               No tienes tarjetas pendientes hoy
             </h2>
-            <p className="text-sm text-slate-300 mt-2">
+            <p className="mt-2 text-sm text-ink-muted">
               Las tarjetas aparecen aquí según los intervalos de repaso. ¡Sigue
               practicando para generar más!
             </p>
             <Link
               href="/simulador"
-              className="inline-flex mt-5 bg-gradient-to-r from-violet-500 to-indigo-500 hover:brightness-110 text-white text-sm font-semibold px-5 py-3 rounded-xl tap-scale transition-all shadow-md shadow-violet-500/20"
+              className="btn btn-primary mt-5"
             >
               Ir al simulador
             </Link>
@@ -114,10 +114,10 @@ export default function SRSession({
         ) : actual ? (
           <div className="space-y-4">
             <div className="flex items-center justify-between px-1 mb-2">
-              <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest">
+              <p className="eyebrow">
                 {actual.subareaNombre}
               </p>
-              <p className="text-xs font-mono text-slate-500">
+              <p className="text-xs tabular-nums text-ink-subtle">
                 {completadas + 1} / {total}
               </p>
             </div>
@@ -134,14 +134,14 @@ export default function SRSession({
             />
           </div>
         ) : (
-          <div className="glass-card-strong rounded-[22px] p-8 text-center">
+          <div className="card p-8 text-center">
             <p className="text-4xl mb-3" aria-hidden="true">
               ✅
             </p>
-            <h2 className="text-xl font-semibold text-slate-100">
+            <h2 className="text-xl font-semibold text-ink">
               ¡Sesión completada!
             </h2>
-            <p className="text-sm text-slate-300 mt-2">
+            <p className="mt-2 text-sm text-ink-muted">
               Repasaste {completadas}{' '}
               {completadas === 1 ? 'tarjeta' : 'tarjetas'} hoy. Los intervalos
               se actualizaron según tus respuestas.
@@ -149,13 +149,13 @@ export default function SRSession({
             <div className="flex flex-col sm:flex-row gap-3 justify-center mt-5">
               <Link
                 href="/hoy"
-                className="inline-flex items-center justify-center bg-gradient-to-r from-violet-500 to-indigo-500 hover:brightness-110 text-white text-sm font-semibold px-5 py-3 rounded-xl tap-scale transition-all shadow-md shadow-violet-500/20"
+                className="btn btn-primary"
               >
                 Volver a Hoy
               </Link>
               <Link
                 href="/simulador"
-                className="inline-flex items-center justify-center bg-white/5 border border-white/10 text-slate-200 text-sm font-semibold px-5 py-3 rounded-xl hover:bg-white/10 tap-scale transition-all"
+                className="btn btn-secondary"
               >
                 Seguir practicando
               </Link>

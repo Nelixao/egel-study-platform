@@ -25,35 +25,22 @@ export default async function SimuladorPage() {
   }));
 
   return (
-    <main className="bg-ios-canvas min-h-screen">
-      <header className="glass-nav sticky top-16 z-40">
-        <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-sm text-[#007AFF] hover:underline mb-3"
-          >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2.5}
-                d="M15 19l-7-7 7-7"
-              />
-            </svg>
-            Volver al inicio
-          </Link>
-          <h1 className="text-3xl font-bold text-black tracking-tight">
-            Zona de Práctica
-          </h1>
-          <p className="text-sm text-black/50 mt-1">
-            Elige entre practicar con feedback inmediato o simular un examen cronometrado.
-          </p>
-        </div>
+    <main className="min-h-screen bg-canvas">
+      <header className="mx-auto max-w-3xl px-4 pb-2 pt-10 sm:px-6 sm:pt-14">
+        <Link
+          href="/"
+          className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover"
+        >
+          <span aria-hidden="true">←</span>
+          Volver al inicio
+        </Link>
+        <p className="eyebrow">Simulador</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+          Zona de Práctica
+        </h1>
+        <p className="mt-2 text-base text-ink-muted">
+          Elige entre practicar con feedback inmediato o simular un examen cronometrado.
+        </p>
       </header>
 
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">

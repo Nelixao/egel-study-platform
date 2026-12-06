@@ -88,7 +88,7 @@ export default function EstudioErrorModal({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/75 p-4 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-overlay p-4 backdrop-blur-sm sm:p-6"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !guardando) onClose();
       }}
@@ -96,17 +96,17 @@ export default function EstudioErrorModal({
       <section
         aria-labelledby="estudio-error-titulo"
         aria-modal="true"
-        className="my-auto max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-[24px] border border-white/10 bg-gradient-to-br from-slate-800/95 to-slate-900/95 p-5 text-slate-200 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.8)] backdrop-blur-2xl sm:p-7"
+        className="my-auto max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-card border border-line bg-surface p-5 text-ink sm:p-7"
         role="dialog"
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-violet-300">
+            <p className="eyebrow text-accent">
               Active recall · Aprender del error
             </p>
             <h2
               id="estudio-error-titulo"
-              className="mt-2 text-xl font-bold tracking-tight text-slate-100 sm:text-2xl"
+              className="mt-2 text-xl font-semibold tracking-tight text-ink sm:text-2xl"
             >
               Estudio activo por error
             </h2>
@@ -116,7 +116,7 @@ export default function EstudioErrorModal({
             onClick={onClose}
             disabled={guardando}
             aria-label="Cerrar"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-colors hover:bg-white/10 disabled:opacity-50"
+            className="btn btn-ghost min-h-11 min-w-11 p-0"
           >
             <svg
               className="h-5 w-5"
@@ -135,36 +135,36 @@ export default function EstudioErrorModal({
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+          <div className="rounded-card border border-line bg-surface-muted p-4 sm:p-5">
+            <p className="eyebrow">
               Pregunta
             </p>
-            <p className="mt-2 text-base font-medium leading-relaxed text-slate-100">
+            <p className="mt-2 text-base font-medium leading-relaxed text-ink">
               {pregunta.enunciado}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-emerald-300/25 bg-emerald-300/[0.08] p-4 sm:p-5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-emerald-300">
-              Respuesta correcta · {pregunta.respuestaCorrecta}
+          <div className="rounded-card border border-success/30 bg-success-soft p-4 sm:p-5">
+            <p className="eyebrow text-success">
+              <span aria-hidden="true">✓ </span>Respuesta correcta · {pregunta.respuestaCorrecta}
             </p>
-            <p className="mt-2 leading-relaxed text-emerald-100">
+            <p className="mt-2 leading-relaxed text-ink">
               {respuestaCorrecta}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-violet-300/15 bg-violet-300/[0.05] p-4 sm:p-5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-violet-200">
+          <div className="rounded-card border border-line p-4 sm:p-5">
+            <p className="eyebrow">
               Explicación
             </p>
-            <p className="mt-2 whitespace-pre-wrap text-sm leading-loose text-slate-200">
+            <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-ink">
               {pregunta.explicacion || 'Esta pregunta aún no tiene explicación.'}
             </p>
           </div>
 
           {!leccion && (
             <p
-              className="rounded-xl border border-amber-300/20 bg-amber-300/[0.07] px-4 py-3 text-sm leading-relaxed text-amber-100"
+              className="rounded-card border border-warning/30 bg-warning-soft px-4 py-3 text-sm leading-relaxed text-ink"
               role="status"
             >
               Esta pregunta no tiene una lección vinculada. Puedes crear una
@@ -175,7 +175,7 @@ export default function EstudioErrorModal({
           <div className="space-y-2">
             <label
               htmlFor="nota-estudio-error"
-              className="block text-sm font-semibold text-slate-100"
+              className="block text-sm font-semibold text-ink"
             >
               Tu reflexión
             </label>
@@ -186,10 +186,10 @@ export default function EstudioErrorModal({
               onChange={(event) => setNota(event.target.value)}
               maxLength={10000}
               placeholder="Escribe con tus palabras qué aprendiste de este error..."
-              className="min-h-36 w-full resize-y rounded-2xl border border-slate-600/70 bg-slate-950/50 px-4 py-3 text-base leading-relaxed text-slate-100 placeholder:text-slate-500 focus:border-violet-300/60 focus:outline-none focus:ring-2 focus:ring-violet-300/20"
+              className="min-h-36 w-full resize-y rounded-card border border-line bg-surface px-4 py-3 text-base leading-relaxed text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
             />
             {leccion && (
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-ink-subtle">
                 Se añadirá al final de «{leccion.titulo}».
               </p>
             )}
@@ -197,7 +197,7 @@ export default function EstudioErrorModal({
 
           {error && (
             <p
-              className="rounded-xl border border-rose-300/20 bg-rose-300/[0.08] px-4 py-3 text-sm text-rose-200"
+              className="rounded-card border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger"
               role="alert"
             >
               {error}
@@ -209,7 +209,7 @@ export default function EstudioErrorModal({
               type="button"
               onClick={onClose}
               disabled={guardando}
-              className="min-h-12 rounded-xl border border-white/10 bg-white/5 px-5 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/10 disabled:opacity-50"
+              className="btn btn-secondary min-h-12 px-5"
             >
               Cancelar
             </button>
@@ -217,7 +217,7 @@ export default function EstudioErrorModal({
               type="button"
               onClick={guardarYEstudiar}
               disabled={!leccion || !nota.trim() || guardando}
-              className="min-h-12 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-5 text-sm font-semibold text-white shadow-lg shadow-violet-950/30 transition-[transform,filter] duration-150 hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:brightness-100"
+              className="btn btn-primary min-h-12 px-5"
             >
               {guardando ? 'Guardando…' : 'Guardar y Estudiar'}
             </button>

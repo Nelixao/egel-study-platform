@@ -5,6 +5,7 @@ import {
   obtenerProgresoPorSubarea,
   type PrecisionSubarea,
 } from '@/lib/progreso';
+import { estiloDeArea, type AreaEstilo } from '@/lib/area-estilo';
 
 type Tema = {
   id: string;
@@ -25,7 +26,7 @@ type Area = {
   numero: number;
   nombre: string;
   reactivos: number;
-  color: string;
+  estilo: AreaEstilo;
   subareas: Subarea[];
 };
 
@@ -35,7 +36,7 @@ const areas: Area[] = [
     numero: 1,
     nombre: 'Implementación de hardware',
     reactivos: 49,
-    color: '#FF9500',
+    estilo: estiloDeArea('hardware'),
     subareas: [
       {
         id: '1-1',
@@ -119,7 +120,7 @@ const areas: Area[] = [
     numero: 2,
     nombre: 'Implementación de redes de computadoras',
     reactivos: 41,
-    color: '#5856D6',
+    estilo: estiloDeArea('redes'),
     subareas: [
       {
         id: '2-1',
@@ -190,7 +191,7 @@ const areas: Area[] = [
     numero: 3,
     nombre: 'Desarrollo de software',
     reactivos: 50,
-    color: '#34C759',
+    estilo: estiloDeArea('software'),
     subareas: [
       {
         id: '3-1',
@@ -273,7 +274,7 @@ const transversales: Area[] = [
     numero: 1,
     nombre: 'Comprensión lectora',
     reactivos: 30,
-    color: '#5AC8FA',
+    estilo: estiloDeArea('comprension-lectora'),
     subareas: [
       {
         id: 'comp-lectora',
@@ -295,7 +296,7 @@ const transversales: Area[] = [
     numero: 2,
     nombre: 'Redacción indirecta',
     reactivos: 30,
-    color: '#AF52DE',
+    estilo: estiloDeArea('redaccion-indirecta'),
     subareas: [
       {
         id: 'redac-indirecta',
@@ -401,38 +402,38 @@ export default function TemarioInteractivo() {
   return (
     <div className="space-y-8">
       {/* Progreso global - glass hero */}
-      <section className="glass-elevated rounded-[24px] p-6 md:p-7">
+      <section className="card rounded-card p-6 md:p-7">
         <div className="flex items-center justify-between mb-5 gap-4 flex-wrap">
           <div>
-            <p className="text-[10px] font-semibold text-[#8E8E93] uppercase tracking-[0.14em]">
+            <p className="text-[10px] font-semibold text-ink-muted uppercase tracking-[0.14em]">
               Precisión general
             </p>
-            <p className="text-4xl font-bold text-black tracking-tight mt-1.5 tabular-nums">
+            <p className="text-4xl font-bold text-ink tracking-tight mt-1.5 tabular-nums">
               {progresoGlobal.precision}
-              <span className="text-xl text-black/30 ml-0.5">%</span>
+              <span className="text-xl text-ink-subtle ml-0.5">%</span>
             </p>
-            <p className="text-xs text-black/50 mt-1.5">
+            <p className="text-xs text-ink-muted mt-1.5">
               {progresoGlobal.correctas} de {progresoGlobal.total} respuestas correctas
             </p>
           </div>
         </div>
 
-        <div className="h-2.5 bg-black/[0.05] rounded-full overflow-hidden shadow-inner">
+        <div className="h-2.5 bg-surface-muted rounded-full overflow-hidden">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#007AFF] via-[#4A8FE7] to-[#5856D6] transition-all duration-700 ease-out relative"
+            className="h-full rounded-full bg-accent transition-all duration-700 ease-out relative"
             style={{ width: `${progresoGlobal.precision}%` }}
           >
-            <div className="absolute inset-0 bg-gradient-to-b from-white/30 to-transparent rounded-full" />
+            <div className="absolute inset-0 bg-surface-muted to-transparent rounded-full" />
           </div>
         </div>
       </section>
 
       {/* Info del examen */}
-      <section className="glass-elevated rounded-[24px] p-6">
+      <section className="card rounded-card p-6">
         <div className="flex items-start gap-4">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#007AFF]/15 to-[#5856D6]/15 flex items-center justify-center flex-shrink-0 border border-white/60">
+          <div className="w-11 h-11 rounded-card bg-accent-soft flex items-center justify-center flex-shrink-0 border border-line">
             <svg
-              className="w-5 h-5 text-[#007AFF]"
+              className="w-5 h-5 text-accent"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -446,14 +447,14 @@ export default function TemarioInteractivo() {
             </svg>
           </div>
           <div className="flex-1">
-            <h2 className="font-semibold text-black text-sm">
+            <h2 className="font-semibold text-ink text-sm">
               Sobre este temario
             </h2>
-            <p className="text-sm text-black/60 mt-2 leading-relaxed">
+            <p className="text-sm text-ink-muted mt-2 leading-relaxed">
               El Ceneval no publica la lista oficial de temas. Esta es una guía
               de estudio propuesta a partir de las subáreas oficiales de la guía
               del sustentante. Los temas con la etiqueta{' '}
-              <span className="inline-flex items-center gap-1 mx-0.5 px-2 py-0.5 rounded-md bg-[#34C759]/15 text-[#34C759] text-[11px] font-semibold border border-[#34C759]/20">
+              <span className="inline-flex items-center gap-1 mx-0.5 px-2 py-0.5 rounded-md bg-success-soft text-success text-[11px] font-semibold border border-success/20">
                 Contenido disponible
               </span>{' '}
               ya tienen lecciones en tu plataforma.
@@ -465,13 +466,13 @@ export default function TemarioInteractivo() {
       {/* Sección Disciplinar */}
       <section>
         <div className="mb-5 px-1">
-          <p className="text-[10px] font-semibold text-[#8E8E93] uppercase tracking-[0.14em]">
+          <p className="text-[10px] font-semibold text-ink-muted uppercase tracking-[0.14em]">
             Sección
           </p>
-          <h2 className="text-2xl font-bold text-black tracking-tight mt-1">
+          <h2 className="text-2xl font-bold text-ink tracking-tight mt-1">
             Disciplinar específica de la profesión
           </h2>
-          <p className="text-sm text-black/50 mt-1">
+          <p className="text-sm text-ink-muted mt-1">
             140 reactivos · 3 áreas · 10 subáreas
           </p>
         </div>
@@ -490,13 +491,13 @@ export default function TemarioInteractivo() {
       {/* Sección Transversal */}
       <section>
         <div className="mb-5 px-1">
-          <p className="text-[10px] font-semibold text-[#8E8E93] uppercase tracking-[0.14em]">
+          <p className="text-[10px] font-semibold text-ink-muted uppercase tracking-[0.14em]">
             Sección
           </p>
-          <h2 className="text-2xl font-bold text-black tracking-tight mt-1">
+          <h2 className="text-2xl font-bold text-ink tracking-tight mt-1">
             Transversal de Lenguaje y Comunicación
           </h2>
-          <p className="text-sm text-black/50 mt-1">
+          <p className="text-sm text-ink-muted mt-1">
             60 reactivos · 2 áreas · común a todas las profesiones
           </p>
         </div>
@@ -526,64 +527,49 @@ function AreaBlock({
   const resumen = resumirArea(area, progreso);
 
   return (
-    <div className="glass-elevated rounded-[24px] overflow-hidden">
+    <div className="card rounded-card overflow-hidden">
       {/* Header del área */}
       <button
         type="button"
-        className="w-full px-6 pt-6 pb-5 border-b border-black/[0.06] relative text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-blue-400"
+        className="w-full px-6 pt-6 pb-5 border-b border-line relative text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-accent"
         aria-expanded={expandida}
         onClick={() => setExpandida((actual) => !actual)}
       >
-        {/* Glow de fondo según color del área */}
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 opacity-[0.04] pointer-events-none"
-          style={{
-            background: `radial-gradient(circle at top right, ${area.color} 0%, transparent 60%)`,
-          }}
-        />
-
         <span className="relative flex items-start justify-between gap-4">
           <span className="flex-1 min-w-0">
             <span className="flex items-center gap-2.5 mb-2">
               <span
-                className="w-7 h-7 rounded-xl flex items-center justify-center text-white text-xs font-bold flex-shrink-0 shadow-sm"
-                style={{
-                  background: `linear-gradient(135deg, ${area.color}, ${area.color}CC)`,
-                }}
+                className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0 ${area.estilo.fondoSuave} ${area.estilo.texto}`}
               >
                 {area.numero}
               </span>
-              <span className="text-[10px] font-semibold text-black/50 uppercase tracking-[0.12em]">
+              <span className="text-[10px] font-semibold text-ink-muted uppercase tracking-[0.12em]">
                 {area.reactivos} reactivos
               </span>
             </span>
-            <span className="block font-bold text-black text-lg tracking-tight leading-snug">
+            <span className="block font-bold text-ink text-lg tracking-tight leading-snug">
               {area.nombre}
             </span>
           </span>
 
           <span className="text-right flex-shrink-0">
-            <span className="block text-3xl font-bold text-black tracking-tight tabular-nums">
+            <span className="block text-3xl font-bold text-ink tracking-tight tabular-nums">
               {resumen.precision}
-              <span className="text-base text-black/30 ml-0.5">%</span>
+              <span className="text-base text-ink-subtle ml-0.5">%</span>
             </span>
-            <span className="block text-[11px] text-black/40 font-medium tabular-nums">
+            <span className="block text-[11px] text-ink-subtle font-medium tabular-nums">
               {resumen.correctas} / {resumen.total} correctas
             </span>
           </span>
         </span>
 
-        <span className="relative mt-4 flex h-1.5 overflow-hidden rounded-full bg-slate-700/80 shadow-inner">
+        <span className="relative mt-4 flex h-1.5 overflow-hidden rounded-full bg-surface-muted">
           <span
-            className="h-full rounded-full transition-all duration-700 ease-out"
-            style={{
-              width: `${resumen.precision}%`,
-              background: `linear-gradient(90deg, ${area.color}, ${area.color}DD)`,
-            }}
+            className={`h-full rounded-full transition-all duration-700 ease-out ${area.estilo.fondo}`}
+            style={{ width: `${resumen.precision}%` }}
           />
         </span>
-        <span className="relative mt-3 flex items-center justify-end gap-2 text-xs font-medium text-slate-400">
+        <span className="relative mt-3 flex items-center justify-end gap-2 text-xs font-medium text-ink-muted">
           {expandida ? 'Ocultar subtemas' : 'Expandir subtemas'}
           <svg
             aria-hidden="true"
@@ -604,13 +590,13 @@ function AreaBlock({
 
       {/* Subáreas */}
       {expandida && (
-        <div className="divide-y divide-black/[0.05]">
+        <div className="divide-y divide-line">
           {area.subareas.map((sub) => (
             <SubareaBlock
               key={sub.id}
               subarea={sub}
               progreso={progreso}
-              color={area.color}
+              estilo={area.estilo}
             />
           ))}
         </div>
@@ -622,31 +608,26 @@ function AreaBlock({
 function SubareaBlock({
   subarea,
   progreso,
-  color,
+  estilo,
 }: {
   subarea: Subarea;
   progreso: PrecisionSubarea[];
-  color: string;
+  estilo: AreaEstilo;
 }) {
   const resumen = resumirSlugs(slugsPorSubarea[subarea.id] ?? [], progreso);
 
   return (
     <div className="px-6 py-5">
       <div className="flex items-center justify-between mb-4 gap-3 flex-wrap">
-        <h4 className="font-semibold text-black text-sm leading-snug">
+        <h4 className="font-semibold text-ink text-sm leading-snug">
           {subarea.nombre}
         </h4>
         <div className="flex items-center gap-2 flex-shrink-0">
-          <span className="text-[11px] font-semibold text-black/50 tabular-nums">
+          <span className="text-[11px] font-semibold text-ink-muted tabular-nums">
             {resumen.precision}% · {resumen.correctas}/{resumen.total}
           </span>
           <span
-            className="text-[10px] font-semibold px-2 py-0.5 rounded-md border"
-            style={{
-              backgroundColor: `${color}10`,
-              borderColor: `${color}25`,
-              color,
-            }}
+            className={`text-[10px] font-semibold px-2 py-0.5 rounded-md ${estilo.fondoSuave} ${estilo.texto}`}
           >
             {subarea.reactivos} reactivos
           </span>
@@ -654,7 +635,7 @@ function SubareaBlock({
       </div>
 
       <div
-        className="mb-4 h-2 overflow-hidden rounded-full bg-slate-200"
+        className="mb-4 h-2 overflow-hidden rounded-full bg-surface-muted"
         role="progressbar"
         aria-label={`Precisión en ${subarea.nombre}`}
         aria-valuenow={resumen.precision}
@@ -662,7 +643,7 @@ function SubareaBlock({
         aria-valuemax={100}
       >
         <div
-          className="h-full rounded-full bg-emerald-500 transition-[width] duration-300 ease-out"
+          className="h-full rounded-full bg-success transition-[width] duration-300 ease-out"
           style={{ width: `${resumen.precision}%` }}
         />
       </div>
@@ -671,20 +652,20 @@ function SubareaBlock({
         {subarea.temas.map((tema) => (
           <li
             key={tema.id}
-            className="flex items-start gap-3 rounded-2xl p-3"
+            className="flex items-start gap-3 rounded-card p-3"
           >
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-sm font-medium text-black">
+                <span className="text-sm font-medium text-ink">
                   {tema.nombre}
                 </span>
                 {tema.explicado && (
-                  <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-[#34C759]/15 text-[#34C759] border border-[#34C759]/20">
+                  <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-success-soft text-success border border-success/20">
                     Contenido disponible
                   </span>
                 )}
               </div>
-              <p className="mt-0.5 text-xs leading-relaxed text-black/50">
+              <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
                 {tema.subtemas}
               </p>
             </div>

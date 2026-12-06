@@ -45,19 +45,19 @@ export default async function EditarPreguntaPage({ params }: Props) {
     .orderBy(asc(lecciones.orden), asc(lecciones.id));
 
   return (
-    <main className="bg-ios-canvas min-h-screen animate-slide-up">
-      <header className="glass-nav sticky top-16 z-40">
+    <main className="bg-canvas min-h-screen animate-slide-up">
+      <header className="border-b border-line bg-surface sticky top-16 z-40">
         <div className="mx-auto max-w-3xl px-5 py-5">
           <Link
             href="/admin/preguntas"
-            className="mb-3 inline-flex min-h-12 items-center text-sm font-medium text-blue-300 transition-colors hover:text-blue-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+            className="mb-3 inline-flex min-h-12 items-center text-sm font-medium text-accent transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
           >
             Volver a preguntas
           </Link>
-          <h1 className="text-2xl font-semibold tracking-tight text-white">
+          <h1 className="text-2xl font-semibold tracking-tight text-ink">
             Editar pregunta
           </h1>
-          <p className="mt-1 line-clamp-2 text-sm text-slate-400">
+          <p className="mt-1 line-clamp-2 text-sm text-ink-muted">
             {pregunta.enunciado}
           </p>
         </div>

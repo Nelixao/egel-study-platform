@@ -34,7 +34,7 @@ export default function LogroModal({
 
   return (
     <div
-      className="achievement-backdrop fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 p-5 backdrop-blur-md"
+      className="achievement-backdrop fixed inset-0 z-[100] flex items-center justify-center bg-overlay p-5 backdrop-blur-sm"
       onClick={(evento) => {
         if (evento.target === evento.currentTarget) onClose();
       }}
@@ -44,17 +44,13 @@ export default function LogroModal({
         aria-modal="true"
         aria-labelledby="logro-modal-title"
         aria-describedby="logro-modal-message"
-        className="achievement-modal-enter glass-card-strong relative w-full max-w-md overflow-hidden rounded-[28px] border border-indigo-300/20 p-7 text-center shadow-[0_24px_90px_-20px_rgba(99,102,241,0.5)] sm:p-9"
+        className="achievement-modal-enter relative w-full max-w-md overflow-hidden rounded-card border border-line bg-surface p-7 text-center sm:p-9"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.2),transparent_65%)]"
-        />
         <button
           type="button"
           onClick={onClose}
           aria-label="Cerrar celebración"
-          className="absolute right-4 top-4 z-10 rounded-full p-2 text-slate-400 transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-300"
+          className="absolute right-4 top-4 z-10 rounded-full p-2 text-ink-subtle transition-colors hover:bg-surface-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
         >
           <svg
             className="h-5 w-5"
@@ -72,7 +68,7 @@ export default function LogroModal({
           </svg>
         </button>
 
-        <div className="relative mx-auto mb-5 grid h-20 w-20 place-items-center rounded-full border border-amber-300/30 bg-amber-400/10 text-amber-300 shadow-[0_0_38px_rgba(251,191,36,0.2)]">
+        <div className="relative mx-auto mb-5 grid h-20 w-20 place-items-center rounded-full bg-warning-soft text-warning">
           <svg
             className="achievement-icon h-11 w-11"
             fill="none"
@@ -90,30 +86,30 @@ export default function LogroModal({
         </div>
 
         <div className="relative">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300">
+          <p className="eyebrow text-warning">
             Logro desbloqueado
           </p>
           <h2
             id="logro-modal-title"
-            className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl"
+            className="mt-3 text-2xl font-semibold tracking-tight text-ink sm:text-3xl"
           >
             {titulo}
           </h2>
           <p
             id="logro-modal-message"
-            className="mt-3 text-sm leading-relaxed text-slate-300"
+            className="mt-3 text-sm leading-relaxed text-ink-muted"
           >
             {mensaje}
           </p>
           {detalle && (
-            <p className="mt-4 rounded-xl border border-white/10 bg-slate-950/40 px-4 py-3 text-sm font-medium text-slate-100">
+            <p className="mt-4 rounded-card bg-surface-muted px-4 py-3 text-sm font-medium text-ink">
               {detalle}
             </p>
           )}
           <button
             type="button"
             onClick={onClose}
-            className="interactive-glow mt-7 w-full rounded-2xl bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-500/20 transition duration-300 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200"
+            className="btn btn-primary mt-7 min-h-12 w-full"
           >
             {textoBoton}
           </button>

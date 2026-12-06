@@ -49,22 +49,22 @@ export default async function AdminLeccionesPage() {
   }, {});
 
   return (
-    <main className="bg-ios-canvas min-h-screen">
-      <header className="glass-nav sticky top-16 z-40">
+    <main className="bg-canvas min-h-screen">
+      <header className="border-b border-line bg-surface sticky top-16 z-40">
         <div className="mx-auto max-w-3xl px-4 py-4 sm:px-6">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-semibold text-black tracking-tight">
+              <h1 className="text-2xl font-semibold text-ink tracking-tight">
                 Lecciones
               </h1>
-              <p className="text-sm text-[#8E8E93] mt-0.5">
+              <p className="text-sm text-ink-muted mt-0.5">
                 {todasLasLecciones.length}{' '}
                 {todasLasLecciones.length === 1 ? 'lección' : 'lecciones'}
               </p>
             </div>
-            <div className="w-10 h-10 rounded-2xl bg-[#5856D6]/10 flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 rounded-card bg-accent-soft flex items-center justify-center flex-shrink-0">
               <svg
-                className="w-5 h-5 text-[#5856D6]"
+                className="w-5 h-5 text-accent"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -83,11 +83,11 @@ export default async function AdminLeccionesPage() {
 
       <div className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6">
         {/* Formulario de nueva lección */}
-        <section className="glass-card-strong rounded-[22px] overflow-hidden">
-          <div className="px-6 pt-5 pb-3 border-b border-black/[0.06] flex items-center gap-2">
-            <div className="w-7 h-7 rounded-full bg-[#007AFF]/10 flex items-center justify-center">
+        <section className="card rounded-card overflow-hidden">
+          <div className="px-6 pt-5 pb-3 border-b border-line flex items-center gap-2">
+            <div className="w-7 h-7 rounded-full bg-accent-soft flex items-center justify-center">
               <svg
-                className="w-4 h-4 text-[#007AFF]"
+                className="w-4 h-4 text-accent"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -100,7 +100,7 @@ export default async function AdminLeccionesPage() {
                 />
               </svg>
             </div>
-            <h2 className="text-sm font-semibold text-black/70 uppercase tracking-wide">
+            <h2 className="text-sm font-semibold text-ink-muted uppercase tracking-wide">
               Nueva lección
             </h2>
           </div>
@@ -110,16 +110,16 @@ export default async function AdminLeccionesPage() {
               'use server';
               await crearLeccion(formData);
             }}
-            className="divide-y divide-black/5"
+            className="divide-y divide-line"
           >
             <div className="px-6 py-4">
-              <label className="block text-sm font-medium text-black mb-2">
+              <label className="block text-sm font-medium text-ink mb-2">
                 Subárea
               </label>
               <select
                 name="subareaId"
                 required
-                className="w-full bg-[#F2F2F7] border-0 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40"
+                className="w-full bg-surface-muted border-0 rounded-xl px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/40"
               >
                 <option value="">Selecciona una subárea</option>
                 {Object.entries(subareasPorArea).map(([areaNombre, subs]) => (
@@ -136,26 +136,26 @@ export default async function AdminLeccionesPage() {
 
             <div className="px-6 py-4 grid grid-cols-1 md:grid-cols-3 gap-3">
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-black mb-2">
+                <label className="block text-sm font-medium text-ink mb-2">
                   Título
                 </label>
                 <input
                   type="text"
                   name="titulo"
                   required
-                  className="w-full bg-[#F2F2F7] border-0 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40"
+                  className="w-full bg-surface-muted border-0 rounded-xl px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/40"
                   placeholder="Ej. Introducción a circuitos"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-black mb-2">
+                <label className="block text-sm font-medium text-ink mb-2">
                   Orden
                 </label>
                 <input
                   type="number"
                   name="orden"
                   defaultValue={1}
-                  className="w-full bg-[#F2F2F7] border-0 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40"
+                  className="w-full bg-surface-muted border-0 rounded-xl px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/40"
                 />
               </div>
             </div>
@@ -163,7 +163,7 @@ export default async function AdminLeccionesPage() {
             <div className="px-5 py-4 sm:px-6">
               <label
                 htmlFor="contenido"
-                className="block text-sm font-medium text-black mb-2"
+                className="block text-sm font-medium text-ink mb-2"
               >
                 Contenido de la lección
               </label>
@@ -171,7 +171,7 @@ export default async function AdminLeccionesPage() {
                 name="contenido"
                 placeholder="Escribe la explicación de la lección aquí…"
               />
-              <p className="text-xs text-[#8E8E93] mt-2">
+              <p className="text-xs text-ink-muted mt-2">
                 Usa la barra de herramientas para dar formato, crear listas y
                 agregar tablas.
               </p>
@@ -180,7 +180,7 @@ export default async function AdminLeccionesPage() {
             <div className="px-6 py-4">
               <button
                 type="submit"
-                className="w-full bg-[#007AFF] hover:bg-[#0066DD] active:scale-[0.98] text-white font-semibold py-3.5 rounded-xl transition-all tap-scale"
+                className="w-full bg-accent hover:bg-accent-hover active:scale-[0.98] text-on-accent font-semibold py-3.5 rounded-xl transition-all tap-scale"
               >
                 Guardar lección
               </button>
@@ -189,12 +189,12 @@ export default async function AdminLeccionesPage() {
         </section>
 
         {/* Lista de lecciones recientes */}
-        <section className="glass-card-strong rounded-[22px] overflow-hidden">
-          <div className="px-6 pt-5 pb-3 border-b border-black/[0.06] flex items-center justify-between">
+        <section className="card rounded-card overflow-hidden">
+          <div className="px-6 pt-5 pb-3 border-b border-line flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-full bg-[#8E8E93]/10 flex items-center justify-center">
+              <div className="w-7 h-7 rounded-full bg-ink-subtle flex items-center justify-center">
                 <svg
-                  className="w-4 h-4 text-[#8E8E93]"
+                  className="w-4 h-4 text-ink-muted"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -207,11 +207,11 @@ export default async function AdminLeccionesPage() {
                   />
                 </svg>
               </div>
-              <h2 className="text-sm font-semibold text-black/70 uppercase tracking-wide">
+              <h2 className="text-sm font-semibold text-ink-muted uppercase tracking-wide">
                 Todas las lecciones
               </h2>
             </div>
-            <span className="text-xs text-[#8E8E93] font-medium">
+            <span className="text-xs text-ink-muted font-medium">
               {todasLasLecciones.length}
             </span>
           </div>
@@ -223,35 +223,35 @@ export default async function AdminLeccionesPage() {
           >
           {todasLasLecciones.length === 0 ? (
             <div className="px-6 py-12 text-center">
-              <p className="text-sm text-[#8E8E93]">
+              <p className="text-sm text-ink-muted">
                 Aún no hay lecciones creadas.
               </p>
             </div>
           ) : (
-            <ul className="divide-y divide-black/[0.05]">
+            <ul className="divide-y divide-line">
               {todasLasLecciones.map((l) => (
                 <li
                   key={l.id}
                   data-admin-filter-row
                   data-search={`${l.titulo} ${l.subareaNombre ?? ''} ${l.areaNombre ?? ''}`}
                   data-subarea={l.subareaId ?? ''}
-                  className="px-6 py-4 hover:bg-black/[0.02] transition-colors"
+                  className="px-6 py-4 hover:bg-surface-muted transition-colors"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-black truncate">
+                      <p className="text-sm font-semibold text-ink truncate">
                         {l.titulo}
                       </p>
                       <div className="flex items-center gap-2 mt-1">
                         {l.areaNombre && (
-                          <span className="text-xs text-[#8E8E93] truncate">
+                          <span className="text-xs text-ink-muted truncate">
                             {l.areaNombre}
                           </span>
                         )}
                         {l.subareaNombre && (
                           <>
-                            <span className="text-[#8E8E93] text-xs">·</span>
-                            <span className="text-xs text-[#8E8E93] truncate">
+                            <span className="text-ink-muted text-xs">·</span>
+                            <span className="text-xs text-ink-muted truncate">
                               {l.subareaNombre}
                             </span>
                           </>
@@ -262,7 +262,7 @@ export default async function AdminLeccionesPage() {
                     <div className="flex items-center gap-1 flex-shrink-0">
                       <Link
                         href={`/admin/lecciones/${l.id}/editar`}
-                        className="inline-flex min-h-12 items-center gap-1 rounded-lg px-3 text-xs font-medium text-[#007AFF] transition-[transform,background-color] duration-150 hover:bg-[#007AFF]/10 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400"
+                        className="inline-flex min-h-12 items-center gap-1 rounded-lg px-3 text-xs font-medium text-accent transition-[transform,background-color] duration-150 hover:bg-accent-soft active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
                       >
                         <svg
                           className="w-3.5 h-3.5"
@@ -288,7 +288,7 @@ export default async function AdminLeccionesPage() {
                       >
                         <button
                           type="submit"
-                          className="inline-flex items-center gap-1 text-xs font-medium text-[#FF3B30] hover:bg-[#FF3B30]/10 px-2.5 py-1.5 rounded-lg transition-colors"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-danger hover:bg-danger-soft px-2.5 py-1.5 rounded-lg transition-colors"
                         >
                           <svg
                             className="w-3.5 h-3.5"
