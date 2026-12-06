@@ -69,22 +69,22 @@ export default function RepasarSession({
   }
 
   return (
-    <main className="bg-ios-canvas min-h-screen">
-      <header className="glass-nav">
-        <div className="max-w-3xl mx-auto px-5 py-6">
+    <main className="min-h-screen bg-canvas">
+      <header>
+        <div className="mx-auto max-w-3xl px-5 pb-2 pt-10 sm:pt-14">
           <Link
             href="/hoy"
-            className="text-sm text-[#007AFF] hover:underline mb-3 inline-block"
+            className="mb-4 inline-block text-sm font-medium text-accent hover:text-accent-hover"
           >
             ← Volver a Hoy
           </Link>
-          <p className="text-xs font-semibold text-[#8E8E93] uppercase tracking-widest">
+          <p className="eyebrow">
             Práctica personalizada
           </p>
-          <h1 className="text-3xl font-bold text-black tracking-tight mt-1">
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
             Repasar mis errores
           </h1>
-          <p className="text-sm text-black/60 mt-2">
+          <p className="mt-2 text-sm text-ink-muted">
             {preguntasPendientes.length}{' '}
             {preguntasPendientes.length === 1
               ? 'pregunta pendiente'
@@ -95,31 +95,31 @@ export default function RepasarSession({
 
       <div className="max-w-3xl mx-auto px-5 py-8">
         {!cargado ? (
-          <div className="glass-card-strong rounded-[22px] p-8 text-center text-sm text-black/55">
+          <div className="card p-8 text-center text-sm text-ink-muted">
             Cargando tus errores guardados…
           </div>
         ) : preguntaResuelta ? (
-          <div className="glass-card-strong rounded-[22px] p-8 text-center">
+          <div className="card p-8 text-center">
             <p className="text-4xl mb-3" aria-hidden="true">
               ✅
             </p>
-            <h2 className="text-xl font-semibold text-black">
+            <h2 className="text-xl font-semibold text-ink">
               ¡Respuesta correcta!
             </h2>
-            <p className="text-sm text-black/60 mt-2">
+            <p className="mt-2 text-sm text-ink-muted">
               La pregunta ya no aparece entre tus errores pendientes.
             </p>
             <button
               type="button"
               onClick={() => setPreguntaResuelta(false)}
-              className="mt-5 bg-[#007AFF] hover:bg-[#0066DD] text-white text-sm font-semibold px-5 py-3 rounded-xl tap-scale transition-colors"
+              className="btn btn-primary mt-5"
             >
               Continuar repaso
             </button>
           </div>
         ) : siguientePregunta ? (
           <div className="space-y-4">
-            <p className="text-xs font-semibold text-[#8E8E93] uppercase tracking-widest px-1">
+            <p className="eyebrow px-1">
               {siguientePregunta.subareaNombre}
             </p>
             <Flashcards
@@ -142,14 +142,14 @@ export default function RepasarSession({
             />
           </div>
         ) : preguntasPendientes.length > 0 ? (
-          <div className="glass-card-strong rounded-[22px] p-8 text-center">
+          <div className="card p-8 text-center">
             <p className="text-4xl mb-3" aria-hidden="true">
               ✅
             </p>
-            <h2 className="text-xl font-semibold text-black">
+            <h2 className="text-xl font-semibold text-ink">
               Terminaste esta ronda
             </h2>
-            <p className="text-sm text-black/60 mt-2">
+            <p className="mt-2 text-sm text-ink-muted">
               Aún quedan {preguntasPendientes.length}{' '}
               {preguntasPendientes.length === 1
                 ? 'pregunta por reforzar'
@@ -159,26 +159,26 @@ export default function RepasarSession({
             <button
               type="button"
               onClick={reiniciarSesion}
-              className="mt-5 bg-[#007AFF] hover:bg-[#0066DD] text-white text-sm font-semibold px-5 py-3 rounded-xl tap-scale transition-colors"
+              className="btn btn-primary mt-5"
             >
               Repasar errores pendientes
             </button>
           </div>
         ) : (
-          <div className="glass-card-strong rounded-[22px] p-8 text-center">
+          <div className="card p-8 text-center">
             <p className="text-4xl mb-3" aria-hidden="true">
               🎉
             </p>
-            <h2 className="text-xl font-semibold text-black">
+            <h2 className="text-xl font-semibold text-ink">
               No tienes errores pendientes
             </h2>
-            <p className="text-sm text-black/60 mt-2">
+            <p className="mt-2 text-sm text-ink-muted">
               Las preguntas desaparecen del repaso cuando tu respuesta más reciente
               es correcta.
             </p>
             <Link
               href="/simulador"
-              className="inline-flex mt-5 bg-[#007AFF] hover:bg-[#0066DD] text-white text-sm font-semibold px-5 py-3 rounded-xl tap-scale transition-colors"
+              className="btn btn-primary mt-5"
             >
               Seguir practicando
             </Link>

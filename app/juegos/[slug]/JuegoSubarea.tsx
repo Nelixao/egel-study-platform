@@ -50,16 +50,16 @@ const JUEGOS: {
     titulo: 'Empareja Conceptos',
     descripcion: 'Une cada término con su descripción',
     Icono: Puzzle,
-    activo: 'border-cyan-300/50 bg-cyan-300/10 shadow-[0_0_32px_-10px_rgba(103,232,249,0.55)]',
-    icono: 'bg-cyan-300/15 text-cyan-200',
+    activo: 'border-accent bg-accent-soft',
+    icono: 'bg-accent-soft text-accent',
   },
   {
     id: 'ordenar',
     titulo: 'Ordenar Conceptos',
     descripcion: 'Procesos y secuencias paso a paso',
     Icono: ListOrdered,
-    activo: 'border-amber-300/50 bg-amber-300/10 shadow-[0_0_32px_-10px_rgba(252,211,77,0.55)]',
-    icono: 'bg-amber-300/15 text-amber-200',
+    activo: 'border-warning bg-warning-soft',
+    icono: 'bg-warning-soft text-warning',
   },
 ];
 
@@ -75,19 +75,19 @@ export default function JuegoSubarea({
   const [juego, setJuego] = useState<Juego | null>(null);
 
   return (
-    <main className="bg-ios-canvas-v2 min-h-screen">
+    <main className="min-h-screen bg-canvas">
       <div className="mx-auto max-w-4xl px-5 py-8 sm:px-7 md:py-12">
         <Link
           href="/juegos"
-          className="inline-flex min-h-12 items-center gap-2 rounded-full px-3 text-sm font-medium text-slate-400 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+          className="inline-flex min-h-12 items-center gap-2 rounded-card px-3 text-sm font-medium text-accent transition-colors hover:text-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />
           Todas las subáreas
         </Link>
 
         <header className="mb-7 mt-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-300">{area}</p>
-          <h1 className="mt-2 text-3xl font-semibold leading-tight text-white sm:text-4xl">{nombre}</h1>
+          <p className="eyebrow">{area}</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink md:text-4xl">{nombre}</h1>
         </header>
 
         <div role="tablist" aria-label="Tipo de juego" className="grid gap-3 sm:grid-cols-2">
@@ -102,14 +102,14 @@ export default function JuegoSubarea({
                 aria-selected={seleccionado}
                 aria-controls="panel-juego"
                 onClick={() => setJuego(id)}
-                className={`group flex min-h-[96px] items-center gap-4 rounded-3xl border px-5 py-4 text-left transition-[border-color,background-color,box-shadow,transform] duration-200 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 ${seleccionado ? activo : 'border-white/[0.08] bg-slate-900/35 hover:bg-white/[0.05]'}`}
+                className={`group flex min-h-[96px] items-center gap-4 rounded-card border-[1.5px] px-5 py-4 text-left transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${seleccionado ? activo : 'border-line bg-surface hover:border-line-strong hover:bg-surface-muted'}`}
               >
-                <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl transition-transform duration-200 group-hover:scale-105 ${icono}`}>
+                <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-card ${icono}`}>
                   <Icono aria-hidden="true" className="h-8 w-8" strokeWidth={1.75} />
                 </span>
                 <span>
-                  <span className="block text-base font-bold text-white">{titulo}</span>
-                  <span className="mt-1 block text-sm text-slate-400">{descripcion}</span>
+                  <span className="block text-base font-semibold text-ink">{titulo}</span>
+                  <span className="mt-1 block text-sm text-ink-muted">{descripcion}</span>
                 </span>
               </button>
             );
@@ -125,9 +125,9 @@ export default function JuegoSubarea({
           {juego === 'emparejar' && <JuegoEmparejar key={`${slug}-emparejar`} slug={slug} />}
           {juego === 'ordenar' && <JuegoOrdenar key={`${slug}-ordenar`} slug={slug} />}
           {juego === null && (
-            <div className="glass-card flex flex-col items-center rounded-3xl p-7 text-center sm:p-9">
-              <Puzzle aria-hidden="true" className="h-14 w-14 text-slate-500" strokeWidth={1.5} />
-              <p className="mt-4 text-sm leading-6 text-slate-400">
+            <div className="card flex flex-col items-center p-7 text-center sm:p-9">
+              <Puzzle aria-hidden="true" className="h-14 w-14 text-ink-subtle" strokeWidth={1.5} />
+              <p className="mt-4 text-sm leading-6 text-ink-muted">
                 Elige un juego para empezar a practicar en esta subárea.
               </p>
             </div>
@@ -143,12 +143,12 @@ export default function JuegoSubarea({
 /* ------------------------------------------------------------------ */
 
 const ICONOS_CONCEPTO: { Icono: LucideIcon; color: string }[] = [
-  { Icono: Cpu, color: 'bg-cyan-300/15 text-cyan-200' },
-  { Icono: Zap, color: 'bg-amber-300/15 text-amber-200' },
-  { Icono: Network, color: 'bg-violet-300/15 text-violet-200' },
-  { Icono: Database, color: 'bg-emerald-300/15 text-emerald-200' },
-  { Icono: Binary, color: 'bg-rose-300/15 text-rose-200' },
-  { Icono: CircuitBoard, color: 'bg-sky-300/15 text-sky-200' },
+  { Icono: Cpu, color: 'bg-area-hardware-soft text-area-hardware' },
+  { Icono: Zap, color: 'bg-warning-soft text-warning' },
+  { Icono: Network, color: 'bg-area-redes-soft text-area-redes' },
+  { Icono: Database, color: 'bg-area-lenguaje-soft text-area-lenguaje' },
+  { Icono: Binary, color: 'bg-area-software-soft text-area-software' },
+  { Icono: CircuitBoard, color: 'bg-accent-soft text-accent' },
 ];
 
 type Seleccion = { lado: 'concepto' | 'descripcion'; id: number };
@@ -256,13 +256,13 @@ function JuegoEmparejar({ slug }: { slug: string }) {
 
   if (cargando && !ronda) {
     return (
-      <div className="glass-card flex flex-col items-center gap-4 rounded-3xl p-10 text-center text-sm text-slate-300" role="status">
+      <div className="card flex flex-col items-center gap-4 p-10 text-center text-sm text-ink-muted" role="status">
         <motion.span
           animate={reducirMovimiento ? undefined : { rotate: 360 }}
           transition={{ repeat: Infinity, duration: 1.4, ease: 'linear' }}
           className="inline-flex"
         >
-          <Puzzle aria-hidden="true" className="h-10 w-10 text-cyan-300" />
+          <Puzzle aria-hidden="true" className="h-10 w-10 text-accent" />
         </motion.span>
         Preparando conceptos…
       </div>
@@ -271,12 +271,12 @@ function JuegoEmparejar({ slug }: { slug: string }) {
 
   if (error || !ronda) {
     return (
-      <div className="glass-card rounded-3xl p-6 text-center" role="alert">
-        <p className="text-sm text-rose-200">{error ?? 'No fue posible cargar los conceptos.'}</p>
+      <div className="card p-6 text-center" role="alert">
+        <p className="text-sm text-danger">{error ?? 'No fue posible cargar los conceptos.'}</p>
         <button
           type="button"
           onClick={() => void cargarRonda()}
-          className="mt-4 min-h-12 rounded-xl bg-cyan-300 px-5 text-sm font-bold text-slate-950 transition-colors hover:bg-cyan-200"
+          className="btn btn-primary mt-4 min-h-12"
         >
           Reintentar
         </button>
@@ -292,13 +292,13 @@ function JuegoEmparejar({ slug }: { slug: string }) {
         initial={reducirMovimiento ? { opacity: 0 } : { opacity: 0, scale: 0.92, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-        className="glass-card flex flex-col items-center rounded-3xl p-8 text-center sm:p-10"
+        className="card flex flex-col items-center p-8 text-center sm:p-10"
       >
         <motion.span
           initial={reducirMovimiento ? false : { rotate: -12, scale: 0.6 }}
           animate={{ rotate: 0, scale: 1 }}
           transition={{ type: 'spring', stiffness: 300, damping: 12, delay: 0.1 }}
-          className="grid h-24 w-24 place-items-center rounded-full bg-amber-300/15 text-amber-300 shadow-[0_0_48px_-6px_rgba(252,211,77,0.6)]"
+          className="grid h-24 w-24 place-items-center rounded-full bg-warning-soft text-warning"
         >
           <Trophy aria-hidden="true" className="h-12 w-12" strokeWidth={1.75} />
         </motion.span>
@@ -312,23 +312,23 @@ function JuegoEmparejar({ slug }: { slug: string }) {
             >
               <Star
                 aria-hidden="true"
-                className={`h-9 w-9 ${i <= estrellas ? 'fill-amber-300 text-amber-300' : 'text-slate-600'}`}
+                className={`h-9 w-9 ${i <= estrellas ? 'fill-warning text-warning' : 'text-line-strong'}`}
               />
             </motion.span>
           ))}
         </div>
-        <h2 id="resultado-emparejar" className="mt-5 text-2xl font-semibold text-white sm:text-3xl">
+        <h2 id="resultado-emparejar" className="mt-5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
           {errores === 0 ? '¡Perfecto, sin errores!' : '¡Todos los pares encontrados!'}
         </h2>
-        <p className="mt-2 text-sm text-slate-400">
+        <p className="mt-2 text-sm text-ink-muted">
           {total} pares · {errores} {errores === 1 ? 'intento fallido' : 'intentos fallidos'}
         </p>
-        <p className="mt-1 text-xs text-slate-500">Tus aciertos ya cuentan para el progreso de esta subárea.</p>
+        <p className="mt-1 text-xs text-ink-subtle">Tus aciertos ya cuentan para el progreso de esta subárea.</p>
         <button
           type="button"
           onClick={() => void cargarRonda()}
           disabled={cargando}
-          className="mt-7 inline-flex min-h-14 items-center gap-2 rounded-2xl bg-cyan-300 px-6 text-sm font-bold text-slate-950 transition-colors hover:bg-cyan-200 active:scale-[0.98] disabled:cursor-wait disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200"
+          className="btn btn-primary mt-7 min-h-14 px-6"
         >
           <RotateCcw aria-hidden="true" className="h-4 w-4" />
           {cargando ? 'Cargando…' : 'Jugar otra ronda'}
@@ -344,15 +344,15 @@ function JuegoEmparejar({ slug }: { slug: string }) {
   return (
     <div>
       <div className="mb-3 flex items-center justify-between gap-4">
-        <p className="text-sm text-slate-300">
+        <p className="text-sm text-ink-muted">
           Toca un concepto y luego su descripción.
         </p>
-        <p className="shrink-0 text-sm font-semibold tabular-nums text-cyan-200">
+        <p className="shrink-0 text-sm font-semibold tabular-nums text-ink">
           {resueltos.size + (brillando !== null ? 1 : 0)} / {total} pares
         </p>
       </div>
       <div
-        className="mb-6 h-2 overflow-hidden rounded-full bg-slate-700/70"
+        className="progress-track mb-6"
         role="progressbar"
         aria-label="Pares encontrados"
         aria-valuenow={resueltos.size}
@@ -360,7 +360,7 @@ function JuegoEmparejar({ slug }: { slug: string }) {
         aria-valuemax={total}
       >
         <motion.div
-          className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-emerald-300"
+          className="h-full rounded-full bg-success"
           animate={{ width: `${(resueltos.size / total) * 100}%` }}
           transition={{ duration: 0.3, ease: 'easeOut' }}
         />
@@ -390,7 +390,7 @@ function JuegoEmparejar({ slug }: { slug: string }) {
                     </span>
                   );
                 })()}
-                <span className="min-w-0 text-sm font-semibold leading-snug text-white sm:text-base">
+                <span className="min-w-0 text-sm font-semibold leading-snug text-ink sm:text-base">
                   {par.concepto}
                 </span>
               </TarjetaEmparejar>
@@ -409,7 +409,7 @@ function JuegoEmparejar({ slug }: { slug: string }) {
                 onClick={() => elegir('descripcion', par.id)}
                 reducirMovimiento={Boolean(reducirMovimiento)}
               >
-                <span className="line-clamp-4 min-w-0 text-sm leading-relaxed text-slate-200">
+                <span className="line-clamp-4 min-w-0 text-sm leading-relaxed text-ink">
                   {par.descripcion}
                 </span>
               </TarjetaEmparejar>
@@ -424,7 +424,7 @@ function JuegoEmparejar({ slug }: { slug: string }) {
 function ColumnaTarjetas({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">{titulo}</p>
+      <p className="eyebrow mb-2">{titulo}</p>
       <ul className="space-y-3">
         <AnimatePresence initial={false} mode="popLayout">
           {children}
@@ -460,10 +460,10 @@ function TarjetaEmparejar({
   }, [sacudir, reducirMovimiento, animar, scope]);
 
   const estado = brillando
-    ? 'border-emerald-300/80 bg-emerald-400/20'
+    ? 'border-success bg-success-soft'
     : seleccionada
-      ? 'border-cyan-300/70 bg-cyan-300/[0.12]'
-      : 'border-white/[0.08] bg-slate-900/45 hover:border-white/20 hover:bg-white/[0.06]';
+      ? 'border-accent bg-accent-soft'
+      : 'border-line bg-surface hover:border-line-strong hover:bg-surface-muted';
 
   return (
     <motion.li
@@ -484,20 +484,16 @@ function TarjetaEmparejar({
         aria-pressed={seleccionada}
         animate={
           brillando
-            ? {
-                scale: reducirMovimiento ? 1 : [1, 1.05, 1.02],
-                boxShadow: [
-                  '0 0 0px rgba(52,211,153,0)',
-                  '0 0 36px rgba(52,211,153,0.75)',
-                  '0 0 22px rgba(52,211,153,0.5)',
-                ],
-              }
-            : { scale: seleccionada ? 1.02 : 1, boxShadow: seleccionada ? '0 0 22px rgba(103,232,249,0.35)' : '0 0 0px rgba(0,0,0,0)' }
+            ? { scale: reducirMovimiento ? 1 : [1, 1.04, 1.02] }
+            : { scale: seleccionada ? 1.02 : 1 }
         }
         transition={{ duration: brillando ? 0.5 : 0.15 }}
-        className={`flex min-h-[84px] w-full items-center gap-3 rounded-2xl border p-3 text-left transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:p-4 ${estado}`}
+        className={`flex min-h-[84px] w-full items-center gap-3 rounded-card border-[1.5px] p-3 text-left text-ink transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-4 ${estado}`}
       >
         {children}
+        {brillando && (
+          <CircleCheck aria-hidden="true" className="ml-auto h-6 w-6 shrink-0 text-success" />
+        )}
       </motion.button>
     </motion.li>
   );
@@ -519,9 +515,9 @@ function JuegoOrdenar({ slug }: { slug: string }) {
 
   if (!secuencia) {
     return (
-      <div className="glass-card flex flex-col items-center rounded-3xl p-8 text-center" role="status">
-        <ListOrdered aria-hidden="true" className="h-12 w-12 text-slate-500" strokeWidth={1.5} />
-        <p className="mt-3 text-sm leading-6 text-slate-400">Aún no hay una secuencia disponible para esta subárea.</p>
+      <div className="card flex flex-col items-center p-8 text-center" role="status">
+        <ListOrdered aria-hidden="true" className="h-12 w-12 text-ink-subtle" strokeWidth={1.5} />
+        <p className="mt-3 text-sm leading-6 text-ink-muted">Aún no hay una secuencia disponible para esta subárea.</p>
       </div>
     );
   }
@@ -545,12 +541,12 @@ function JuegoOrdenar({ slug }: { slug: string }) {
   return (
     <div>
       <div className="mb-4 flex items-center gap-4">
-        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-amber-300/15 text-amber-200">
+        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-card bg-warning-soft text-warning">
           <ListOrdered aria-hidden="true" className="h-8 w-8" strokeWidth={1.75} />
         </span>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-amber-300">Ordena los pasos</p>
-          <h2 className="mt-1 text-xl font-semibold text-white">{secuencia.titulo}</h2>
+          <p className="eyebrow">Ordena los pasos</p>
+          <h2 className="mt-1 text-xl font-semibold text-ink">{secuencia.titulo}</h2>
         </div>
       </div>
       <ol className="space-y-2">
@@ -558,25 +554,25 @@ function JuegoOrdenar({ slug }: { slug: string }) {
           const enPosicion = elemento === secuencia.elementos[indice];
           const estado = comprobado
             ? enPosicion
-              ? 'border-emerald-400/50 bg-emerald-400/[0.1] shadow-[0_0_20px_-6px_rgba(52,211,153,0.5)]'
-              : 'border-rose-400/50 bg-rose-400/[0.08]'
-            : 'border-white/[0.08] bg-slate-900/35';
+              ? 'border-success bg-success-soft'
+              : 'border-dashed border-danger bg-danger-soft'
+            : 'border-line bg-surface';
           return (
             <motion.li
               key={elemento}
               layout={!reducirMovimiento}
               transition={resorte}
-              className={`flex min-h-[72px] items-center gap-3 rounded-2xl border p-3 transition-[border-color,background-color,box-shadow] duration-200 sm:gap-4 sm:p-4 ${estado}`}
+              className={`flex min-h-[72px] items-center gap-3 rounded-card border-[1.5px] p-3 transition-colors duration-200 sm:gap-4 sm:p-4 ${estado}`}
             >
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-slate-700/70 text-sm font-bold tabular-nums text-slate-300">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-[1.5px] border-line-strong text-sm font-semibold tabular-nums text-ink-muted">
                 {indice + 1}
               </span>
-              <span className="min-w-0 flex-1 text-sm font-medium leading-5 text-slate-100">{elemento}</span>
+              <span className="min-w-0 flex-1 text-sm font-medium leading-5 text-ink">{elemento}</span>
               {comprobado &&
                 (enPosicion ? (
-                  <CircleCheck aria-label="Posición correcta" className="h-6 w-6 shrink-0 text-emerald-300" />
+                  <CircleCheck aria-label="Posición correcta" className="h-6 w-6 shrink-0 text-success" />
                 ) : (
-                  <CircleX aria-label="Posición incorrecta" className="h-6 w-6 shrink-0 text-rose-300" />
+                  <CircleX aria-label="Posición incorrecta" className="h-6 w-6 shrink-0 text-danger" />
                 ))}
               <span className="flex shrink-0 flex-col gap-1">
                 <button
@@ -584,7 +580,7 @@ function JuegoOrdenar({ slug }: { slug: string }) {
                   onClick={() => mover(indice, -1)}
                   disabled={indice === 0}
                   aria-label={`Subir elemento ${indice + 1}`}
-                  className="grid h-10 w-10 place-items-center rounded-xl text-slate-300 transition-colors hover:bg-white/10 disabled:opacity-25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300"
+                  className="grid h-10 w-10 place-items-center rounded-lg text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink disabled:opacity-25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
                 >
                   <ChevronUp aria-hidden="true" className="h-5 w-5" />
                 </button>
@@ -593,7 +589,7 @@ function JuegoOrdenar({ slug }: { slug: string }) {
                   onClick={() => mover(indice, 1)}
                   disabled={indice === elementos.length - 1}
                   aria-label={`Bajar elemento ${indice + 1}`}
-                  className="grid h-10 w-10 place-items-center rounded-xl text-slate-300 transition-colors hover:bg-white/10 disabled:opacity-25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300"
+                  className="grid h-10 w-10 place-items-center rounded-lg text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink disabled:opacity-25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
                 >
                   <ChevronDown aria-hidden="true" className="h-5 w-5" />
                 </button>
@@ -609,19 +605,22 @@ function JuegoOrdenar({ slug }: { slug: string }) {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className={`mt-4 flex items-center gap-3 rounded-2xl border p-4 ${correcto ? 'border-emerald-300/25 bg-emerald-300/[0.08]' : 'border-rose-300/25 bg-rose-300/[0.08]'}`}
+            className={`mt-4 flex items-center gap-3 rounded-card border p-4 ${correcto ? 'border-success/40 bg-success-soft' : 'border-danger/40 bg-danger-soft'}`}
           >
+            {!correcto && (
+              <CircleX aria-hidden="true" className="h-7 w-7 shrink-0 text-danger" />
+            )}
             {correcto && (
               <motion.span
                 initial={reducirMovimiento ? false : { scale: 0.4, rotate: -15 }}
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{ type: 'spring', stiffness: 320, damping: 12 }}
-                className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-amber-300/15 text-amber-300 shadow-[0_0_28px_-4px_rgba(252,211,77,0.6)]"
+                className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-surface text-warning"
               >
                 <Trophy aria-hidden="true" className="h-7 w-7" />
               </motion.span>
             )}
-            <p className={`text-sm font-semibold ${correcto ? 'text-emerald-200' : 'text-rose-200'}`}>
+            <p className={`text-sm font-semibold ${correcto ? 'text-success' : 'text-danger'}`}>
               {correcto
                 ? '¡Muy bien! La secuencia es correcta.'
                 : 'Hay elementos fuera de lugar. Ajusta el orden y vuelve a comprobar.'}
@@ -633,7 +632,7 @@ function JuegoOrdenar({ slug }: { slug: string }) {
         type="button"
         onClick={comprobar}
         disabled={comprobado}
-        className="mt-4 min-h-14 w-full rounded-2xl bg-amber-300 px-6 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-200 active:scale-[0.98] disabled:cursor-default disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200 sm:w-auto"
+        className="btn btn-primary mt-4 min-h-14 w-full px-6 sm:w-auto"
       >
         Comprobar orden
       </button>
