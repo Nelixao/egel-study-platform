@@ -297,7 +297,8 @@ body {
    * Texto de lectura (lecciones): 18px, interlineado 1.7, máx. 70 caracteres.
    * Se combina con la clase `prose` del plugin de tipografía.
    */
-  .lectura {
+  .lectura,
+  .prose.lectura {
     max-width: var(--reading-measure);
     font-size: var(--reading-size);
     line-height: var(--reading-leading);
@@ -322,7 +323,8 @@ body {
   .lectura :where(p, li) {
     line-height: var(--reading-leading);
   }
-  .lectura :where(table) {
+  .lectura :where(table),
+  .prose.lectura :where(table) {
     display: block;
     width: 100%;
     overflow-x: auto;
@@ -378,7 +380,7 @@ body.focus-mode-active > footer {
 }
 
 body.reading-mode-active {
-  background: #292621;
+  background: var(--canvas);
 }
 
 body.reading-mode-active > nav,
@@ -387,14 +389,7 @@ body.reading-mode-active > div.cookie-banner {
   display: none !important;
 }
 
-.reading-page {
-  background:
-    radial-gradient(ellipse 75% 40% at 50% 0%, rgba(190, 166, 120, 0.09), transparent 70%),
-    linear-gradient(180deg, #292621 0%, #211f1c 100%);
-}
-
 .reading-content {
-  color: #e2e8f0;
   overflow-wrap: anywhere;
 }
 
@@ -871,24 +866,6 @@ a:not(.tap-scale) {
 [class~="border-green-200"] { border-color: rgba(52, 211, 153, 0.25) !important; }
 [class~="border-blue-200"] { border-color: rgba(96, 165, 250, 0.25) !important; }
 [class~="border-amber-200"] { border-color: rgba(251, 191, 36, 0.25) !important; }
-
-.lesson-content.prose table {
-  border-collapse: separate;
-  border-spacing: 0;
-  background-color: rgba(15, 23, 42, 0.35);
-}
-
-.lesson-content.prose thead {
-  background-color: rgba(148, 163, 184, 0.1);
-}
-
-.lesson-content.prose pre code {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  padding: 0;
-  color: inherit;
-}
 
 .focus-mode-scroll {
   -webkit-overflow-scrolling: touch;

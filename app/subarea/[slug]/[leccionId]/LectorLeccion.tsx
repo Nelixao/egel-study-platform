@@ -11,6 +11,7 @@ import { guardarPracticaPendiente } from '@/lib/practica-pendiente';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
+import { estiloDeSubarea } from '@/lib/area-estilo';
 
 type LectorLeccionProps = {
   slug: string;
@@ -49,10 +50,9 @@ const DESTACADOS: { patron: RegExp; tipo: TipoDestacado }[] = [
     tipo: {
       etiqueta: 'Ejemplo',
       Icono: Lightbulb,
-      contenedor:
-        'border-amber-300/35 bg-gradient-to-br from-amber-300/[0.14] via-amber-400/[0.06] to-transparent shadow-[0_0_32px_-12px_rgba(252,211,77,0.35)]',
-      icono: 'bg-amber-300/20 text-amber-200 ring-1 ring-amber-300/30',
-      titulo: 'text-amber-300',
+      contenedor: 'border-warning/30 bg-warning-soft',
+      icono: 'bg-surface text-warning',
+      titulo: 'text-warning',
     },
   },
   {
@@ -60,10 +60,9 @@ const DESTACADOS: { patron: RegExp; tipo: TipoDestacado }[] = [
     tipo: {
       etiqueta: 'Analogía',
       Icono: Sparkles,
-      contenedor:
-        'border-violet-300/35 bg-gradient-to-br from-violet-400/[0.14] via-fuchsia-400/[0.05] to-transparent shadow-[0_0_32px_-12px_rgba(196,181,253,0.35)]',
-      icono: 'bg-violet-300/20 text-violet-200 ring-1 ring-violet-300/30',
-      titulo: 'text-violet-300',
+      contenedor: 'border-accent/30 bg-accent-soft',
+      icono: 'bg-surface text-accent',
+      titulo: 'text-accent',
     },
   },
 ];
@@ -82,20 +81,20 @@ const componentesMarkdown: Components = {
     return (
       <aside
         aria-label={destacado.etiqueta}
-        className={`not-prose my-8 flex gap-4 rounded-2xl border p-5 sm:p-6 ${destacado.contenedor}`}
+        className={`not-prose my-8 flex gap-4 rounded-card border p-5 sm:p-6 ${destacado.contenedor}`}
       >
         <span
-          className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${destacado.icono}`}
+          className={`grid h-10 w-10 shrink-0 place-items-center rounded-card ${destacado.icono}`}
         >
-          <Icono aria-hidden="true" className="h-6 w-6" />
+          <Icono aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
         </span>
         <div className="min-w-0 flex-1">
           <p
-            className={`text-xs font-semibold uppercase tracking-[0.14em] ${destacado.titulo}`}
+            className={`eyebrow ${destacado.titulo}`}
           >
             {destacado.etiqueta}
           </p>
-          <p className="mt-1.5 text-lg leading-loose text-slate-100 [&_strong]:text-amber-100 [&_code]:rounded [&_code]:bg-black/30 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-base">
+          <p className="mt-1.5 text-[length:var(--reading-size)] leading-[var(--reading-leading)] text-ink [&_strong]:font-semibold [&_code]:rounded-md [&_code]:bg-surface [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-base">
             {children}
           </p>
         </div>
@@ -115,8 +114,8 @@ const componentesMarkdown: Components = {
     const esProceso = /proceso|procedimiento|paso|método/.test(texto);
 
     return (
-      <h2 className="mt-10 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-4 text-2xl font-semibold tracking-tight text-slate-100">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cyan-300/10 text-cyan-200">
+      <h2 className="mt-12 flex items-center gap-3 border-b border-line pb-3 text-2xl font-semibold tracking-tight text-ink">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent-soft text-accent">
           {esProceso ? (
             <svg
               className="h-5 w-5"
@@ -154,26 +153,22 @@ const componentesMarkdown: Components = {
     );
   },
   ul: ({ children }) => (
-    <ul className="my-6 space-y-3 pl-6 marker:text-cyan-300">
+    <ul className="my-6 space-y-2 pl-6 marker:text-ink-subtle">
       {children}
     </ul>
   ),
   ol: ({ children }) => (
-    <ol className="my-6 space-y-3 pl-6 marker:text-cyan-300">
+    <ol className="my-6 space-y-2 pl-6 marker:text-ink-muted">
       {children}
     </ol>
   ),
   li: ({ children }) => (
-    <li
-      className="rounded-2xl border border-white/10 bg-[#332f28]/80 px-5 py-4 text-lg leading-loose text-slate-200 shadow-[0_8px_24px_-18px_rgba(0,0,0,0.8)] marker:text-cyan-300"
-    >
+    <li className="pl-1">
       {children}
     </li>
   ),
   blockquote: ({ children }) => (
-    <blockquote
-      className="my-7 rounded-2xl border border-amber-200/10 border-l-4 border-l-amber-200/40 bg-[#332f28]/70 px-5 py-4 text-lg leading-loose text-slate-200 [&>p]:my-1"
-    >
+    <blockquote className="my-7 rounded-r-card border-l-4 border-line-strong bg-surface-muted px-5 py-4 not-italic text-ink [&>p]:my-1">
       {children}
     </blockquote>
   ),
@@ -183,7 +178,7 @@ const componentesMarkdown: Components = {
       {...props}
       alt={props.alt ?? ''}
       loading="lazy"
-      className="my-8 h-auto max-w-full rounded-2xl shadow-lg shadow-black/25"
+      className="my-8 h-auto max-w-full rounded-card border border-line"
     />
   ),
 };
@@ -209,6 +204,7 @@ export default function LectorLeccion({
   const [iniciandoPractica, setIniciandoPractica] = useState(false);
   const lecturaCompletada = progresoLectura >= 100;
   const rutaIndice = `/subarea/${encodeURIComponent(slug)}`;
+  const estiloArea = estiloDeSubarea(slug);
 
   useEffect(() => {
     const frameId = window.requestAnimationFrame(() => {
@@ -336,9 +332,9 @@ export default function LectorLeccion({
   }
 
   return (
-    <main className="reading-page min-h-screen">
+    <main className="reading-page min-h-screen bg-canvas">
       <div
-        className={`reading-progress-bar sticky z-40 border-b border-white/10 bg-[#292621]/95 px-4 py-3 backdrop-blur-xl sm:px-6 ${
+        className={`reading-progress-bar sticky z-40 border-b border-line bg-surface/95 px-4 py-3 backdrop-blur sm:px-6 ${
           modoLectura ? 'top-0' : 'top-16'
         }`}
       >
@@ -347,7 +343,7 @@ export default function LectorLeccion({
             <button
               type="button"
               onClick={() => setModoLectura(false)}
-              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+              className="btn btn-secondary shrink-0 px-3 text-sm"
             >
               <svg
                 className="h-4 w-4"
@@ -370,7 +366,7 @@ export default function LectorLeccion({
             <div className="mb-2 flex items-center justify-between gap-3">
               <p
                 className={`flex min-w-0 items-center gap-2 truncate text-sm font-semibold ${
-                  lecturaCompletada ? 'text-emerald-300' : 'text-slate-100'
+                  lecturaCompletada ? 'text-success' : 'text-ink'
                 }`}
               >
                 {lecturaCompletada && (
@@ -395,12 +391,12 @@ export default function LectorLeccion({
                     : `Lección ${numero} de ${total}`}
                 </span>
               </p>
-              <span className="shrink-0 text-xs tabular-nums text-slate-300">
+              <span className="shrink-0 text-xs tabular-nums text-ink-muted">
                 {progresoLectura}%
               </span>
             </div>
             <div
-              className="h-1.5 overflow-hidden rounded-full bg-white/10"
+              className="progress-track h-1.5"
               role="progressbar"
               aria-label="Progreso de lectura de la lección"
               aria-valuenow={progresoLectura}
@@ -408,11 +404,7 @@ export default function LectorLeccion({
               aria-valuemax={100}
             >
               <div
-                className={`h-full rounded-full transition-[width,background-color] duration-300 ${
-                  lecturaCompletada
-                    ? 'bg-emerald-400'
-                    : 'bg-gradient-to-r from-cyan-400 to-blue-400'
-                }`}
+                className={`progress-fill ${lecturaCompletada ? 'bg-success' : ''}`}
                 style={{ width: `${progresoLectura}%` }}
               />
             </div>
@@ -422,7 +414,7 @@ export default function LectorLeccion({
               {esAdministrador && (
                 <Link
                   href={`/admin/lecciones/${leccionId}/editar`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-cyan-300/15 bg-cyan-300/10 px-3 text-sm font-semibold text-cyan-200 transition-colors hover:bg-cyan-300/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+                  className="btn btn-ghost px-3 text-sm"
                   aria-label="Editar lección"
                 >
                   <svg
@@ -445,7 +437,7 @@ export default function LectorLeccion({
               <button
                 type="button"
                 onClick={() => setModoLectura(true)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 text-sm font-semibold text-slate-200 transition-colors hover:border-cyan-300/25 hover:bg-cyan-300/10 hover:text-cyan-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+                className="btn btn-secondary px-3 text-sm"
               >
                 <svg
                   className="h-4 w-4"
@@ -478,10 +470,10 @@ export default function LectorLeccion({
                     ? 'Modo lectura predeterminado activado'
                     : 'Recordar modo lectura'
                 }
-                className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-3 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 ${
+                className={`btn px-3 text-sm ${
                   preferirModoLectura
-                    ? 'border-amber-200/25 bg-amber-200/10 text-amber-100'
-                    : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
+                    ? 'border border-accent/40 bg-accent-soft text-accent'
+                    : 'btn-secondary text-ink-muted'
                 }`}
               >
                 <svg
@@ -507,11 +499,11 @@ export default function LectorLeccion({
         </div>
       </div>
 
-      <div className="mx-auto max-w-2xl px-5 pb-16 pt-8 sm:px-8 sm:pt-12">
+      <div className="mx-auto max-w-[44rem] px-5 pb-20 pt-8 sm:px-8 sm:pt-12">
         {!modoLectura && (
           <Link
             href={rutaIndice}
-            className="mb-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-slate-400 transition-colors hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+            className="btn btn-ghost -ml-3 mb-8 px-3 text-sm font-medium"
           >
             <svg
               className="h-4 w-4"
@@ -532,14 +524,14 @@ export default function LectorLeccion({
         )}
 
         <article ref={articleRef} className="reading-content">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-cyan-300">
+          <p className={`eyebrow ${estiloArea.texto}`}>
             {subareaNombre} · Lección {String(numero).padStart(2, '0')}
           </p>
-          <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-slate-100 sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
             {titulo}
           </h1>
-          <div className="my-8 h-px bg-gradient-to-r from-cyan-300/40 via-white/10 to-transparent sm:my-10" />
-          <div className="prose prose-invert max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-slate-100 prose-h1:text-3xl prose-h3:mt-8 prose-h3:text-xl prose-p:text-lg prose-p:leading-loose prose-p:text-slate-200 prose-li:text-lg prose-li:leading-loose prose-li:text-slate-200 prose-strong:text-amber-200 prose-a:text-cyan-300 prose-pre:overflow-x-auto prose-pre:rounded-2xl prose-pre:border prose-pre:border-white/10 prose-pre:bg-[#1d1b18]/80 prose-table:text-base">
+          <div className="my-8 h-px bg-line sm:my-10" />
+          <div className="prose lectura prose-headings:font-semibold prose-headings:tracking-tight prose-h3:mt-8 prose-h3:text-xl">
             <ReactMarkdown
               components={componentesMarkdown}
               remarkPlugins={[remarkGfm, remarkMath]}
@@ -552,18 +544,18 @@ export default function LectorLeccion({
 
         {errorProgreso && (
           <p
-            className="mt-8 rounded-2xl border border-rose-300/20 bg-rose-400/10 p-4 text-sm text-rose-200"
+            className="mt-8 rounded-card border border-danger/30 bg-danger-soft p-4 text-sm text-danger"
             role="alert"
           >
             {errorProgreso}
           </p>
         )}
 
-        <div className="mt-12 border-t border-white/10 pt-8 sm:mt-16">
+        <div className="mt-12 border-t border-line pt-8 sm:mt-16">
           {lecturaCompletada && (
             <div className="mb-6 flex flex-col items-center gap-2 text-center">
               <svg
-                className="h-12 w-12 text-amber-300 achievement-icon"
+                className="h-12 w-12 text-success achievement-icon"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -576,12 +568,12 @@ export default function LectorLeccion({
                   d="M8 21h8m-4-4v4m-5-17h10v5a5 5 0 0 1-10 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4"
                 />
               </svg>
-              <p className="text-sm font-semibold text-emerald-200">
+              <p className="text-sm font-semibold text-success">
                 ¡Lectura completada! Ya puedes poner a prueba lo aprendido.
               </p>
             </div>
           )}
-          <p className="mb-4 text-center text-sm text-slate-400">
+          <p className="mb-4 text-center text-sm text-ink-muted">
             {!lecturaCompletada
               ? 'Sigue leyendo hasta el final para desbloquear tu práctica.'
               : 'Refuerza lo que acabas de aprender con preguntas de esta subárea.'}
@@ -590,7 +582,7 @@ export default function LectorLeccion({
             type="button"
             onClick={marcarCompletadaYPracticar}
             disabled={!lecturaCompletada || iniciandoPractica}
-            className="flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-500 px-6 py-4 text-center text-lg font-bold text-white shadow-[0_14px_38px_-16px_rgba(34,211,238,0.65)] transition-[transform,box-shadow,opacity] duration-200 hover:shadow-[0_18px_42px_-14px_rgba(59,130,246,0.55)] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:shadow-[0_14px_38px_-16px_rgba(34,211,238,0.65)]"
+            className="btn btn-primary min-h-14 w-full px-6 text-base"
           >
             {iniciandoPractica
               ? 'Abriendo la práctica…'
@@ -601,7 +593,7 @@ export default function LectorLeccion({
             <button
               type="button"
               onClick={marcarComoLeida}
-              className="mt-4 flex min-h-12 w-full items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold text-slate-300 transition-colors hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+              className="btn btn-ghost mt-3 min-h-12 w-full text-sm"
             >
               Continuar con la siguiente lección
             </button>
@@ -609,7 +601,7 @@ export default function LectorLeccion({
           {!siguienteId && (
             <Link
               href={rutaIndice}
-              className="mt-4 flex min-h-12 w-full items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold text-slate-300 transition-colors hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+              className="btn btn-ghost mt-3 min-h-12 w-full text-sm"
             >
               Volver al índice de {subareaNombre}
             </Link>

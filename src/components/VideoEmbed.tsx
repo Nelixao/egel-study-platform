@@ -47,14 +47,14 @@ export default function VideoEmbed({ url, titulo }: Props) {
 
   if (!embedUrl) {
     return (
-      <div className="glass-card-strong rounded-[22px] p-6 border-l-4 border-[#FF9500]">
-        <p className="text-sm text-black/70">
+      <div className="card border-l-4 border-l-warning p-6">
+        <p className="text-sm text-ink-muted">
           ⚠️ No se pudo reconocer la URL del video.{' '}
           <a
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#007AFF] font-medium hover:underline"
+            className="font-medium text-accent hover:underline"
           >
             Abrir en nueva pestaña →
           </a>
@@ -64,23 +64,23 @@ export default function VideoEmbed({ url, titulo }: Props) {
   }
 
   return (
-    <div className="glass-card-strong rounded-[22px] overflow-hidden animate-slide-up">
+    <div className="card overflow-hidden">
       <div className="px-6 pt-5 pb-3 flex items-center gap-2">
-        <div className="w-7 h-7 rounded-full bg-[#FF3B30]/10 flex items-center justify-center">
+        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-danger-soft">
           <svg
-            className="w-4 h-4 text-[#FF3B30]"
+            className="h-4 w-4 text-danger"
             fill="currentColor"
             viewBox="0 0 24 24"
           >
             <path d="M8 5v14l11-7z" />
           </svg>
         </div>
-        <p className="text-sm font-semibold text-black/70 uppercase tracking-wide">
+        <p className="eyebrow">
           {titulo || 'Video explicativo'}
         </p>
       </div>
 
-      <div className="relative w-full aspect-video bg-black">
+      <div className="relative aspect-video w-full bg-surface-muted">
         <iframe
           src={embedUrl}
           title={titulo || 'Video'}

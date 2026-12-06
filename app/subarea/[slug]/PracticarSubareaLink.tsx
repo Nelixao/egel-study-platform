@@ -12,7 +12,7 @@ export default function PracticarSubareaLink({
     <Link
       href="/simulador"
       onClick={() => guardarPracticaPendiente([subareaId], false)}
-      className="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-white px-6 py-3.5 font-semibold text-[#007AFF] shadow-lg shadow-black/10 transition-colors hover:bg-white/90"
+      className="btn btn-primary min-h-12 px-6"
     >
       Iniciar práctica
       <svg
@@ -25,7 +25,7 @@ export default function PracticarSubareaLink({
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
-          strokeWidth={2.5}
+          strokeWidth={2}
           d="M9 5l7 7-7 7"
         />
       </svg>

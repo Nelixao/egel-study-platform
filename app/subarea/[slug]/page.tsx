@@ -6,6 +6,7 @@ import { areas, lecciones, subareas } from '@/db/schema';
 import VideoEmbed from '@/components/VideoEmbed';
 import LeccionesIndice from './LeccionesIndice';
 import PracticarSubareaLink from './PracticarSubareaLink';
+import { estiloDeArea } from '@/lib/area-estilo';
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -38,16 +39,15 @@ export default async function SubareaPage({ params }: Props) {
     .where(eq(lecciones.subareaId, subarea.id))
     .orderBy(asc(lecciones.orden), asc(lecciones.id));
 
-  return (
-    <main className="bg-ios-canvas min-h-screen">
-      <header className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#007AFF] via-[#4A8FE7] to-[#5856D6]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.25),transparent_60%)]" />
+  const estilo = estiloDeArea(area?.slug);
 
-        <div className="relative mx-auto max-w-3xl px-4 pb-12 pt-8 sm:px-6">
+  return (
+    <main className="min-h-screen bg-canvas">
+      <header className="border-b border-line bg-surface">
+        <div className="mx-auto max-w-3xl px-4 pb-10 pt-8 sm:px-6">
           <Link
             href={area ? `/area/${area.slug}` : '/'}
-            className="mb-6 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white/15 px-3 text-sm text-white/90 backdrop-blur-md transition-colors hover:bg-white/20 hover:text-white"
+            className="btn btn-ghost -ml-3 mb-6 min-h-11 px-3 text-sm font-medium"
           >
             <svg
               className="h-4 w-4"
@@ -59,7 +59,7 @@ export default async function SubareaPage({ params }: Props) {
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                strokeWidth={2.5}
+                strokeWidth={2}
                 d="M15 19l-7-7 7-7"
               />
             </svg>
@@ -67,25 +67,25 @@ export default async function SubareaPage({ params }: Props) {
           </Link>
 
           {area?.nombre && (
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-white/70">
-              {area.nombre}
-            </p>
+            <p className={`eyebrow ${estilo.texto}`}>{area.nombre}</p>
           )}
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             {subarea.nombre}
           </h1>
           {subarea.descripcion && (
-            <p className="mt-3 max-w-2xl leading-relaxed text-white/85">
+            <p className="mt-3 max-w-2xl leading-relaxed text-ink-muted">
               {subarea.descripcion}
             </p>
           )}
           {subarea.temas && (
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/75">
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-muted">
               {subarea.temas}
             </p>
           )}
           <div className="mt-5 flex flex-wrap gap-2">
-            <span className="rounded-full bg-white/20 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+            <span
+              className={`rounded-full px-3 py-1 text-xs font-semibold ${estilo.fondoSuave} ${estilo.texto}`}
+            >
               {leccionesDeSubarea.length}{' '}
               {leccionesDeSubarea.length === 1 ? 'lección' : 'lecciones'}
             </span>
@@ -93,9 +93,9 @@ export default async function SubareaPage({ params }: Props) {
         </div>
       </header>
 
-      <div className="relative z-10 mx-auto -mt-6 max-w-3xl space-y-5 px-4 pb-16 sm:px-6">
+      <div className="mx-auto max-w-3xl space-y-6 px-4 py-10 sm:px-6">
         {subarea.videoUrl && (
-          <section className="glass-card-strong rounded-[22px] p-4 sm:p-5">
+          <section>
             <VideoEmbed
               url={subarea.videoUrl}
               titulo={`Video: ${subarea.nombre}`}
@@ -106,8 +106,8 @@ export default async function SubareaPage({ params }: Props) {
         {leccionesDeSubarea.length > 0 ? (
           <LeccionesIndice slug={subarea.slug} lecciones={leccionesDeSubarea} />
         ) : (
-          <section className="glass-card-strong rounded-[22px] p-8 text-center sm:p-10">
-            <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full bg-cyan-300/10 text-cyan-200">
+          <section className="card p-8 text-center sm:p-10">
+            <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full bg-surface-muted text-ink-muted">
               <svg
                 className="h-7 w-7"
                 fill="none"
@@ -123,31 +123,25 @@ export default async function SubareaPage({ params }: Props) {
                 />
               </svg>
             </div>
-            <h2 className="text-lg font-semibold text-white">
+            <h2 className="text-lg font-semibold text-ink">
               Aún no hay lecciones
             </h2>
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-ink-muted">
               Cuando estén disponibles, aparecerán aquí para que puedas avanzar
               a tu ritmo.
             </p>
           </section>
         )}
 
-        <section className="relative overflow-hidden rounded-[22px] p-6 text-white sm:p-8">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#007AFF] via-[#4A8FE7] to-[#5856D6]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.2),transparent_60%)]" />
-          <div className="relative">
-            <p className="text-xs font-semibold uppercase tracking-wide text-white/75">
-              Repaso activo
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-              Pon a prueba lo aprendido
-            </h2>
-            <p className="mb-6 mt-2 max-w-md text-sm leading-relaxed text-white/85">
-              Practica las preguntas relacionadas con esta subárea.
-            </p>
-            <PracticarSubareaLink subareaId={subarea.id} />
-          </div>
+        <section className="card p-6 sm:p-8">
+          <p className="eyebrow">Repaso activo</p>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink">
+            Pon a prueba lo aprendido
+          </h2>
+          <p className="mb-6 mt-2 max-w-md text-sm leading-relaxed text-ink-muted">
+            Practica las preguntas relacionadas con esta subárea.
+          </p>
+          <PracticarSubareaLink subareaId={subarea.id} />
         </section>
       </div>
     </main>
