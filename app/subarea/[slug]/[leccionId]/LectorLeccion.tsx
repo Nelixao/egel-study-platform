@@ -12,7 +12,19 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
 import { estiloDeSubarea } from '@/lib/area-estilo';
-import { quitarTituloDuplicado } from './secciones';
+import {
+  dividirEnSecciones,
+  nombreDeSeccion,
+  quitarTituloDuplicado,
+} from './secciones';
+import { IndiceDesplegable, IndiceLateral, type EstadoSeccion } from './IndiceLeccion';
+
+/** Desplazamiento suave salvo que el sistema pida reducir el movimiento. */
+function comportamientoScroll(): ScrollBehavior {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ? 'auto'
+    : 'smooth';
+}
 
 type LectorLeccionProps = {
   slug: string;
@@ -236,10 +248,72 @@ export default function LectorLeccion({
   const lecturaCompletada = progresoLectura >= 100;
   const rutaIndice = `/subarea/${encodeURIComponent(slug)}`;
   const estiloArea = estiloDeSubarea(slug);
-  const contenidoVisible = useMemo(
-    () => quitarTituloDuplicado(contenido, titulo),
+  const secciones = useMemo(
+    () => dividirEnSecciones(quitarTituloDuplicado(contenido, titulo)),
     [contenido, titulo]
   );
+  const entradasIndice = useMemo(
+    () => secciones.map((seccion) => ({ id: seccion.id, nombre: nombreDeSeccion(seccion) })),
+    [secciones]
+  );
+  const mostrarIndice = secciones.some((seccion) => seccion.titulo !== null);
+  const encabezadoRef = useRef<HTMLDivElement>(null);
+  const [seccionActiva, setSeccionActiva] = useState<string | null>(
+    secciones[0]?.id ?? null
+  );
+  const estadosSecciones: Record<string, EstadoSeccion> = {};
+
+  /** Borde inferior de la barra fija: lo que tapa el inicio de una sección. */
+  function bordeEncabezado() {
+    return encabezadoRef.current?.getBoundingClientRect().bottom ?? 0;
+  }
+
+  // Resalta en el índice la sección que se está leyendo.
+  useEffect(() => {
+    let frameId: number | null = null;
+
+    function detectarSeccion() {
+      const limite = bordeEncabezado() + 32;
+      const alFinal =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      let actual = secciones[0]?.id ?? null;
+      for (const seccion of secciones) {
+        const elemento = document.getElementById(seccion.id);
+        if (!elemento) continue;
+        if (elemento.getBoundingClientRect().top <= limite) actual = seccion.id;
+      }
+      // Al llegar al final, la última sección cuenta como actual aunque sea corta.
+      if (alFinal && secciones.length > 0) actual = secciones[secciones.length - 1].id;
+      setSeccionActiva(actual);
+    }
+
+    function programar() {
+      if (frameId !== null) return;
+      frameId = window.requestAnimationFrame(() => {
+        frameId = null;
+        detectarSeccion();
+      });
+    }
+
+    detectarSeccion();
+    window.addEventListener('scroll', programar, { passive: true });
+    window.addEventListener('resize', programar);
+    return () => {
+      window.removeEventListener('scroll', programar);
+      window.removeEventListener('resize', programar);
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+    };
+  }, [secciones, modoLectura]);
+
+  function irASeccion(id: string) {
+    const elemento = document.getElementById(id);
+    if (!elemento) return;
+    const destino =
+      elemento.getBoundingClientRect().top + window.scrollY - bordeEncabezado() - 16;
+    window.scrollTo({ top: Math.max(0, destino), behavior: comportamientoScroll() });
+    elemento.focus({ preventScroll: true });
+    setSeccionActiva(id);
+  }
 
   useEffect(() => {
     const frameId = window.requestAnimationFrame(() => {
@@ -367,8 +441,9 @@ export default function LectorLeccion({
   }
 
   return (
-    <main className="reading-page min-h-screen bg-canvas">
+    <main className={`reading-page min-h-screen bg-canvas ${estiloArea.tema}`}>
       <div
+        ref={encabezadoRef}
         className={`reading-progress-bar sticky z-40 border-b border-line bg-surface/95 px-4 py-3 backdrop-blur sm:px-6 ${
           modoLectura ? 'top-0' : 'top-16'
         }`}
@@ -532,9 +607,34 @@ export default function LectorLeccion({
             </div>
           )}
         </div>
+        {mostrarIndice && (
+          <IndiceDesplegable
+            entradas={entradasIndice}
+            activa={seccionActiva}
+            estados={estadosSecciones}
+            onIr={irASeccion}
+            className="mx-auto mt-3 max-w-3xl xl:hidden"
+          />
+        )}
       </div>
 
-      <div className="mx-auto max-w-[44rem] px-5 pb-20 pt-8 sm:px-8 sm:pt-12">
+      <div className="lector-layout mx-auto max-w-[44rem] px-5 pb-20 pt-8 sm:px-8 sm:pt-12 xl:grid xl:max-w-[76rem] xl:grid-cols-[15rem_minmax(0,44rem)] xl:gap-12">
+        {mostrarIndice ? (
+          <IndiceLateral
+            entradas={entradasIndice}
+            activa={seccionActiva}
+            estados={estadosSecciones}
+            onIr={irASeccion}
+            className={`hidden self-start overflow-y-auto xl:sticky xl:block ${
+              modoLectura
+                ? 'xl:top-28 xl:max-h-[calc(100vh-8rem)]'
+                : 'xl:top-44 xl:max-h-[calc(100vh-12rem)]'
+            }`}
+          />
+        ) : (
+          <div className="hidden xl:block" aria-hidden="true" />
+        )}
+        <div className="min-w-0">
         {!modoLectura && (
           <Link
             href={rutaIndice}
@@ -558,7 +658,7 @@ export default function LectorLeccion({
           </Link>
         )}
 
-        <article ref={articleRef} className={`reading-content ${estiloArea.tema}`}>
+        <article ref={articleRef} className="reading-content">
           <p className={`eyebrow ${estiloArea.texto}`}>
             {subareaNombre} · Lección {String(numero).padStart(2, '0')}
           </p>
@@ -567,13 +667,23 @@ export default function LectorLeccion({
           </h1>
           <div className="my-8 h-px bg-line sm:my-10" />
           <div className="prose lectura prose-headings:font-semibold prose-headings:tracking-tight prose-h3:mt-8 prose-h3:text-xl">
-            <ReactMarkdown
-              components={componentesMarkdown}
-              remarkPlugins={[remarkGfm, remarkMath]}
-              rehypePlugins={[rehypeKatex]}
-            >
-              {contenidoVisible}
-            </ReactMarkdown>
+            {secciones.map((seccion) => (
+              <section
+                key={seccion.id}
+                id={seccion.id}
+                tabIndex={-1}
+                aria-label={nombreDeSeccion(seccion)}
+                className="lectura-seccion"
+              >
+                <ReactMarkdown
+                  components={componentesMarkdown}
+                  remarkPlugins={[remarkGfm, remarkMath]}
+                  rehypePlugins={[rehypeKatex]}
+                >
+                  {seccion.markdown}
+                </ReactMarkdown>
+              </section>
+            ))}
           </div>
         </article>
 
@@ -641,6 +751,7 @@ export default function LectorLeccion({
               Volver al índice de {subareaNombre}
             </Link>
           )}
+        </div>
         </div>
       </div>
     </main>

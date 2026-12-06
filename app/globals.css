@@ -158,7 +158,7 @@
 body {
   background: var(--canvas);
   color: var(--ink);
-  overflow-x: hidden;
+  overflow-x: clip; /* clip y no hidden: hidden rompe position: sticky */
   -webkit-font-smoothing: antialiased;
 }
 
@@ -477,6 +477,45 @@ body {
   .lectura .lectura-tabla-ancha {
     margin-inline: -6rem;
   }
+}
+/* Con el índice lateral (≥1280px) solo crecen hacia la derecha */
+@media (min-width: 80rem) {
+  .lector-layout .lectura .lectura-tabla-ancha {
+    margin-left: 0;
+    margin-right: -14rem;
+  }
+}
+
+.lectura-seccion:focus {
+  outline: none;
+}
+
+/* Índice de secciones de la lección */
+.indice-enlace {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  border-left: 2px solid transparent;
+  border-radius: 0 8px 8px 0;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--ink-muted);
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+.indice-enlace:hover {
+  background-color: var(--surface-muted);
+  color: var(--ink);
+}
+.indice-enlace:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.indice-enlace-activo {
+  border-left-color: var(--area-fill, var(--accent));
+  background-color: var(--area-soft, var(--accent-soft));
+  color: var(--ink);
+  font-weight: 600;
 }
 .lectura .lectura-tabla tbody tr:last-child {
   border-bottom: 0;
