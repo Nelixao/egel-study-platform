@@ -34,7 +34,7 @@ export default function LogroModal({
 
   return (
     <div
-      className="achievement-backdrop fixed inset-0 z-[100] flex items-center justify-center bg-ink/40 p-5 backdrop-blur-sm"
+      className="achievement-backdrop fixed inset-0 z-[100] flex items-center justify-center bg-overlay p-5 backdrop-blur-sm"
       onClick={(evento) => {
         if (evento.target === evento.currentTarget) onClose();
       }}

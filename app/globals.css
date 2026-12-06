@@ -30,6 +30,7 @@
   --accent-hover: #4338ca;
   --accent-soft: #eef2ff;
   --on-accent: #ffffff;       /* texto sobre un fondo de acento */
+  --overlay: rgb(28 25 23 / 0.45); /* fondo detrás de los modales */
 
   /* Estados */
   --success: #16a34a;
@@ -76,6 +77,7 @@
   --accent-hover: #a5b4fc;
   --accent-soft: #23224a;
   --on-accent: #0f0e2a;
+  --overlay: rgb(0 0 0 / 0.65);
 
   --success: #4ade80;
   --success-soft: #12301d;
@@ -107,6 +109,7 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
+  --color-overlay: var(--overlay);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-danger: var(--danger);
@@ -291,6 +294,30 @@ body {
     border-color: var(--danger);
     background-color: var(--danger);
     color: var(--surface);
+  }
+  /* Ícono ✓/✗: el estado se entiende también sin color */
+  .opcion-icono {
+    display: grid;
+    height: 2rem;
+    width: 2rem;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 9999px;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .opcion[data-estado='correcta'] .opcion-icono {
+    color: var(--success);
+  }
+  .opcion[data-estado='incorrecta'] .opcion-icono {
+    color: var(--danger);
+  }
+  .opcion[data-estado='incorrecta'] {
+    border-style: dashed;
+  }
+  .opcion:disabled {
+    cursor: default;
   }
 
   /*

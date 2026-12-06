@@ -27,7 +27,7 @@ export default function BancoSubareaRedirect({
 
   if (error) {
     return (
-      <main className="bg-ios-canvas min-h-screen px-4 py-12 text-center text-slate-200">
+      <main className="min-h-screen bg-canvas px-4 py-12 text-center text-danger">
         <p role="alert">
           No pudimos preparar la práctica. Revisa el almacenamiento de este
           navegador e inténtalo de nuevo.
@@ -37,7 +37,7 @@ export default function BancoSubareaRedirect({
   }
 
   return (
-    <main className="bg-ios-canvas min-h-screen px-4 py-12 text-center text-slate-400">
+    <main className="min-h-screen bg-canvas px-4 py-12 text-center text-ink-muted">
       <p role="status">Abriendo la práctica…</p>
     </main>
   );

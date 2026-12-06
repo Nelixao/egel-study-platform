@@ -118,20 +118,18 @@ export default function Pomodoro({ compacto = false }: { compacto?: boolean }) {
   if (compacto) {
     return (
       <section
-        className={`w-full rounded-2xl border p-3 transition-colors duration-300 sm:w-64 ${
-          aviso
-            ? 'border-emerald-400/40 bg-emerald-500/10'
-            : 'border-white/10 bg-slate-900/90'
+        className={`w-full rounded-card border p-3 transition-colors duration-300 sm:w-64 ${
+          aviso ? 'border-success/40 bg-success-soft' : 'border-line bg-surface'
         }`}
         aria-label="Temporizador Pomodoro"
       >
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-slate-300">
+            <p className="text-xs font-semibold text-ink-muted">
               {fase === 'estudio' ? 'Estudio · 25 min' : 'Descanso · 5 min'}
             </p>
             <p
-              className="font-mono text-2xl font-bold leading-tight text-white"
+              className="text-2xl font-semibold leading-tight tabular-nums text-ink"
               role="timer"
               aria-label={`${formatoTiempo(restante)} restantes`}
             >
@@ -142,7 +140,7 @@ export default function Pomodoro({ compacto = false }: { compacto?: boolean }) {
             <button
               type="button"
               onClick={iniciarOPausar}
-              className="min-h-11 rounded-xl bg-indigo-500 px-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-400"
+              className="btn btn-primary min-h-11 px-3 text-sm"
               aria-label={activo ? 'Pausar Pomodoro' : 'Iniciar Pomodoro'}
             >
               {activo ? 'Pausar' : 'Iniciar'}
@@ -150,7 +148,7 @@ export default function Pomodoro({ compacto = false }: { compacto?: boolean }) {
             <button
               type="button"
               onClick={reiniciar}
-              className="min-h-11 min-w-11 rounded-xl border border-white/10 bg-white/5 text-slate-200 transition-colors hover:bg-white/10"
+              className="btn btn-secondary min-h-11 min-w-11 p-0"
               aria-label="Reiniciar Pomodoro"
               title="Reiniciar Pomodoro"
             >
@@ -159,7 +157,7 @@ export default function Pomodoro({ compacto = false }: { compacto?: boolean }) {
           </div>
         </div>
         <div
-          className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"
+          className="progress-track mt-2 h-1.5"
           role="progressbar"
           aria-label="Tiempo restante del ciclo Pomodoro"
           aria-valuenow={Math.round(progreso)}
@@ -167,19 +165,15 @@ export default function Pomodoro({ compacto = false }: { compacto?: boolean }) {
           aria-valuemax={100}
         >
           <div
-            className={`h-full rounded-full transition-[width,color] duration-300 ${
-              aviso
-                ? 'bg-emerald-300'
-                : fase === 'estudio'
-                  ? 'bg-indigo-400'
-                  : 'bg-emerald-400'
+            className={`progress-fill ${
+              aviso || fase === 'descanso' ? 'bg-success' : ''
             }`}
             style={{ width: `${progreso}%` }}
           />
         </div>
         {aviso && (
           <p
-            className="mt-2 text-xs font-medium text-emerald-200"
+            className="mt-2 text-xs font-medium text-success"
             role="status"
             aria-live="polite"
           >

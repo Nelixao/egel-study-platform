@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, useId } from 'react';
 import Link from 'next/link';
 import { obtenerPreguntasAleatorias } from '@/app/actions/simulador';
 import { guardarIntento } from '@/lib/progreso';
@@ -12,6 +12,8 @@ import EstudioErrorModal, {
   type EstudioErrorPregunta,
 } from '@/components/EstudioErrorModal';
 import PistaBoton from '@/components/PistaBoton';
+import OpcionRespuesta, { type EstadoOpcion } from '@/components/OpcionRespuesta';
+import { EtiquetaResultado, Retroalimentacion } from '@/components/Retroalimentacion';
 
 type Subarea = { id: number; nombre: string; slug: string };
 type Area = { id: number; nombre: string; subareas: Subarea[] };
@@ -322,30 +324,29 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
     setIndice(0);
   }
 
+
   if (fase === 'config') {
     const hayPreseleccion = subareasSel.length > 0;
 
     return (
-      <div className="space-y-6">
+      <div className="space-y-5">
         {hayPreseleccion && (
-          <div className="glass-card-strong rounded-[22px] p-5 border-l-4 border-[#007AFF] animate-slide-up">
-            <p className="text-sm leading-relaxed text-slate-300">
+          <div className="card border-l-4 border-l-accent p-5">
+            <p className="text-sm leading-relaxed text-ink-muted">
               Ya seleccionamos las subáreas por ti. Puedes ajustar la cantidad
               de preguntas y el tiempo antes de comenzar.
             </p>
           </div>
         )}
 
-        <section className="glass-card-strong rounded-[22px] p-6 animate-slide-up">
-          <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-200">
-              Subáreas a incluir
-            </h2>
+        <section className="card p-6">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-lg font-semibold text-ink">Subáreas a incluir</h2>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={seleccionarTodas}
-                className="min-h-12 px-3 text-sm font-semibold text-[#60A5FA] hover:bg-[#007AFF]/10 rounded-lg transition-colors tap-scale"
+                className="btn btn-ghost text-accent"
               >
                 Seleccionar todo
               </button>
@@ -353,7 +354,7 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
                 <button
                   type="button"
                   onClick={limpiarSeleccion}
-                  className="min-h-12 rounded-lg px-3 text-sm font-semibold text-slate-300 transition-colors hover:bg-slate-700/60 hover:text-white tap-scale"
+                  className="btn btn-ghost"
                 >
                   Limpiar
                 </button>
@@ -364,25 +365,23 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
           <div className="space-y-6">
             {estructura.map((seccion) => (
               <div key={seccion.id}>
-                <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
-                  {seccion.nombre}
-                </p>
+                <p className="eyebrow mb-3">{seccion.nombre}</p>
                 <div className="space-y-4">
                   {seccion.areas.map((area) => (
                     <div key={area.id}>
-                      <p className="mb-2 text-sm font-semibold text-slate-200">
+                      <p className="mb-2 text-sm font-semibold text-ink">
                         {area.nombre}
                       </p>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                      <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
                         {area.subareas.map((sub) => {
                           const activa = subareasSel.includes(sub.id);
                           return (
                             <label
                               key={sub.id}
-                              className={`flex min-h-12 items-center gap-3 text-base cursor-pointer px-3.5 py-3 rounded-xl transition-all tap-scale ${
+                              className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-card border px-3.5 py-3 text-base transition-colors ${
                                 activa
-                                  ? 'bg-cyan-400/10 font-medium text-cyan-200'
-                                  : 'bg-slate-800/60 text-slate-300 hover:bg-slate-700/70'
+                                  ? 'border-accent bg-accent-soft font-medium text-ink'
+                                  : 'border-line bg-surface text-ink-muted hover:border-line-strong hover:bg-surface-muted'
                               }`}
                             >
                               <input
@@ -392,18 +391,19 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
                                 className="peer sr-only"
                               />
                               <span
-                                className={`flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md border transition-all peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan-300 ${
+                                className={`flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md border-[1.5px] transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent ${
                                   activa
-                                    ? 'border-cyan-400 bg-cyan-500 text-white shadow-[0_0_14px_rgba(34,211,238,0.35)]'
-                                    : 'border-slate-300 bg-slate-700/90'
+                                    ? 'border-accent bg-accent text-on-accent'
+                                    : 'border-line-strong bg-surface'
                                 }`}
                               >
                                 {activa && (
                                   <svg
-                                    className="w-3 h-3 text-white"
+                                    className="h-3 w-3"
                                     fill="none"
                                     stroke="currentColor"
                                     viewBox="0 0 24 24"
+                                    aria-hidden="true"
                                   >
                                     <path
                                       strokeLinecap="round"
@@ -429,71 +429,30 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
           </div>
         </section>
 
-        <section className="glass-card-strong rounded-[22px] p-6 animate-slide-up">
+        <section className="card p-6">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div>
-              <label className="block text-sm font-semibold text-slate-100 mb-3">
-                Número de preguntas
-              </label>
-              <div className="flex flex-wrap gap-2 mb-3">
-                {[5, 10, 20, 40].map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => setCantidad(n)}
-                    className={`min-h-12 px-4 py-2 rounded-xl text-sm font-semibold transition-all tap-scale ${
-                      cantidad === n
-                        ? 'bg-[#007AFF] text-white shadow-md shadow-[#007AFF]/20'
-                        : 'bg-slate-700/70 text-slate-200 hover:bg-slate-600/80'
-                    }`}
-                  >
-                    {n}
-                  </button>
-                ))}
-              </div>
-              <input
-                type="number"
-                min={1}
-                max={200}
-                value={cantidad}
-                onChange={(e) => setCantidad(Number(e.target.value))}
-                className="min-h-12 w-full bg-slate-800/80 border border-white/10 text-slate-100 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#007AFF]/50"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-semibold text-slate-100 mb-3">
-                Duración del examen (minutos)
-              </label>
-              <div className="flex flex-wrap gap-2 mb-3">
-                {[5, 15, 30, 60].map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    onClick={() => setMinutos(m)}
-                    className={`min-h-12 px-4 py-2 rounded-xl text-sm font-semibold transition-all tap-scale ${
-                      minutos === m
-                        ? 'bg-[#007AFF] text-white shadow-md shadow-[#007AFF]/20'
-                        : 'bg-slate-700/70 text-slate-200 hover:bg-slate-600/80'
-                    }`}
-                  >
-                    {m}
-                  </button>
-                ))}
-              </div>
-              <input
-                type="number"
-                min={1}
-                max={240}
-                value={minutos}
-                onChange={(e) => setMinutos(Number(e.target.value))}
-                className="min-h-12 w-full bg-slate-800/80 border border-white/10 text-slate-100 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#007AFF]/50"
-              />
-            </div>
+            <SelectorNumero
+              etiqueta="Número de preguntas"
+              opciones={[5, 10, 20, 40]}
+              valor={cantidad}
+              max={200}
+              onChange={setCantidad}
+            />
+            <SelectorNumero
+              etiqueta="Duración del examen (minutos)"
+              opciones={[5, 15, 30, 60]}
+              valor={minutos}
+              max={240}
+              onChange={setMinutos}
+            />
           </div>
         </section>
 
         {error && (
-          <div className="bg-[#FF3B30]/10 border border-[#FF3B30]/30 text-[#FF3B30] text-sm rounded-2xl p-4 animate-slide-up">
+          <div
+            role="alert"
+            className="rounded-card border border-danger/30 bg-danger-soft p-4 text-sm font-medium text-danger"
+          >
             {error}
           </div>
         )}
@@ -505,10 +464,10 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
           <button
             type="button"
             onClick={() => void iniciar('practica')}
-            className="interactive-glow group min-h-12 rounded-[22px] border border-emerald-400/20 bg-gradient-to-br from-emerald-500/15 to-cyan-500/10 p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300/50 hover:shadow-[0_0_24px_rgba(16,185,129,0.2)]"
+            className="card card-interactive min-h-12 p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <span className="flex items-center gap-3 text-base font-bold text-white">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-400/15 text-emerald-300">
+            <span className="flex items-center gap-3 text-base font-semibold text-ink">
+              <span className="grid h-10 w-10 place-items-center rounded-card bg-success-soft text-success">
                 <svg
                   className="h-5 w-5"
                   fill="none"
@@ -526,17 +485,17 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
               </span>
               Modo Práctica
             </span>
-            <span className="mt-3 block text-sm font-medium text-emerald-200">
+            <span className="mt-3 block text-sm text-ink-muted">
               Flashcards, sin tiempo y con feedback inmediato
             </span>
           </button>
           <button
             type="button"
             onClick={() => void iniciar('examen')}
-            className="interactive-glow group min-h-12 rounded-[22px] border border-indigo-400/25 bg-gradient-to-br from-indigo-500/20 to-violet-500/10 p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300/55 hover:shadow-[0_0_24px_rgba(99,102,241,0.25)]"
+            className="card card-interactive min-h-12 p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <span className="flex items-center gap-3 text-base font-bold text-white">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-400/15 text-indigo-300">
+            <span className="flex items-center gap-3 text-base font-semibold text-ink">
+              <span className="grid h-10 w-10 place-items-center rounded-card bg-accent-soft text-accent">
                 <svg
                   className="h-5 w-5"
                   fill="none"
@@ -554,7 +513,7 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
               </span>
               Modo Examen
             </span>
-            <span className="mt-3 block text-sm font-medium text-indigo-200">
+            <span className="mt-3 block text-sm text-ink-muted">
               Cronometrado, revisa tus respuestas al final
             </span>
           </button>
@@ -568,13 +527,25 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
     const minutosRestantes = Math.floor(segundos / 60);
     const segundosRestantes = segundos % 60;
     const respondidas = Object.keys(respuestas).length;
+    const respuestaActual = respuestas[p.id];
+    const yaRespondidaEnPractica =
+      modo === 'practica' && respuestaActual !== undefined;
+
+    function estadoDe(letra: string): EstadoOpcion {
+      if (yaRespondidaEnPractica) {
+        if (letra === p.respuestaCorrecta) return 'correcta';
+        if (letra === respuestaActual) return 'incorrecta';
+        return 'atenuada';
+      }
+      return respuestaActual === letra ? 'seleccionada' : 'normal';
+    }
 
     return (
       <div
         className={
           modoEnfoque
-            ? 'focus-mode-scroll fixed inset-0 z-[100] h-[100dvh] overflow-y-auto bg-slate-800 text-slate-100'
-            : 'space-y-5 transition-all duration-300'
+            ? 'focus-mode-scroll fixed inset-0 z-[100] h-[100dvh] overflow-y-auto bg-canvas text-ink'
+            : 'space-y-5'
         }
       >
         <div
@@ -584,206 +555,146 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
               : 'space-y-5'
           }
         >
-        <div
-          className={`${
-            modoEnfoque
-              ? 'focus-mode-toolbar sticky z-30 mb-6 flex flex-col gap-4 rounded-[22px] border border-white/10 bg-slate-800/95 p-3 shadow-xl backdrop-blur-md sm:flex-row sm:items-center sm:justify-between'
-              : 'sticky top-20 z-50 flex items-center justify-between rounded-[22px] border border-white/10 bg-slate-900/95 p-4 shadow-[0_12px_30px_rgba(15,23,42,0.45)] backdrop-blur-md'
-          }`}
-        >
-          <div className="text-sm text-slate-300">
-            {modo === 'practica' && (
-              <span className="mr-3 font-semibold text-emerald-300">
-                Modo práctica · sin tiempo
+          <div
+            className={`card ${
+              modoEnfoque
+                ? 'focus-mode-toolbar sticky z-30 mb-6 flex flex-col gap-4 p-3 sm:flex-row sm:items-center sm:justify-between'
+                : 'sticky top-20 z-30 flex flex-wrap items-center justify-between gap-3 p-4'
+            }`}
+          >
+            <div className="text-sm text-ink-muted">
+              {modo === 'practica' && (
+                <span className="mr-3 font-semibold text-success">
+                  Modo práctica · sin tiempo
+                </span>
+              )}
+              Pregunta{' '}
+              <span className="font-semibold tabular-nums text-ink">
+                {indice + 1}
+              </span>{' '}
+              de {preguntas.length}
+              <span className="mx-3 text-line-strong" aria-hidden="true">
+                ·
               </span>
-            )}
-            Pregunta{' '}
-            <span className="font-bold text-slate-100">{indice + 1}</span> de{' '}
-            {preguntas.length}
-            <span className="mx-3 text-slate-600">·</span>
-            {respondidas} respondidas
-          </div>
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            {modo === 'examen' && (
-              <div
-                className={`rounded-lg px-3 py-1.5 font-mono font-bold ${
-                  segundos < 60
-                    ? 'bg-rose-500/10 text-rose-400'
-                    : 'bg-indigo-400/10 text-indigo-300'
-                }`}
-                aria-label={`Tiempo del examen: ${minutosRestantes} minutos y ${segundosRestantes} segundos`}
-              >
-                {String(minutosRestantes).padStart(2, '0')}:
-                {String(segundosRestantes).padStart(2, '0')}
-              </div>
-            )}
-            <div className={modoEnfoque ? 'contents' : 'hidden'}>
-              <Pomodoro compacto />
+              {respondidas} respondidas
             </div>
-            {modoEnfoque ? (
-              <button
-                type="button"
-                onClick={() => setModoEnfoque(false)}
-                className="min-h-12 rounded-xl border border-white/15 bg-white/5 px-4 text-sm font-semibold text-slate-100 transition-colors hover:bg-white/10"
-                aria-label="Salir del modo enfoque"
-              >
-                Salir
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setModoEnfoque(true)}
-                className="min-h-11 rounded-xl border border-indigo-300/20 bg-indigo-400/10 px-4 text-sm font-semibold text-indigo-100 transition-all duration-300 hover:border-indigo-300/40 hover:bg-indigo-400/20"
-              >
-                <span aria-hidden="true">⛶ </span>
-                Modo Enfoque
-              </button>
-            )}
-          </div>
-        </div>
-
-        <div
-          className={`${
-            modoEnfoque
-              ? 'mx-auto flex min-h-[calc(100dvh-10rem)] w-full max-w-4xl flex-col justify-start gap-6 py-2'
-              : ''
-          }`}
-        >
-        <div
-          className={`glass-card-strong rounded-[22px] p-5 sm:p-6 md:p-8 ${
-            modoEnfoque ? '' : 'mt-6'
-          }`}
-        >
-          <p className="text-white font-medium text-lg leading-relaxed mb-6">
-            {p.enunciado}
-          </p>
-
-          <PistaBoton key={p.id} pista={p.pista} />
-
-          <div className="space-y-3">
-            {[
-              { letra: 'A', texto: p.opcionA },
-              { letra: 'B', texto: p.opcionB },
-              { letra: 'C', texto: p.opcionC },
-            ].map((op) => {
-              const seleccionada = respuestas[p.id] === op.letra;
-              const respondidaEnPractica = modo === 'practica' && seleccionada;
-              const opcionCorrectaEnPractica =
-                modo === 'practica' &&
-                respuestas[p.id] !== undefined &&
-                op.letra === p.respuestaCorrecta;
-              const opcionIncorrectaEnPractica =
-                respondidaEnPractica && op.letra !== p.respuestaCorrecta;
-              return (
-                <button
-                  key={op.letra}
-                  onClick={() => responder(op.letra)}
-                  disabled={modo === 'practica' && respuestas[p.id] !== undefined}
-                  className={`min-h-16 w-full text-left flex items-start gap-4 p-5 sm:p-6 rounded-2xl border transition-all tap-scale ${
-                    opcionCorrectaEnPractica
-                      ? 'bg-emerald-500/20 border-emerald-500 shadow-[0_0_18px_rgba(16,185,129,0.2)]'
-                      : opcionIncorrectaEnPractica
-                      ? 'bg-rose-500/20 border-rose-500 shadow-[0_0_18px_rgba(244,63,94,0.18)]'
-                      : seleccionada
-                      ? 'bg-indigo-500/15 border-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.2)]'
-                      : 'bg-white/10 border-white/15 hover:border-indigo-300/50 hover:bg-white/15'
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              {modo === 'examen' && (
+                <div
+                  className={`rounded-lg px-3 py-1.5 font-mono font-semibold tabular-nums ${
+                    segundos < 60
+                      ? 'bg-danger-soft text-danger'
+                      : 'bg-accent-soft text-accent'
                   }`}
+                  aria-label={`Tiempo del examen: ${minutosRestantes} minutos y ${segundosRestantes} segundos`}
                 >
-                  <span
-                    className={`mt-0.5 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0 transition-all ${
-                      opcionCorrectaEnPractica
-                        ? 'bg-emerald-500 text-white'
-                        : opcionIncorrectaEnPractica
-                        ? 'bg-rose-500 text-white'
-                        : seleccionada
-                        ? 'bg-indigo-500 text-white'
-                        : 'bg-white/15 text-slate-100'
-                    }`}
-                  >
-                    {op.letra}
-                  </span>
-                  <span className="text-base leading-relaxed text-white md:text-lg">
-                    {op.texto}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          {modo === 'practica' && respuestas[p.id] !== undefined && (
-            <div
-              className={`mt-5 rounded-2xl border p-4 animate-slide-up ${
-                respuestas[p.id] === p.respuestaCorrecta
-                  ? 'border-emerald-400/25 bg-emerald-500/10'
-                  : 'border-rose-400/25 bg-rose-500/10'
-              }`}
-              role="status"
-            >
-              <p
-                className={`font-semibold ${
-                  respuestas[p.id] === p.respuestaCorrecta
-                    ? 'text-emerald-300'
-                    : 'text-rose-300'
-                }`}
-              >
-                {respuestas[p.id] === p.respuestaCorrecta
-                  ? '¡Correcto!'
-                  : `No exactamente. La respuesta correcta es ${p.respuestaCorrecta}.`}
-              </p>
-              {p.explicacion && (
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  {p.explicacion}
-                </p>
+                  {String(minutosRestantes).padStart(2, '0')}:
+                  {String(segundosRestantes).padStart(2, '0')}
+                </div>
               )}
-              {p.leccionId && (
-                <Link
-                  href={`/subarea/${p.subareaSlug}/${p.leccionId}`}
-                  className="mt-4 inline-flex min-h-11 items-center rounded-xl border border-indigo-300/25 bg-indigo-400/10 px-4 text-sm font-semibold text-indigo-100 transition-[transform,background-color] duration-150 hover:bg-indigo-400/20 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-300"
-                >
-                  📖 Ver lección relacionada
-                </Link>
-              )}
-              {respuestas[p.id] !== p.respuestaCorrecta && (
+              <div className={modoEnfoque ? 'contents' : 'hidden'}>
+                <Pomodoro compacto />
+              </div>
+              {modoEnfoque ? (
                 <button
                   type="button"
-                  onClick={() => abrirEstudioError(p)}
-                  className="mt-4 inline-flex min-h-12 items-center rounded-xl border border-violet-300/25 bg-violet-400/10 px-4 text-sm font-semibold text-violet-100 transition-[transform,background-color] duration-150 hover:bg-violet-400/20 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300"
+                  onClick={() => setModoEnfoque(false)}
+                  className="btn btn-secondary min-h-12"
+                  aria-label="Salir del modo enfoque"
                 >
-                  ✍️ Anotar en la lección
+                  Salir
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setModoEnfoque(true)}
+                  className="btn btn-secondary"
+                >
+                  <span aria-hidden="true">⛶</span>
+                  Modo Enfoque
                 </button>
               )}
             </div>
-          )}
-        </div>
+          </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:justify-between">
-          <button
-            onClick={anterior}
-            disabled={indice === 0}
-            className="min-h-12 px-5 py-3 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 text-slate-200 text-sm font-medium disabled:opacity-40 hover:bg-white/10 tap-scale"
+          <div
+            className={
+              modoEnfoque
+                ? 'mx-auto flex min-h-[calc(100dvh-10rem)] w-full max-w-4xl flex-col justify-start gap-6 py-2'
+                : 'space-y-5'
+            }
           >
-            ← Anterior
-          </button>
-          {modo === 'examen' && (
-            <button
-              onClick={terminar}
-              className="min-h-12 px-5 py-3 rounded-2xl bg-rose-500/10 text-rose-300 text-sm font-semibold hover:bg-rose-500/15 tap-scale"
-            >
-              Terminar
-            </button>
-          )}
-          <button
-            onClick={siguiente}
-            disabled={modo === 'practica' && respuestas[p.id] === undefined}
-            className="interactive-glow min-h-12 px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-violet-500 text-white text-sm font-semibold hover:brightness-110 tap-scale shadow-md shadow-indigo-500/20 transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            {indice === preguntas.length - 1
-              ? modo === 'practica'
-                ? 'Terminar práctica'
-                : 'Finalizar'
-              : 'Siguiente →'}
-          </button>
-        </div>
-        </div>
+            <div className="card p-5 sm:p-6 md:p-8">
+              <p className="mb-6 text-lg font-medium leading-relaxed text-ink">
+                {p.enunciado}
+              </p>
+
+              <PistaBoton key={p.id} pista={p.pista} />
+
+              <div className="space-y-3">
+                {[
+                  { letra: 'A', texto: p.opcionA },
+                  { letra: 'B', texto: p.opcionB },
+                  { letra: 'C', texto: p.opcionC },
+                ].map((op) => (
+                  <OpcionRespuesta
+                    key={op.letra}
+                    letra={op.letra}
+                    texto={op.texto}
+                    estado={estadoDe(op.letra)}
+                    disabled={yaRespondidaEnPractica}
+                    onClick={() => responder(op.letra)}
+                  />
+                ))}
+              </div>
+
+              {yaRespondidaEnPractica && (
+                <Retroalimentacion
+                  correcta={respuestaActual === p.respuestaCorrecta}
+                  respuestaCorrecta={p.respuestaCorrecta}
+                  explicacion={p.explicacion}
+                  hrefLeccion={
+                    p.leccionId
+                      ? `/subarea/${p.subareaSlug}/${p.leccionId}`
+                      : null
+                  }
+                  onAnotar={() => abrirEstudioError(p)}
+                />
+              )}
+            </div>
+
+            <div className="flex flex-col gap-3 sm:flex-row sm:justify-between">
+              <button
+                type="button"
+                onClick={anterior}
+                disabled={indice === 0}
+                className="btn btn-secondary min-h-12"
+              >
+                ← Anterior
+              </button>
+              {modo === 'examen' && (
+                <button
+                  type="button"
+                  onClick={terminar}
+                  className="btn btn-ghost min-h-12 text-danger"
+                >
+                  Terminar
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={siguiente}
+                disabled={modo === 'practica' && respuestaActual === undefined}
+                className="btn btn-primary min-h-12 px-6"
+              >
+                {indice === preguntas.length - 1
+                  ? modo === 'practica'
+                    ? 'Terminar práctica'
+                    : 'Finalizar'
+                  : 'Siguiente →'}
+              </button>
+            </div>
+          </div>
         </div>
         {estudioError && (
           <EstudioErrorModal
@@ -817,22 +728,20 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
         textoBoton="Revisar mi resultado"
         onClose={() => setMostrarCelebracion(false)}
       />
-      <div className="glass-card-strong rounded-[22px] p-8 text-center animate-slide-up">
-        <p className="text-xs font-semibold text-slate-300 uppercase tracking-widest mb-4">
-          Resultado final
-        </p>
-        <p className="text-6xl font-bold text-white mb-2 tracking-tight">
+      <div className="card p-8 text-center">
+        <p className="eyebrow mb-4">Resultado final</p>
+        <p className="mb-2 text-6xl font-semibold tabular-nums tracking-tight text-ink">
           {correctas}
-          <span className="text-slate-400">/{preguntas.length}</span>
+          <span className="text-ink-subtle">/{preguntas.length}</span>
         </p>
         <p
-          className={`text-3xl font-bold ${
-            aprobado ? 'text-emerald-400' : 'text-rose-400'
+          className={`text-3xl font-semibold tabular-nums ${
+            aprobado ? 'text-success' : 'text-danger'
           }`}
         >
           {porcentaje}%
         </p>
-        <p className="text-sm text-slate-300 mt-4">
+        <p className="mt-4 text-sm text-ink-muted">
           {aprobado
             ? '¡Excelente trabajo! Sigue así.'
             : 'Necesitas más práctica. Repasa las subáreas débiles.'}
@@ -840,7 +749,7 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
       </div>
 
       <div className="space-y-4">
-        <h2 className="text-sm font-semibold text-slate-200 uppercase tracking-wide px-1">
+        <h2 className="px-1 text-lg font-semibold text-ink">
           Revisión detallada
         </h2>
         {preguntas.map((p, i) => {
@@ -850,53 +759,43 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
           return (
             <div
               key={p.id}
-              className={`glass-card-strong rounded-[22px] p-5 border-l-4 ${
-                esCorrecta ? 'border-[#34C759]' : 'border-[#FF3B30]'
+              className={`card border-l-4 p-5 ${
+                esCorrecta ? 'border-l-success' : 'border-l-danger'
               }`}
             >
-              <div className="flex items-center gap-2 mb-3">
-                <span className="text-xs font-mono text-slate-400">
+              <div className="mb-3 flex items-center gap-2">
+                <span className="font-mono text-xs text-ink-subtle">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <span
-                  className={`text-xs font-semibold px-2 py-0.5 rounded-md ${
-                    esCorrecta
-                      ? 'bg-[#34C759]/10 text-[#34C759]'
-                      : 'bg-[#FF3B30]/10 text-[#FF3B30]'
-                  }`}
-                >
-                  {esCorrecta ? 'Correcta' : 'Incorrecta'}
-                </span>
+                <EtiquetaResultado correcta={esCorrecta} />
               </div>
-              <p className="text-white font-medium mb-3 leading-snug">
+              <p className="mb-3 font-medium leading-snug text-ink">
                 {p.enunciado}
               </p>
-              <div className="space-y-1 text-sm mb-3">
-                <p className="text-slate-300">
+              <div className="mb-3 space-y-1 text-sm">
+                <p className="text-ink-muted">
                   Tu respuesta:{' '}
                   <span
-                    className={`font-bold ${
-                      esCorrecta ? 'text-[#34C759]' : 'text-[#FF3B30]'
+                    className={`font-semibold ${
+                      esCorrecta ? 'text-success' : 'text-danger'
                     }`}
                   >
                     {respuesta || '—'}
                   </span>
                 </p>
                 {!esCorrecta && (
-                  <p className="text-slate-300">
+                  <p className="text-ink-muted">
                     Correcta:{' '}
-                    <span className="font-bold text-[#34C759]">
+                    <span className="font-semibold text-success">
                       {p.respuestaCorrecta}
                     </span>
                   </p>
                 )}
               </div>
               {p.explicacion && (
-                <div className="pt-3 border-t border-black/5">
-                  <p className="text-xs font-semibold text-slate-300 uppercase tracking-wide mb-1">
-                    Explicación
-                  </p>
-                  <p className="text-sm text-slate-300 leading-relaxed">
+                <div className="border-t border-line pt-3">
+                  <p className="eyebrow mb-1">Explicación</p>
+                  <p className="text-sm leading-relaxed text-ink-muted">
                     {p.explicacion}
                   </p>
                 </div>
@@ -906,17 +805,19 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
                   {p.leccionId && (
                     <Link
                       href={`/subarea/${p.subareaSlug}/${p.leccionId}`}
-                      className="inline-flex min-h-11 items-center rounded-xl border border-indigo-300/25 bg-indigo-400/10 px-4 text-sm font-semibold text-indigo-100 transition-[transform,background-color] duration-150 hover:bg-indigo-400/20 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-300"
+                      className="btn btn-secondary"
                     >
-                      📖 Ver lección relacionada
+                      <span aria-hidden="true">📖</span>
+                      Ver lección relacionada
                     </Link>
                   )}
                   <button
                     type="button"
                     onClick={() => abrirEstudioError(p)}
-                    className="inline-flex min-h-12 items-center rounded-xl border border-violet-300/25 bg-violet-400/10 px-4 text-sm font-semibold text-violet-100 transition-[transform,background-color] duration-150 hover:bg-violet-400/20 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300"
+                    className="btn btn-secondary"
                   >
-                    ✍️ Anotar en la lección
+                    <span aria-hidden="true">✍️</span>
+                    Anotar en la lección
                   </button>
                 </div>
               )}
@@ -925,17 +826,15 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
         })}
       </div>
 
-      <div className="flex gap-3 justify-center pt-4">
+      <div className="flex justify-center gap-3 pt-4">
         <button
+          type="button"
           onClick={reiniciar}
-          className="interactive-glow min-h-12 bg-gradient-to-r from-indigo-500 to-violet-500 hover:brightness-110 text-white font-semibold px-8 py-3.5 rounded-2xl tap-scale shadow-md shadow-indigo-500/20 transition-all duration-300"
+          className="btn btn-primary min-h-12 px-8"
         >
           Nuevo simulador
         </button>
-        <Link
-          href="/"
-          className="min-h-12 px-8 py-3.5 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 text-slate-200 font-medium hover:bg-white/10 tap-scale"
-        >
+        <Link href="/" className="btn btn-secondary min-h-12 px-8">
           Volver al inicio
         </Link>
       </div>
@@ -947,6 +846,53 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
           onClose={() => setEstudioError(null)}
         />
       )}
+    </div>
+  );
+}
+
+function SelectorNumero({
+  etiqueta,
+  opciones,
+  valor,
+  max,
+  onChange,
+}: {
+  etiqueta: string;
+  opciones: number[];
+  valor: number;
+  max: number;
+  onChange: (valor: number) => void;
+}) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id} className="mb-3 block text-sm font-semibold text-ink">
+        {etiqueta}
+      </label>
+      <div className="mb-3 flex flex-wrap gap-2">
+        {opciones.map((n) => (
+          <button
+            key={n}
+            type="button"
+            onClick={() => onChange(n)}
+            aria-pressed={valor === n}
+            className={`btn min-w-14 ${
+              valor === n ? 'btn-primary' : 'btn-secondary'
+            }`}
+          >
+            {n}
+          </button>
+        ))}
+      </div>
+      <input
+        id={id}
+        type="number"
+        min={1}
+        max={max}
+        value={valor}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="min-h-12 w-full rounded-card border border-line bg-surface px-4 py-3 text-base text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
+      />
     </div>
   );
 }
