@@ -20,9 +20,13 @@ import 'katex/dist/katex.min.css';
 import { estiloDeSubarea } from '@/lib/area-estilo';
 import {
   dividirEnSecciones,
+  esTituloResumen,
+  extraerResumen,
   nombreDeSeccion,
   quitarTituloDuplicado,
+  type Seccion,
 } from './secciones';
+import TarjetasResumen from './TarjetasResumen';
 import { IndiceDesplegable, IndiceLateral, type EstadoSeccion } from './IndiceLeccion';
 import Autoevaluacion from './Autoevaluacion';
 import {
@@ -242,6 +246,34 @@ const componentesMarkdown: Components = {
     />
   ),
 };
+
+function MarkdownLeccion({ children }: { children: string }) {
+  return (
+    <ReactMarkdown
+      components={componentesMarkdown}
+      remarkPlugins={[remarkGfm, remarkMath]}
+      rehypePlugins={[rehypeKatex]}
+    >
+      {children}
+    </ReactMarkdown>
+  );
+}
+
+/** Contenido de una sección; un "Resumen" con lista numerada va en tarjetas. */
+function ContenidoSeccion({ seccion }: { seccion: Seccion }) {
+  const resumen = useMemo(
+    () => (esTituloResumen(seccion.titulo) ? extraerResumen(seccion.markdown) : null),
+    [seccion]
+  );
+  if (!resumen) return <MarkdownLeccion>{seccion.markdown}</MarkdownLeccion>;
+  return (
+    <>
+      {resumen.antes && <MarkdownLeccion>{resumen.antes}</MarkdownLeccion>}
+      <TarjetasResumen puntos={resumen.puntos} />
+      {resumen.despues && <MarkdownLeccion>{resumen.despues}</MarkdownLeccion>}
+    </>
+  );
+}
 
 export default function LectorLeccion({
   slug,
@@ -873,13 +905,7 @@ export default function LectorLeccion({
                 aria-label={nombreDeSeccion(seccion)}
                 className={`lectura-seccion ${modo === 'pasos' ? 'lectura-paso' : ''}`}
               >
-                <ReactMarkdown
-                  components={componentesMarkdown}
-                  remarkPlugins={[remarkGfm, remarkMath]}
-                  rehypePlugins={[rehypeKatex]}
-                >
-                  {seccion.markdown}
-                </ReactMarkdown>
+                <ContenidoSeccion seccion={seccion} />
                 {seccion.titulo !== null && (
                   <Autoevaluacion
                     nombreSeccion={nombreDeSeccion(seccion)}
