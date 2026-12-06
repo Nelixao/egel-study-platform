@@ -7,8 +7,9 @@ import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { marcarLeccionLeida } from '@/lib/progreso-lectura';
 import { guardarPracticaPendiente } from '@/lib/practica-pendiente';
-import remarkMath from 'remark-math'; 
-import rehypeKatex from 'rehype-katex'; 
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+import 'katex/dist/katex.min.css';
 
 type LectorLeccionProps = {
   slug: string;
@@ -464,7 +465,8 @@ export default function LectorLeccion({
           <div className="prose prose-invert max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-slate-100 prose-h1:text-3xl prose-h3:mt-8 prose-h3:text-xl prose-p:text-lg prose-p:leading-loose prose-p:text-slate-200 prose-li:text-lg prose-li:leading-loose prose-li:text-slate-200 prose-strong:text-amber-200 prose-a:text-cyan-300 prose-pre:overflow-x-auto prose-pre:rounded-2xl prose-pre:border prose-pre:border-white/10 prose-pre:bg-[#1d1b18]/80 prose-table:text-base">
             <ReactMarkdown
               components={componentesMarkdown}
-              remarkPlugins={[remarkGfm]}
+              remarkPlugins={[remarkGfm, remarkMath]}
+              rehypePlugins={[rehypeKatex]}
             >
               {contenido}
             </ReactMarkdown>

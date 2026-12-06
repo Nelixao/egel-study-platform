@@ -257,10 +257,6 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
   function responder(opcion: string) {
     const preguntaActual = preguntas[indice];
     if (modo === 'practica' && respuestasRef.current[preguntaActual.id]) return;
-    if (opcion !== preguntaActual.respuestaCorrecta) {
-      console.log('Pregunta fallada, leccionId:', preguntaActual.leccionId);
-    }
-
     const actualizadas = {
       ...respuestasRef.current,
       [preguntaActual.id]: opcion,

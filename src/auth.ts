@@ -1,5 +1,16 @@
 import NextAuth from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
+import { createHash, timingSafeEqual } from 'crypto';
+
+function hashToBuffer(value: string): Buffer {
+  return createHash('sha256').update(value).digest();
+}
+
+function constantTimeEqual(a: string, b: string): boolean {
+  const bufA = hashToBuffer(a);
+  const bufB = hashToBuffer(b);
+  return timingSafeEqual(bufA, bufB);
+}
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [
@@ -14,10 +25,13 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
         if (!email || !password) return null;
 
-        const adminEmail = process.env.ADMIN_EMAIL;
-        const adminPassword = process.env.ADMIN_PASSWORD;
+        const adminEmail = process.env.ADMIN_EMAIL ?? '';
+        const adminPassword = process.env.ADMIN_PASSWORD ?? '';
 
-        if (email === adminEmail && password === adminPassword) {
+        if (
+          constantTimeEqual(email, adminEmail) &&
+          constantTimeEqual(password, adminPassword)
+        ) {
           return { id: 'admin', email: adminEmail, name: 'Administrador' };
         }
 

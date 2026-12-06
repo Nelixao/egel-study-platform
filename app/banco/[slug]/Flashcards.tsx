@@ -82,9 +82,6 @@ export default function Flashcards({
       return actualizadas;
     });
     const correcta = letra === p.respuestaCorrecta;
-    if (!correcta) {
-      console.log('Pregunta fallada, leccionId:', p.leccionId);
-    }
     const slug = p.subareaSlug ?? subareaSlug;
     if (slug) {
       guardarIntento({

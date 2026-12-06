@@ -16,5 +16,11 @@ export const proxy = auth((req) => {
 });
 
 export const config = {
-  matcher: ['/admin', '/admin/:path*', '/biblioteca/:id/editar'],
+  matcher: [
+    '/admin',
+    '/admin/:path*',
+    '/biblioteca/:id/editar',
+    '/simulador',
+    '/banco/:path*',
+  ],
 };
