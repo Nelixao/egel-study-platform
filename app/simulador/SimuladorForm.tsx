@@ -11,6 +11,7 @@ import EstudioErrorModal, {
   type EstudioErrorLeccion,
   type EstudioErrorPregunta,
 } from '@/components/EstudioErrorModal';
+import PistaBoton from '@/components/PistaBoton';
 
 type Subarea = { id: number; nombre: string; slug: string };
 type Area = { id: number; nombre: string; subareas: Subarea[] };
@@ -21,6 +22,7 @@ type Pregunta = EstudioErrorPregunta & {
   leccionId: number | null;
   subareaSlug: string;
   leccionTitulo: string | null;
+  pista?: string | null;
 };
 
 type Modo = 'practica' | 'examen';
@@ -655,6 +657,8 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
           <p className="text-white font-medium text-lg leading-relaxed mb-6">
             {p.enunciado}
           </p>
+
+          <PistaBoton key={p.id} pista={p.pista} />
 
           <div className="space-y-3">
             {[

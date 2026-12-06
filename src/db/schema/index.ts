@@ -66,6 +66,7 @@ export const preguntas = pgTable('preguntas', {
   opcionC: text('opcion_c').notNull(),
   respuestaCorrecta: char('respuesta_correcta', { length: 1 }).notNull(),
   explicacion: text('explicacion'),
+  pista: text('pista'),
   dificultad: text('dificultad').default('media'),
   esBorrador: boolean('es_borrador').default(true),
   creadoEn: timestamp('creado_en').defaultNow(),

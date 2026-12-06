@@ -23,6 +23,7 @@ type Pregunta = {
   opcionC: string;
   respuestaCorrecta: string;
   explicacion: string | null;
+  pista: string | null;
   dificultad: string | null;
 };
 
@@ -141,6 +142,24 @@ export default function PreguntaForm({
           name="explicacion"
           rows={4}
           defaultValue={pregunta.explicacion ?? ''}
+          className={fieldClass}
+        />
+      </div>
+
+      <div className="space-y-2 px-5 py-4">
+        <label htmlFor="pista" className="block text-sm font-medium text-slate-200">
+          Pista (opcional)
+        </label>
+        <p id="pista-ayuda" className="text-xs text-slate-400">
+          Ayuda al estudiante sin darle la respuesta directa.
+        </p>
+        <textarea
+          id="pista"
+          name="pista"
+          rows={2}
+          aria-describedby="pista-ayuda"
+          defaultValue={pregunta.pista ?? ''}
+          placeholder="Ej. Recuerda qué magnitud se conserva en un nodo."
           className={fieldClass}
         />
       </div>

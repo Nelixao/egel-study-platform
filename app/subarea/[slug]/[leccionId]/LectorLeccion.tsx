@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { isValidElement, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Lightbulb, Sparkles, type LucideIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -24,7 +25,83 @@ type LectorLeccionProps = {
   esAdministrador: boolean;
 };
 
+/** Extrae el texto plano de los hijos que genera react-markdown. */
+function textoPlano(nodo: ReactNode): string {
+  if (typeof nodo === 'string' || typeof nodo === 'number') return String(nodo);
+  if (Array.isArray(nodo)) return nodo.map(textoPlano).join('');
+  if (isValidElement<{ children?: ReactNode }>(nodo)) {
+    return textoPlano(nodo.props.children);
+  }
+  return '';
+}
+
+type TipoDestacado = {
+  etiqueta: string;
+  Icono: LucideIcon;
+  contenedor: string;
+  icono: string;
+  titulo: string;
+};
+
+const DESTACADOS: { patron: RegExp; tipo: TipoDestacado }[] = [
+  {
+    patron: /^\s*(ejemplos?(\s+\p{L}+)?\s*:|por ejemplo\b)/iu,
+    tipo: {
+      etiqueta: 'Ejemplo',
+      Icono: Lightbulb,
+      contenedor:
+        'border-amber-300/35 bg-gradient-to-br from-amber-300/[0.14] via-amber-400/[0.06] to-transparent shadow-[0_0_32px_-12px_rgba(252,211,77,0.35)]',
+      icono: 'bg-amber-300/20 text-amber-200 ring-1 ring-amber-300/30',
+      titulo: 'text-amber-300',
+    },
+  },
+  {
+    patron: /^\s*(analog[ií]as?\s*:|imagina que\b|es como\b)/iu,
+    tipo: {
+      etiqueta: 'Analogía',
+      Icono: Sparkles,
+      contenedor:
+        'border-violet-300/35 bg-gradient-to-br from-violet-400/[0.14] via-fuchsia-400/[0.05] to-transparent shadow-[0_0_32px_-12px_rgba(196,181,253,0.35)]',
+      icono: 'bg-violet-300/20 text-violet-200 ring-1 ring-violet-300/30',
+      titulo: 'text-violet-300',
+    },
+  },
+];
+
+function detectarDestacado(children: ReactNode): TipoDestacado | null {
+  const texto = textoPlano(children);
+  return DESTACADOS.find(({ patron }) => patron.test(texto))?.tipo ?? null;
+}
+
 const componentesMarkdown: Components = {
+  p: ({ children }) => {
+    const destacado = detectarDestacado(children);
+    if (!destacado) return <p>{children}</p>;
+    const { Icono } = destacado;
+
+    return (
+      <aside
+        aria-label={destacado.etiqueta}
+        className={`not-prose my-8 flex gap-4 rounded-2xl border p-5 sm:p-6 ${destacado.contenedor}`}
+      >
+        <span
+          className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${destacado.icono}`}
+        >
+          <Icono aria-hidden="true" className="h-6 w-6" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p
+            className={`text-xs font-semibold uppercase tracking-[0.14em] ${destacado.titulo}`}
+          >
+            {destacado.etiqueta}
+          </p>
+          <p className="mt-1.5 text-lg leading-loose text-slate-100 [&_strong]:text-amber-100 [&_code]:rounded [&_code]:bg-black/30 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-base">
+            {children}
+          </p>
+        </div>
+      </aside>
+    );
+  },
   h2: ({ children }) => {
     const texto =
       typeof children === 'string'

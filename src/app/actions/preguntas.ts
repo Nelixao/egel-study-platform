@@ -45,6 +45,7 @@ export async function crearPregunta(formData: FormData) {
   const opcionC = String(formData.get('opcionC') ?? '').trim();
   const respuestaCorrecta = String(formData.get('respuestaCorrecta') ?? '');
   const explicacion = String(formData.get('explicacion') ?? '').trim();
+  const pista = String(formData.get('pista') ?? '').trim();
   const dificultad = String(formData.get('dificultad') ?? 'media');
 
   if (
@@ -79,6 +80,7 @@ export async function crearPregunta(formData: FormData) {
     opcionC,
     respuestaCorrecta,
     explicacion: explicacion || null,
+    pista: pista || null,
     dificultad,
     esBorrador: false,
   });
@@ -103,6 +105,7 @@ export async function actualizarPregunta(
   const opcionC = String(formData.get('opcionC') ?? '').trim();
   const respuestaCorrecta = String(formData.get('respuestaCorrecta') ?? '');
   const explicacion = String(formData.get('explicacion') ?? '').trim();
+  const pista = String(formData.get('pista') ?? '').trim();
   const dificultad = String(formData.get('dificultad') ?? 'media');
 
   if (
@@ -141,6 +144,7 @@ export async function actualizarPregunta(
       opcionC,
       respuestaCorrecta,
       explicacion: explicacion || null,
+    pista: pista || null,
       dificultad,
     })
     .where(eq(preguntas.id, id))

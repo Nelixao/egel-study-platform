@@ -160,6 +160,23 @@ export default async function AdminPreguntasPage() {
               />
             </div>
 
+            {/* Pista */}
+            <div className="px-5 py-4">
+              <label htmlFor="pista-nueva" className="block text-sm font-medium text-black mb-1">
+                Pista (opcional)
+              </label>
+              <p className="mb-2 text-xs text-[#8E8E93]">
+                Ayuda al estudiante sin darle la respuesta directa.
+              </p>
+              <textarea
+                id="pista-nueva"
+                name="pista"
+                rows={2}
+                className="w-full bg-[#F2F2F7] border-0 rounded-xl px-4 py-3 text-sm text-black placeholder-[#8E8E93] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40 resize-none"
+                placeholder="Ej. Recuerda qué magnitud se conserva en un nodo."
+              />
+            </div>
+
             {/* Botón */}
             <div className="px-5 py-4">
               <button

@@ -1,0 +1,163 @@
+
+{
+  "lecciones": [
+    {
+      "subarea_slug": "circuitos",
+      "titulo": "Circuitos eléctricos y digitales: de Kirchhoff a Boole",
+      "contenido": "# Circuitos eléctricos y digitales: de Kirchhoff a Boole\n\nEn el EGEL ICOMPU esta subárea junta dos mundos: los **circuitos analógicos** (voltajes, corrientes, resistencias y capacitores) y los **circuitos digitales** (compuertas y álgebra booleana). La buena noticia es que casi todas las preguntas se resuelven con pocas herramientas bien dominadas: la ley de Ohm, las leyes de Kirchhoff, el teorema de Thévenin y las leyes del álgebra de Boole. En esta lección repasas cada una con ejemplos numéricos como los del examen.\n\n## 1. Conceptos base\n\n- **Voltaje (V):** diferencia de potencial entre dos puntos. Se mide en volts.\n- **Corriente (I):** flujo de carga por unidad de tiempo. Se mide en amperes.\n- **Resistencia (R):** oposición al paso de la corriente. Se mide en ohms (Ω).\n\nLa **ley de Ohm** relaciona las tres: **V = I · R**. De ahí salen los despejes I = V / R y R = V / I.\n\nLa **potencia** que disipa un elemento es **P = V · I**, que también se escribe como P = I² · R o P = V² / R. Usa la forma que coincida con los datos que te dan.\n\n**Ejemplo:** una resistencia de 100 Ω conectada a 5 V conduce I = 5 / 100 = 0.05 A = 50 mA y disipa P = 5 · 0.05 = 0.25 W.\n\n## 2. Resistencias en serie y en paralelo\n\n**En serie** (una tras otra, un solo camino):\n\n- La corriente es la misma en todas.\n- Req = R1 + R2 + R3 + ...\n- El voltaje se reparte en proporción a cada resistencia (**divisor de voltaje**): V2 = Vfuente · R2 / (R1 + R2).\n\n**En paralelo** (conectadas entre los mismos dos nodos):\n\n- El voltaje es el mismo en todas.\n- 1 / Req = 1 / R1 + 1 / R2 + ...\n- Para solo dos resistencias: Req = (R1 · R2) / (R1 + R2).\n- La resistencia equivalente siempre es **menor** que la más pequeña del grupo.\n\n**Ejemplo:** 6 Ω en paralelo con 3 Ω da (6 · 3) / (6 + 3) = 18 / 9 = 2 Ω. Si ese bloque queda en serie con 4 Ω, la resistencia total es 2 + 4 = 6 Ω.\n\n## 3. Leyes de Kirchhoff\n\n### Ley de corrientes (LCK)\n\nLa suma de las corrientes que **entran** a un nodo es igual a la suma de las que **salen**; dicho de otra forma, la suma algebraica de corrientes en un nodo es cero. Se basa en la **conservación de la carga**: la carga no se acumula en un nodo.\n\n**Ejemplo:** a un nodo entran 5 mA y 3 mA, y por una rama salen 2 mA. Por la cuarta rama deben salir 5 + 3 - 2 = 6 mA.\n\n### Ley de voltajes (LVK)\n\nLa suma algebraica de los voltajes alrededor de cualquier **malla cerrada** es cero. Se basa en la **conservación de la energía**.\n\n**Ejemplo:** una fuente de 12 V alimenta a R1 = 2 kΩ y R2 = 4 kΩ en serie. La corriente es I = 12 V / 6 kΩ = 2 mA. Las caídas son V1 = 2 mA · 2 kΩ = 4 V y V2 = 2 mA · 4 kΩ = 8 V. Comprobación con LVK: 12 - 4 - 8 = 0.\n\nCon estas dos leyes se construyen los métodos sistemáticos de análisis:\n\n- **Análisis nodal:** aplica LCK en cada nodo y toma los voltajes de nodo como incógnitas.\n- **Análisis de mallas:** aplica LVK en cada malla y toma las corrientes de malla como incógnitas.\n\n## 4. Teorema de Thévenin\n\nCualquier circuito **lineal**, visto desde dos terminales, se puede reemplazar por una **fuente de voltaje Vth en serie con una resistencia Rth**. Es muy útil para analizar qué le pasa a una carga sin resolver todo el circuito cada vez.\n\n**Pasos:**\n\n1. Quita la carga y calcula el voltaje en las terminales abiertas: ese es **Vth**.\n2. **Apaga las fuentes independientes**: las de voltaje se sustituyen por un **cortocircuito** y las de corriente por un **circuito abierto**.\n3. Calcula la resistencia vista desde las terminales: esa es **Rth**.\n\n**Ejemplo:** una fuente de 12 V en serie con R1 = 4 kΩ, y R2 = 12 kΩ conectada entre las terminales y tierra.\n\n- Vth es un divisor de voltaje: 12 · 12 / (4 + 12) = 9 V.\n- Al poner la fuente en corto, R1 y R2 quedan en paralelo: Rth = (4 · 12) / 16 = 3 kΩ.\n\nEl equivalente de **Norton** es una fuente de corriente In = Vth / Rth en paralelo con la misma Rth.\n\n**Máxima transferencia de potencia:** una carga recibe la máxima potencia cuando **RL = Rth**.\n\n## 5. Capacitores\n\nUn capacitor almacena energía en un campo eléctrico. Sus relaciones clave son:\n\n- Carga: **Q = C · V** (C en farads).\n- Energía almacenada: **E = (1/2) · C · V²**.\n- **En paralelo** las capacitancias se suman: Ceq = C1 + C2.\n- **En serie** se combinan como las resistencias en paralelo: 1 / Ceq = 1 / C1 + 1 / C2.\n\nEs decir, los capacitores se combinan **al revés** que las resistencias. Dos capacitores de 10 µF en serie dan 5 µF; en paralelo dan 20 µF.\n\n### Circuito RC\n\nLa **constante de tiempo** es **τ = R · C**. Cuando un capacitor se carga:\n\n- En 1 τ alcanza aproximadamente el 63 % del voltaje final.\n- En 5 τ se considera completamente cargado (más del 99 %).\n\n**Ejemplo:** R = 10 kΩ y C = 100 µF dan τ = 10 000 · 0.0001 = 1 s, así que tarda unos 5 s en cargarse.\n\n**Dato de examen:** en corriente directa y en **estado estable**, el capacitor se comporta como un **circuito abierto** (no pasa corriente). El inductor, en cambio, se comporta como un cortocircuito.\n\n## 6. Compuertas lógicas\n\nLas compuertas implementan funciones booleanas con señales que valen 0 o 1.\n\n- **AND (A · B):** vale 1 solo si todas las entradas valen 1.\n- **OR (A + B):** vale 1 si al menos una entrada vale 1.\n- **NOT (A'):** invierte la entrada.\n- **NAND:** AND negada. Vale 0 solo cuando todas las entradas valen 1.\n- **NOR:** OR negada. Vale 1 solo cuando todas las entradas valen 0.\n- **XOR:** vale 1 cuando las entradas son **distintas**.\n- **XNOR:** vale 1 cuando las entradas son **iguales**.\n\n**NAND y NOR son compuertas universales**: con cualquiera de las dos, por sí sola, se puede construir cualquier otra función lógica. Por ejemplo, un NOT se obtiene conectando ambas entradas de un NAND a la misma señal.\n\n## 7. Álgebra de Boole\n\nSirve para simplificar circuitos y usar menos compuertas. Las leyes más usadas son:\n\n- **Identidad:** A + 0 = A, A · 1 = A\n- **Elemento nulo:** A + 1 = 1, A · 0 = 0\n- **Idempotencia:** A + A = A, A · A = A\n- **Complemento:** A + A' = 1, A · A' = 0\n- **Absorción:** A + A · B = A, A · (A + B) = A\n- **Distributiva:** A · (B + C) = A · B + A · C\n- **De Morgan:** (A · B)' = A' + B' y (A + B)' = A' · B'\n\n**Ejemplo 1:** F = A · B + A · B' = A · (B + B') = A · 1 = A.\n\n**Ejemplo 2:** F = A' · B + A · B + A · B'. Agrupa los dos primeros términos: B · (A' + A) = B. Queda F = B + A · B'. Con la propiedad X + X' · Y = X + Y se obtiene **F = A + B**.\n\nPara funciones de 3 o 4 variables, los **mapas de Karnaugh** permiten simplificar de forma visual agrupando unos adyacentes en bloques de 1, 2, 4 u 8 celdas. Una función escrita como suma de productos (minitérminos) se simplifica agrupando unos; una escrita como producto de sumas (maxitérminos), agrupando ceros.\n\n## Consejos para el examen\n\n- Antes de calcular, identifica qué elementos están en serie y cuáles en paralelo. Es el error más común.\n- Cuida los prefijos: k = 10³, m = 10⁻³, µ = 10⁻⁶.\n- Comprueba tus resultados con LVK o LCK: si no suman cero, algo está mal.\n- En lógica, cuando dudes, arma la tabla de verdad. Es lenta, pero nunca falla.",
+      "orden": 1
+    }
+  ],
+  "preguntas": [
+    {
+      "subarea_slug": "circuitos",
+      "enunciado": "Una fuente de 12 V alimenta dos resistencias en serie: R1 = 2 kΩ y R2 = 4 kΩ. ¿Cuál es el voltaje en R2?",
+      "opcionA": "4 V",
+      "opcionB": "8 V",
+      "opcionC": "6 V",
+      "respuestaCorrecta": "B",
+      "dificultad": "media",
+      "explicacion": "Con un divisor de voltaje: V2 = 12 · 4 / (2 + 4) = 8 V. También se obtiene con la corriente: I = 12 V / 6 kΩ = 2 mA, y V2 = 2 mA · 4 kΩ = 8 V. La opción de 4 V es el voltaje en R1, y 6 V resultaría de suponer que el voltaje se reparte igual entre ambas."
+    },
+    {
+      "subarea_slug": "circuitos",
+      "enunciado": "Una resistencia de 6 Ω está en paralelo con una de 3 Ω, y ese conjunto está en serie con una resistencia de 4 Ω. ¿Cuál es la resistencia equivalente total?",
+      "opcionA": "6 Ω",
+      "opcionB": "13 Ω",
+      "opcionC": "2 Ω",
+      "respuestaCorrecta": "A",
+      "dificultad": "media",
+      "explicacion": "El paralelo vale (6 · 3) / (6 + 3) = 2 Ω. Sumado en serie con 4 Ω da 2 + 4 = 6 Ω. La opción de 13 Ω suma todas como si estuvieran en serie, y la de 2 Ω olvida la resistencia en serie."
+    },
+    {
+      "subarea_slug": "circuitos",
+      "enunciado": "A un nodo llegan cuatro ramas. Por dos de ellas entran 5 mA y 3 mA, y por la tercera salen 2 mA. Según la ley de corrientes de Kirchhoff, ¿qué ocurre en la cuarta rama?",
+      "opcionA": "Entran 6 mA",
+      "opcionB": "Salen 10 mA",
+      "opcionC": "Salen 6 mA",
+      "respuestaCorrecta": "C",
+      "dificultad": "media",
+      "explicacion": "La LCK dice que lo que entra es igual a lo que sale: 5 + 3 = 2 + I, de donde I = 6 mA saliendo del nodo. Si entraran 6 mA, entrarían 14 mA en total y solo saldrían 2 mA, lo que violaría la conservación de la carga."
+    },
+    {
+      "subarea_slug": "circuitos",
+      "enunciado": "Una fuente de 12 V está en serie con R1 = 4 kΩ, y R2 = 12 kΩ está conectada entre las terminales de salida y tierra. ¿Cuál es el equivalente de Thévenin visto desde esas terminales?",
+      "opcionA": "Vth = 9 V y Rth = 3 kΩ",
+      "opcionB": "Vth = 12 V y Rth = 16 kΩ",
+      "opcionC": "Vth = 3 V y Rth = 4 kΩ",
+      "respuestaCorrecta": "A",
+      "dificultad": "media",
+      "explicacion": "Vth es el voltaje en circuito abierto: 12 · 12 / (4 + 12) = 9 V. Para Rth se pone la fuente en corto, así que R1 y R2 quedan en paralelo: (4 · 12) / 16 = 3 kΩ. La opción B suma las resistencias en serie y la opción C toma el voltaje que cae en R1."
+    },
+    {
+      "subarea_slug": "circuitos",
+      "enunciado": "Al calcular la resistencia de Thévenin de un circuito que solo tiene fuentes independientes, ¿qué se hace con las fuentes de voltaje?",
+      "opcionA": "Se dejan como circuito abierto",
+      "opcionB": "Se conservan con su valor original",
+      "opcionC": "Se reemplazan por un cortocircuito",
+      "respuestaCorrecta": "C",
+      "dificultad": "media",
+      "explicacion": "Apagar una fuente de voltaje significa hacer su voltaje igual a cero, y eso equivale a un cortocircuito. Las fuentes de corriente, en cambio, se apagan dejándolas como circuito abierto (corriente igual a cero). Las fuentes dependientes no se apagan."
+    },
+    {
+      "subarea_slug": "circuitos",
+      "enunciado": "Un circuito tiene un equivalente de Thévenin con Rth = 50 Ω. ¿Qué valor debe tener la resistencia de carga RL para recibir la máxima potencia?",
+      "opcionA": "RL = 0 Ω",
+      "opcionB": "RL = 50 Ω",
+      "opcionC": "RL lo más grande posible",
+      "respuestaCorrecta": "B",
+      "dificultad": "media",
+      "explicacion": "El teorema de máxima transferencia de potencia indica que la carga recibe la potencia máxima cuando RL = Rth. Con RL = 0 la corriente es máxima pero el voltaje en la carga es cero, y con RL muy grande el voltaje es máximo pero la corriente tiende a cero. En ambos extremos la potencia P = V · I es casi nula."
+    },
+    {
+      "subarea_slug": "circuitos",
+      "enunciado": "En un circuito RC con R = 10 kΩ y C = 100 µF, ¿cuál es la constante de tiempo τ?",
+      "opcionA": "0.1 s",
+      "opcionB": "1 s",
+      "opcionC": "10 s",
+      "respuestaCorrecta": "B",
+      "dificultad": "media",
+      "explicacion": "τ = R · C = 10 000 Ω · 0.0001 F = 1 s. Esto significa que el capacitor llega a cerca del 63 % de su carga en 1 s y queda prácticamente cargado en unos 5 s. Los distractores salen de equivocarse en un factor de 10 con los prefijos k y µ."
+    },
+    {
+      "subarea_slug": "circuitos",
+      "enunciado": "En un circuito de corriente directa que ya alcanzó el estado estable, ¿cómo se comporta un capacitor?",
+      "opcionA": "Como un circuito abierto",
+      "opcionB": "Como un cortocircuito",
+      "opcionC": "Como una resistencia igual a la del circuito",
+      "respuestaCorrecta": "A",
+      "dificultad": "media",
+      "explicacion": "La corriente en un capacitor depende de qué tan rápido cambia su voltaje (i = C · dV/dt). En estado estable de DC el voltaje ya no cambia, así que la corriente es cero y el capacitor actúa como circuito abierto. El que se comporta como cortocircuito en DC estable es el inductor."
+    },
+    {
+      "subarea_slug": "circuitos",
+      "enunciado": "Dos capacitores de 10 µF se conectan en serie. ¿Cuál es la capacitancia equivalente?",
+      "opcionA": "20 µF",
+      "opcionB": "10 µF",
+      "opcionC": "5 µF",
+      "respuestaCorrecta": "C",
+      "dificultad": "media",
+      "explicacion": "En serie, los capacitores se combinan como las resistencias en paralelo: 1 / Ceq = 1/10 + 1/10 = 2/10, así que Ceq = 5 µF. El valor de 20 µF sería el de la conexión en paralelo, que es donde las capacitancias se suman."
+    },
+    {
+      "subarea_slug": "circuitos",
+      "enunciado": "¿Qué compuerta lógica de dos entradas da una salida de 1 únicamente cuando sus entradas son diferentes?",
+      "opcionA": "XNOR",
+      "opcionB": "NAND",
+      "opcionC": "XOR",
+      "respuestaCorrecta": "C",
+      "dificultad": "media",
+      "explicacion": "La XOR (OR exclusiva) vale 1 con las entradas 01 y 10, y vale 0 con 00 y 11. La XNOR hace lo contrario: vale 1 cuando las entradas son iguales. La NAND vale 1 en tres de los cuatro casos (todos menos 11), así que no cumple la condición."
+    },
+    {
+      "subarea_slug": "circuitos",
+      "enunciado": "¿Cuál de las siguientes compuertas se considera universal, porque con ella sola se puede implementar cualquier función booleana?",
+      "opcionA": "NAND",
+      "opcionB": "XOR",
+      "opcionC": "OR",
+      "respuestaCorrecta": "A",
+      "dificultad": "media",
+      "explicacion": "Con compuertas NAND se puede construir un NOT (uniendo sus entradas), un AND (NAND seguida de NOT) y un OR (aplicando De Morgan), y con esas tres se construye cualquier función. La NOR también es universal. La OR por sí sola no puede generar la negación, y la XOR tampoco puede formar todas las funciones."
+    },
+    {
+      "subarea_slug": "circuitos",
+      "enunciado": "Simplifica la función booleana F = A · B + A · B'.",
+      "opcionA": "F = B",
+      "opcionB": "F = A",
+      "opcionC": "F = 1",
+      "respuestaCorrecta": "B",
+      "dificultad": "media",
+      "explicacion": "Se factoriza A: F = A · (B + B'). Por la ley del complemento, B + B' = 1, así que F = A · 1 = A. Es decir, el valor de B no importa: la salida sigue a A."
+    },
+    {
+      "subarea_slug": "circuitos",
+      "enunciado": "Según el teorema de De Morgan, ¿a qué es equivalente la expresión (A + B)'?",
+      "opcionA": "A' · B'",
+      "opcionB": "A' + B'",
+      "opcionC": "A · B",
+      "respuestaCorrecta": "A",
+      "dificultad": "media",
+      "explicacion": "De Morgan dice que al negar una suma se niegan las variables y la OR se convierte en AND: (A + B)' = A' · B'. La opción A' + B' corresponde a la otra forma del teorema, (A · B)'. Una NOR equivale a una AND con las entradas negadas."
+    },
+    {
+      "subarea_slug": "circuitos",
+      "enunciado": "Simplifica la función F = A' · B + A · B + A · B'.",
+      "opcionA": "F = A · B",
+      "opcionB": "F = A XOR B",
+      "opcionC": "F = A + B",
+      "respuestaCorrecta": "C",
+      "dificultad": "media",
+      "explicacion": "Los dos primeros términos se agrupan: B · (A' + A) = B, así que F = B + A · B'. Con la propiedad X + X' · Y = X + Y queda F = A + B. Comprobación con la tabla de verdad: F vale 1 en 01, 11 y 10, y vale 0 solo en 00, que es exactamente una OR. La XOR daría 0 en el caso 11."
+    },
+    {
+      "subarea_slug": "circuitos",
+      "enunciado": "¿Cuánta energía almacena un capacitor de 100 µF cargado a 10 V?",
+      "opcionA": "1 mJ",
+      "opcionB": "5 mJ",
+      "opcionC": "10 mJ",
+      "respuestaCorrecta": "B",
+      "dificultad": "media",
+      "explicacion": "E = (1/2) · C · V² = 0.5 · 0.0001 F · 100 V² = 0.005 J = 5 mJ. La opción de 10 mJ sale de olvidar el factor 1/2, y la de 1 mJ de usar C · V sin elevar al cuadrado, que en realidad es la carga Q = 1 mC."
+    }
+  ]
+}

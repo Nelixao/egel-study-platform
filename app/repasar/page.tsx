@@ -17,6 +17,7 @@ export default async function RepasarPage() {
       opcionC: preguntas.opcionC,
       respuestaCorrecta: preguntas.respuestaCorrecta,
       explicacion: preguntas.explicacion,
+      pista: preguntas.pista,
       dificultad: preguntas.dificultad,
       leccionId: preguntas.leccionId,
       leccionTitulo: lecciones.titulo,

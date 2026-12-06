@@ -8,10 +8,12 @@ import EstudioErrorModal, {
   type EstudioErrorLeccion,
   type EstudioErrorPregunta,
 } from '@/components/EstudioErrorModal';
+import PistaBoton from '@/components/PistaBoton';
 
 type Pregunta = EstudioErrorPregunta & {
   id: number;
   dificultad: string | null;
+  pista?: string | null;
   leccionId?: number | null;
   leccionTitulo?: string | null;
   subareaSlug?: string;
@@ -140,6 +142,8 @@ export default function Flashcards({
         <p className="mb-6 text-lg font-medium leading-loose text-slate-100">
           {p.enunciado}
         </p>
+
+        <PistaBoton key={p.id} pista={p.pista} />
 
         <div className="space-y-3">
           {[

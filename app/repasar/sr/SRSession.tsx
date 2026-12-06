@@ -13,6 +13,7 @@ type PreguntaSR = {
   opcionC: string;
   respuestaCorrecta: string;
   explicacion: string | null;
+  pista: string | null;
   dificultad: string | null;
   leccionId: number | null;
   leccionTitulo: string | null;
