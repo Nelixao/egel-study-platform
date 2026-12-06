@@ -24,11 +24,15 @@ import {
   quitarTituloDuplicado,
 } from './secciones';
 import { IndiceDesplegable, IndiceLateral, type EstadoSeccion } from './IndiceLeccion';
+import Autoevaluacion from './Autoevaluacion';
 import {
+  guardarAutoevaluacion,
   guardarModoLector,
   guardarUltimaSeccion,
+  leerAutoevaluacion,
   leerModoLector,
   leerUltimaSeccion,
+  type Autoevaluacion as AutoevaluacionLeccion,
   type ModoLector,
 } from './preferencias-lector';
 
@@ -275,7 +279,24 @@ export default function LectorLeccion({
   const [seccionVisible, setSeccionVisible] = useState<string | null>(
     secciones[0]?.id ?? null
   );
-  const estadosSecciones: Record<string, EstadoSeccion> = {};
+  const [estadosSecciones, setEstadosSecciones] = useState<AutoevaluacionLeccion>({});
+  const seccionesPorRepasar = secciones.filter(
+    (seccion) => estadosSecciones[seccion.id] === 'repasar'
+  );
+  const seccionesEvaluables = secciones.filter((seccion) => seccion.titulo !== null);
+  const totalEvaluadas = seccionesEvaluables.filter(
+    (seccion) => estadosSecciones[seccion.id]
+  ).length;
+
+  function evaluarSeccion(id: string, estado: EstadoSeccion | undefined) {
+    const siguiente = { ...estadosSecciones };
+    if (estado) siguiente[id] = estado;
+    else delete siguiente[id];
+    setEstadosSecciones(siguiente);
+    if (!guardarAutoevaluacion(leccionId, siguiente)) {
+      setErrorProgreso('No pudimos guardar tu autoevaluación en este navegador.');
+    }
+  }
 
   // Modo paso a paso: una sección a la vez.
   const [modoElegido, setModoElegido] = useState<ModoLector>('completa');
@@ -444,6 +465,7 @@ export default function LectorLeccion({
           const porcentaje = Math.round(((indice + 1) / secciones.length) * 100);
           setProgresoLectura((actual) => Math.max(actual, porcentaje));
         }
+        setEstadosSecciones(leerAutoevaluacion(leccionId));
         setPreferenciasCargadas(true);
       } catch {
         setErrorProgreso(
@@ -858,6 +880,13 @@ export default function LectorLeccion({
                 >
                   {seccion.markdown}
                 </ReactMarkdown>
+                {seccion.titulo !== null && (
+                  <Autoevaluacion
+                    nombreSeccion={nombreDeSeccion(seccion)}
+                    estado={estadosSecciones[seccion.id]}
+                    onCambiar={(estado) => evaluarSeccion(seccion.id, estado)}
+                  />
+                )}
               </section>
             ))}
           </div>
@@ -902,6 +931,50 @@ export default function LectorLeccion({
 
         {(modo === 'completa' || esUltimoPaso) && (
         <div className="mt-12 border-t border-line pt-8 sm:mt-16">
+          {totalEvaluadas > 0 && (
+            <section
+              aria-label="Resumen de tu autoevaluación"
+              className={`mb-8 rounded-card border p-5 ${
+                seccionesPorRepasar.length > 0
+                  ? 'border-danger/30 bg-danger-soft'
+                  : 'border-success/30 bg-success-soft'
+              }`}
+            >
+              {seccionesPorRepasar.length > 0 ? (
+                <>
+                  <p className="font-semibold text-ink">
+                    <span aria-hidden="true" className="mr-1.5 text-danger">✗</span>
+                    {seccionesPorRepasar.length === 1
+                      ? 'Te quedó 1 sección por repasar'
+                      : `Te quedaron ${seccionesPorRepasar.length} secciones por repasar`}
+                  </p>
+                  <ul className="mt-3 space-y-1.5">
+                    {seccionesPorRepasar.map((seccion) => (
+                      <li key={seccion.id}>
+                        <a
+                          href={`#${seccion.id}`}
+                          onClick={(evento) => {
+                            evento.preventDefault();
+                            irASeccion(seccion.id);
+                          }}
+                          className="text-sm font-medium text-ink underline decoration-danger/50 underline-offset-4 hover:decoration-danger"
+                        >
+                          {nombreDeSeccion(seccion)}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <p className="font-semibold text-ink">
+                  <span aria-hidden="true" className="mr-1.5 text-success">✓</span>
+                  {totalEvaluadas === seccionesEvaluables.length
+                    ? 'Marcaste todas las secciones como entendidas.'
+                    : `No tienes secciones por repasar (evaluaste ${totalEvaluadas} de ${seccionesEvaluables.length}).`}
+                </p>
+              )}
+            </section>
+          )}
           {lecturaCompletada && (
             <div className="mb-6 flex flex-col items-center gap-2 text-center">
               <svg
