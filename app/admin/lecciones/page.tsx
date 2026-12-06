@@ -64,7 +64,7 @@ export default async function AdminLeccionesPage() {
             </div>
             <div className="w-10 h-10 rounded-card bg-accent-soft flex items-center justify-center flex-shrink-0">
               <svg
-                className="w-5 h-5 text-accent"
+                className="w-5 h-5 text-accent-ink"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -87,7 +87,7 @@ export default async function AdminLeccionesPage() {
           <div className="px-6 pt-5 pb-3 border-b border-line flex items-center gap-2">
             <div className="w-7 h-7 rounded-full bg-accent-soft flex items-center justify-center">
               <svg
-                className="w-4 h-4 text-accent"
+                className="w-4 h-4 text-accent-ink"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -262,7 +262,7 @@ export default async function AdminLeccionesPage() {
                     <div className="flex items-center gap-1 flex-shrink-0">
                       <Link
                         href={`/admin/lecciones/${l.id}/editar`}
-                        className="inline-flex min-h-12 items-center gap-1 rounded-lg px-3 text-xs font-medium text-accent transition-[transform,background-color] duration-150 hover:bg-accent-soft active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                        className="inline-flex min-h-12 items-center gap-1 rounded-lg px-3 text-xs font-medium text-accent-ink transition-[transform,background-color] duration-150 hover:bg-accent-soft active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
                       >
                         <svg
                           className="w-3.5 h-3.5"

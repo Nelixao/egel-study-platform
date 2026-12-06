@@ -50,9 +50,9 @@ const DESTACADOS: { patron: RegExp; tipo: TipoDestacado }[] = [
     tipo: {
       etiqueta: 'Ejemplo',
       Icono: Lightbulb,
-      contenedor: 'border-warning/30 bg-warning-soft',
-      icono: 'bg-surface text-warning',
-      titulo: 'text-warning',
+      contenedor: 'lectura-ejemplo',
+      icono: 'lectura-ejemplo-icono',
+      titulo: 'lectura-ejemplo-titulo',
     },
   },
   {
@@ -60,9 +60,9 @@ const DESTACADOS: { patron: RegExp; tipo: TipoDestacado }[] = [
     tipo: {
       etiqueta: 'Analogía',
       Icono: Sparkles,
-      contenedor: 'border-accent/30 bg-accent-soft',
-      icono: 'bg-surface text-accent',
-      titulo: 'text-accent',
+      contenedor: 'border border-accent/30 bg-accent-soft',
+      icono: 'bg-surface text-accent-ink',
+      titulo: 'text-accent-ink',
     },
   },
 ];
@@ -81,7 +81,7 @@ const componentesMarkdown: Components = {
     return (
       <aside
         aria-label={destacado.etiqueta}
-        className={`not-prose my-8 flex gap-4 rounded-card border p-5 sm:p-6 ${destacado.contenedor}`}
+        className={`not-prose my-8 flex gap-4 rounded-card p-5 sm:p-6 ${destacado.contenedor}`}
       >
         <span
           className={`grid h-10 w-10 shrink-0 place-items-center rounded-card ${destacado.icono}`}
@@ -114,8 +114,8 @@ const componentesMarkdown: Components = {
     const esProceso = /proceso|procedimiento|paso|método/.test(texto);
 
     return (
-      <h2 className="mt-12 flex items-center gap-3 border-b border-line pb-3 text-2xl font-semibold tracking-tight text-ink">
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent-soft text-accent">
+      <h2 className="lectura-h2 mt-12 flex items-center gap-3 border-b border-line pb-3 text-2xl font-semibold tracking-tight">
+        <span className="lectura-h2-icono grid h-8 w-8 shrink-0 place-items-center rounded-lg">
           {esProceso ? (
             <svg
               className="h-5 w-5"
@@ -171,6 +171,11 @@ const componentesMarkdown: Components = {
     <blockquote className="my-7 rounded-r-card border-l-4 border-line-strong bg-surface-muted px-5 py-4 not-italic text-ink [&>p]:my-1">
       {children}
     </blockquote>
+  ),
+  table: ({ children }) => (
+    <div className="lectura-tabla">
+      <table>{children}</table>
+    </div>
   ),
   img: (props) => (
     // eslint-disable-next-line @next/next/no-img-element
@@ -472,7 +477,7 @@ export default function LectorLeccion({
                 }
                 className={`btn px-3 text-sm ${
                   preferirModoLectura
-                    ? 'border border-accent/40 bg-accent-soft text-accent'
+                    ? 'border border-accent/40 bg-accent-soft text-accent-ink'
                     : 'btn-secondary text-ink-muted'
                 }`}
               >
@@ -523,7 +528,7 @@ export default function LectorLeccion({
           </Link>
         )}
 
-        <article ref={articleRef} className="reading-content">
+        <article ref={articleRef} className={`reading-content ${estiloArea.tema}`}>
           <p className={`eyebrow ${estiloArea.texto}`}>
             {subareaNombre} · Lección {String(numero).padStart(2, '0')}
           </p>

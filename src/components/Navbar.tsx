@@ -80,7 +80,7 @@ export default function Navbar({
                   aria-current={activo ? 'page' : undefined}
                   className={`flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
                     activo
-                      ? 'bg-accent-soft text-accent'
+                      ? 'bg-accent-soft text-accent-ink'
                       : 'text-ink-muted hover:bg-surface-muted hover:text-ink'
                   }`}
                 >
@@ -172,7 +172,7 @@ export default function Navbar({
                   aria-current={activo ? 'page' : undefined}
                   className={`flex min-h-12 items-center gap-2 rounded-card px-4 text-base font-medium transition-colors ${
                     activo
-                      ? 'bg-accent-soft text-accent'
+                      ? 'bg-accent-soft text-accent-ink'
                       : 'text-ink-muted hover:bg-surface-muted hover:text-ink'
                   }`}
                 >
@@ -219,7 +219,7 @@ export default function Navbar({
                 <Link
                   href="/admin"
                   onClick={() => setMenuAbierto(false)}
-                  className="flex min-h-12 items-center gap-2 rounded-card px-4 text-base font-semibold text-accent hover:bg-accent-soft"
+                  className="flex min-h-12 items-center gap-2 rounded-card px-4 text-base font-semibold text-accent-ink hover:bg-accent-soft"
                 >
                   Modo Admin
                 </Link>

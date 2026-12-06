@@ -254,7 +254,7 @@ export default function HoyDashboard({
         </section>
 
         <section className="card p-6 md:p-8">
-          <p className="eyebrow mb-3 text-accent">Recomendación de hoy</p>
+          <p className="eyebrow mb-3 text-accent-ink">Recomendación de hoy</p>
           {recomendacionConIntentos ? (
             <>
               <h2 className="max-w-2xl text-2xl font-semibold tracking-tight text-ink">
@@ -324,7 +324,7 @@ export default function HoyDashboard({
                 : 'preguntas pendientes'}
             </span>
           </span>
-          <span className="flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-accent">
+          <span className="flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-accent-ink">
             Repasar
             <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
           </span>

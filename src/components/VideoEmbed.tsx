@@ -54,7 +54,7 @@ export default function VideoEmbed({ url, titulo }: Props) {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-accent hover:underline"
+            className="font-medium text-accent-ink hover:underline"
           >
             Abrir en nueva pestaña →
           </a>

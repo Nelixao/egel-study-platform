@@ -84,7 +84,7 @@ export default function PreguntaForm({
           { name: 'opcionC', label: 'C', value: pregunta.opcionC },
         ].map((opcion) => (
           <div key={opcion.name} className="flex items-center gap-3">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-sm font-semibold text-accent">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-sm font-semibold text-accent-ink">
               {opcion.label}
             </span>
             <input

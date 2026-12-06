@@ -11,7 +11,7 @@ export default function TemarioPage() {
     <main className="bg-canvas min-h-screen">
       <section className="border-b border-line">
         <div className="mx-auto max-w-4xl px-5 py-9 md:py-12">
-          <p className="text-xs font-semibold text-accent uppercase tracking-[0.15em]">
+          <p className="text-xs font-semibold text-accent-ink uppercase tracking-[0.15em]">
             Temario
           </p>
           <h1 className="text-3xl md:text-4xl font-semibold text-ink tracking-tight mt-2 leading-tight">

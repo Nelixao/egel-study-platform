@@ -11,6 +11,8 @@ export type AreaEstilo = {
   fondo: string;
   /** Borde en el color del área */
   borde: string;
+  /** Clase que define --area, --area-fill y --area-soft (ver globals.css) */
+  tema: string;
 };
 
 const HARDWARE: AreaEstilo = {
@@ -18,6 +20,7 @@ const HARDWARE: AreaEstilo = {
   fondoSuave: 'bg-area-hardware-soft',
   fondo: 'bg-area-hardware',
   borde: 'border-area-hardware',
+  tema: 'tema-area-hardware',
 };
 
 const REDES: AreaEstilo = {
@@ -25,6 +28,7 @@ const REDES: AreaEstilo = {
   fondoSuave: 'bg-area-redes-soft',
   fondo: 'bg-area-redes',
   borde: 'border-area-redes',
+  tema: 'tema-area-redes',
 };
 
 const SOFTWARE: AreaEstilo = {
@@ -32,6 +36,7 @@ const SOFTWARE: AreaEstilo = {
   fondoSuave: 'bg-area-software-soft',
   fondo: 'bg-area-software',
   borde: 'border-area-software',
+  tema: 'tema-area-software',
 };
 
 const LENGUAJE: AreaEstilo = {
@@ -39,14 +44,16 @@ const LENGUAJE: AreaEstilo = {
   fondoSuave: 'bg-area-lenguaje-soft',
   fondo: 'bg-area-lenguaje',
   borde: 'border-area-lenguaje',
+  tema: 'tema-area-lenguaje',
 };
 
 /** Estilo neutro (acento) cuando no se conoce el área. */
 const NEUTRO: AreaEstilo = {
-  texto: 'text-accent',
+  texto: 'text-accent-ink',
   fondoSuave: 'bg-accent-soft',
   fondo: 'bg-accent',
   borde: 'border-accent',
+  tema: 'tema-area-acento',
 };
 
 const POR_AREA: Record<string, AreaEstilo> = {

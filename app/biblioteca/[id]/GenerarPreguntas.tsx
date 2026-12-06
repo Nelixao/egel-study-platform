@@ -48,7 +48,7 @@ export default function GenerarPreguntas({
       <h3 className="font-semibold text-surface mb-2">
         Generar preguntas automáticamente
       </h3>
-      <p className="text-sm text-accent mb-4">
+      <p className="text-sm text-accent-ink mb-4">
         La IA generará 5 preguntas de opción múltiple basadas en el texto
         extraído. Se guardarán como borradores para que las revises.
       </p>
@@ -76,7 +76,7 @@ export default function GenerarPreguntas({
       {mensaje?.tipo === 'ok' && (
         <button
           onClick={() => router.push('/admin/borradores')}
-          className="ml-3 border border-accent text-accent font-medium px-5 py-2.5 rounded-lg hover:bg-accent-soft"
+          className="ml-3 border border-accent text-accent-ink font-medium px-5 py-2.5 rounded-lg hover:bg-accent-soft"
         >
           Ver borradores
         </button>

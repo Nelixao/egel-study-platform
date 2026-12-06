@@ -42,7 +42,7 @@ export default async function EditarLeccionPage({ params }: Props) {
         <div className="mx-auto max-w-3xl px-4 py-4 sm:px-6">
           <Link
             href="/admin/lecciones"
-            className="mb-3 inline-flex min-h-12 items-center text-sm text-accent transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+            className="mb-3 inline-flex min-h-12 items-center text-sm text-accent-ink transition-colors hover:text-accent-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
           >
             ← Volver a lecciones
           </Link>

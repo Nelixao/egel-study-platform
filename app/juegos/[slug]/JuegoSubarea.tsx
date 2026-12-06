@@ -51,7 +51,7 @@ const JUEGOS: {
     descripcion: 'Une cada término con su descripción',
     Icono: Puzzle,
     activo: 'border-accent bg-accent-soft',
-    icono: 'bg-accent-soft text-accent',
+    icono: 'bg-accent-soft text-accent-ink',
   },
   {
     id: 'ordenar',
@@ -79,7 +79,7 @@ export default function JuegoSubarea({
       <div className="mx-auto max-w-4xl px-5 py-8 sm:px-7 md:py-12">
         <Link
           href="/juegos"
-          className="inline-flex min-h-12 items-center gap-2 rounded-card px-3 text-sm font-medium text-accent transition-colors hover:text-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+          className="inline-flex min-h-12 items-center gap-2 rounded-card px-3 text-sm font-medium text-accent-ink transition-colors hover:text-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />
           Todas las subáreas
@@ -148,7 +148,7 @@ const ICONOS_CONCEPTO: { Icono: LucideIcon; color: string }[] = [
   { Icono: Network, color: 'bg-area-redes-soft text-area-redes' },
   { Icono: Database, color: 'bg-area-lenguaje-soft text-area-lenguaje' },
   { Icono: Binary, color: 'bg-area-software-soft text-area-software' },
-  { Icono: CircuitBoard, color: 'bg-accent-soft text-accent' },
+  { Icono: CircuitBoard, color: 'bg-accent-soft text-accent-ink' },
 ];
 
 type Seleccion = { lado: 'concepto' | 'descripcion'; id: number };
@@ -262,7 +262,7 @@ function JuegoEmparejar({ slug }: { slug: string }) {
           transition={{ repeat: Infinity, duration: 1.4, ease: 'linear' }}
           className="inline-flex"
         >
-          <Puzzle aria-hidden="true" className="h-10 w-10 text-accent" />
+          <Puzzle aria-hidden="true" className="h-10 w-10 text-accent-ink" />
         </motion.span>
         Preparando conceptos…
       </div>

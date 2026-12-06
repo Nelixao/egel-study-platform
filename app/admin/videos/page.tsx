@@ -88,7 +88,7 @@ export default async function AdminVideosPage() {
                     href={`/subarea/${sub.slug}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-accent hover:underline ml-auto"
+                    className="text-accent-ink hover:underline ml-auto"
                   >
                     Ver en la subárea →
                   </Link>

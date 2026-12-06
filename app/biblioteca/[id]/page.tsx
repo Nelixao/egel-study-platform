@@ -37,7 +37,7 @@ export default async function DocumentoPage({ params }: Props) {
         <div className="max-w-4xl mx-auto px-6 py-6">
           <Link
             href="/biblioteca"
-            className="mb-3 inline-block text-sm text-accent hover:text-accent"
+            className="mb-3 inline-block text-sm text-accent-ink hover:text-accent-ink"
           >
             ← Volver a la biblioteca
           </Link>

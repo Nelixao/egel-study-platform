@@ -346,7 +346,7 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
               <button
                 type="button"
                 onClick={seleccionarTodas}
-                className="btn btn-ghost text-accent"
+                className="btn btn-ghost text-accent-ink"
               >
                 Seleccionar todo
               </button>
@@ -495,7 +495,7 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
             className="card card-interactive min-h-12 p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <span className="flex items-center gap-3 text-base font-semibold text-ink">
-              <span className="grid h-10 w-10 place-items-center rounded-card bg-accent-soft text-accent">
+              <span className="grid h-10 w-10 place-items-center rounded-card bg-accent-soft text-accent-ink">
                 <svg
                   className="h-5 w-5"
                   fill="none"
@@ -584,7 +584,7 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
                   className={`rounded-lg px-3 py-1.5 font-mono font-semibold tabular-nums ${
                     segundos < 60
                       ? 'bg-danger-soft text-danger'
-                      : 'bg-accent-soft text-accent'
+                      : 'bg-accent-soft text-accent-ink'
                   }`}
                   aria-label={`Tiempo del examen: ${minutosRestantes} minutos y ${segundosRestantes} segundos`}
                 >

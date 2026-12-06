@@ -196,7 +196,7 @@ export default function Pomodoro({ compacto = false }: { compacto?: boolean }) {
         <span
           className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
             fase === 'estudio'
-              ? 'bg-accent-soft text-accent'
+              ? 'bg-accent-soft text-accent-ink'
               : 'bg-success-soft text-success'
           }`}
         >
