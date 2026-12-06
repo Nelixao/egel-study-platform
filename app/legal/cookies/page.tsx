@@ -6,23 +6,23 @@ export const metadata = {
 
 export default function CookiesPage() {
   return (
-    <main className="bg-ios-canvas min-h-screen">
+    <main className="bg-canvas min-h-screen">
       <div className="max-w-3xl mx-auto px-5 py-12">
         <Link
           href="/"
-          className="text-sm text-[#007AFF] hover:underline mb-6 inline-block"
+          className="text-sm text-accent hover:underline mb-6 inline-block"
         >
           ← Volver al inicio
         </Link>
 
         <header className="mb-10">
-          <p className="text-xs font-semibold text-[#8E8E93] uppercase tracking-widest mb-2">
+          <p className="text-xs font-semibold text-ink-muted uppercase tracking-widest mb-2">
             Legal
           </p>
-          <h1 className="text-4xl font-bold text-black tracking-tight">
+          <h1 className="text-4xl font-bold text-ink tracking-tight">
             Política de cookies
           </h1>
-          <p className="text-sm text-black/60 mt-3">
+          <p className="text-sm text-ink-muted mt-3">
             Última actualización: {new Date().toLocaleDateString('es-MX', {
               year: 'numeric',
               month: 'long',
@@ -31,13 +31,13 @@ export default function CookiesPage() {
           </p>
         </header>
 
-        <div className="glass-card-strong rounded-[22px] p-6 md:p-8 prose prose-slate max-w-none
-          prose-headings:tracking-tight prose-headings:font-bold prose-headings:text-black
+        <div className="card rounded-card p-6 md:p-8 prose prose-slate max-w-none
+          prose-headings:tracking-tight prose-headings:font-bold prose-headings:text-ink
           prose-h2:text-xl prose-h2:mt-8 prose-h2:mb-3
-          prose-p:leading-relaxed prose-p:text-black/80
-          prose-strong:text-black
-          prose-ul:text-black/80 prose-li:my-1
-          prose-a:text-[#007AFF] prose-a:font-medium">
+          prose-p:leading-relaxed prose-p:text-ink
+          prose-strong:text-ink
+          prose-ul:text-ink prose-li:my-1
+          prose-a:text-accent prose-a:font-medium">
 
           <h2>1. ¿Qué son las cookies?</h2>
           <p>

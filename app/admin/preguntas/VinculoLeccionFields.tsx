@@ -30,11 +30,11 @@ export default function VinculoLeccionFields({
   const [subareaId, setSubareaId] = useState<number | null>(subareaInicial);
   const [leccionId, setLeccionId] = useState<number | null>(leccionInicial);
   const fieldClass = dark
-    ? 'w-full rounded-xl border border-slate-600/70 bg-slate-900/80 px-4 py-3 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400/50'
-    : 'w-full bg-[#F2F2F7] border-0 rounded-xl px-4 py-3 text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40';
+    ? 'w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/50'
+    : 'w-full bg-surface-muted border-0 rounded-xl px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/40';
   const labelClass = dark
-    ? 'block text-sm font-medium text-slate-200'
-    : 'block text-sm font-medium text-black';
+    ? 'block text-sm font-medium text-ink'
+    : 'block text-sm font-medium text-ink';
   const leccionesDisponibles = lecciones.filter(
     (leccion) => leccion.subareaId === subareaId
   );
@@ -88,7 +88,7 @@ export default function VinculoLeccionFields({
             ))}
           </select>
           {leccionesDisponibles.length === 0 && (
-            <p className={dark ? 'text-xs text-slate-400' : 'text-xs text-[#8E8E93]'}>
+            <p className={dark ? 'text-xs text-ink-muted' : 'text-xs text-ink-muted'}>
               Esta subárea aún no tiene lecciones.
             </p>
           )}

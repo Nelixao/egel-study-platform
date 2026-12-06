@@ -31,7 +31,7 @@ export default function MarkdownEditor({
       TableKit,
       Image.configure({
         HTMLAttributes: {
-          class: 'my-4 max-w-full h-auto rounded-xl shadow-md',
+          class: 'my-4 max-w-full h-auto rounded-xl',
         },
       }),
       Placeholder.configure({ placeholder }),
@@ -57,7 +57,7 @@ export default function MarkdownEditor({
   });
 
   const botonClase =
-    'inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-slate-600/70 bg-slate-800/70 px-3 text-sm font-semibold text-slate-200 transition-colors hover:border-blue-400/50 hover:bg-blue-400/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 disabled:cursor-not-allowed disabled:opacity-40';
+    'inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line bg-surface px-3 text-sm font-semibold text-ink transition-colors hover:border-accent/50 hover:bg-accent-soft hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40';
 
   async function subirImagen(event: ChangeEvent<HTMLInputElement>) {
     const input = event.currentTarget;
@@ -113,10 +113,10 @@ export default function MarkdownEditor({
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-600/70 bg-slate-900/60 focus-within:border-blue-400/60 focus-within:ring-2 focus-within:ring-blue-400/20">
+    <div className="overflow-hidden rounded-card border border-line bg-surface focus-within:border-accent/60 focus-within:ring-2 focus-within:ring-accent/20">
       <div
         aria-label="Herramientas de formato"
-        className="flex flex-wrap gap-2 border-b border-white/10 bg-slate-800/70 p-3"
+        className="flex flex-wrap gap-2 border-b border-line bg-surface p-3"
         role="toolbar"
       >
         <button
@@ -301,7 +301,7 @@ export default function MarkdownEditor({
         className="markdown-editor-content max-h-[60vh] min-h-72 overflow-y-auto"
       />
       {errorSubida && (
-        <p className="px-4 pb-3 text-sm text-rose-300" role="alert">
+        <p className="px-4 pb-3 text-sm text-danger" role="alert">
           {errorSubida}
         </p>
       )}
@@ -326,7 +326,7 @@ export default function MarkdownEditor({
         defaultValue={initialValue}
       />
       {mostrarError && (
-        <p className="px-4 pb-3 text-sm text-rose-300" role="alert">
+        <p className="px-4 pb-3 text-sm text-danger" role="alert">
           Escribe el contenido de la lección antes de guardar.
         </p>
       )}

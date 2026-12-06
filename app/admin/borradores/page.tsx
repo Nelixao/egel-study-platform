@@ -66,20 +66,20 @@ export default function BorradoresPage() {
 
   if (cargando) {
     return (
-      <main className="min-h-screen bg-ios-canvas p-8">
-        <p className="text-slate-400">Cargando borradores...</p>
+      <main className="min-h-screen bg-canvas p-8">
+        <p className="text-ink-muted">Cargando borradores...</p>
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-ios-canvas">
-      <header className="glass-nav">
+    <main className="min-h-screen bg-canvas">
+      <header className="border-b border-line bg-surface">
         <div className="max-w-5xl mx-auto px-6 py-6">
-          <h1 className="text-2xl font-bold tracking-tight text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-ink">
             Borradores generados por IA
           </h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="text-sm text-ink-muted mt-1">
             {borradores.length} preguntas pendientes de revisión
           </p>
         </div>
@@ -87,15 +87,15 @@ export default function BorradoresPage() {
 
       <div className="max-w-5xl mx-auto px-6 py-10 space-y-4">
         {error && (
-          <div className="rounded-xl border border-rose-400/30 bg-rose-400/10 p-4 text-rose-200">
+          <div className="rounded-xl border border-danger/30 bg-danger-soft p-4 text-danger">
             {error}
           </div>
         )}
 
         {borradores.length === 0 ? (
-          <div className="glass-card rounded-2xl border-dashed p-10 text-center">
-            <p className="text-slate-300">No hay borradores pendientes.</p>
-            <p className="text-sm text-slate-400 mt-2">
+          <div className="card rounded-card border-dashed p-10 text-center">
+            <p className="text-ink-muted">No hay borradores pendientes.</p>
+            <p className="text-sm text-ink-muted mt-2">
               Sube un PDF en la Biblioteca y genera preguntas.
             </p>
           </div>
@@ -103,20 +103,20 @@ export default function BorradoresPage() {
           borradores.map((b) => (
             <article
               key={b.id}
-              className="glass-card-strong rounded-2xl p-6"
+              className="card rounded-card p-6"
             >
               <div className="flex items-center gap-2 mb-3">
-                <span className="rounded-full border border-amber-300/20 bg-amber-400/10 px-2 py-1 text-xs font-medium text-amber-200">
+                <span className="rounded-full border border-warning/20 bg-warning-soft px-2 py-1 text-xs font-medium text-warning">
                   Borrador #{b.id}
                 </span>
                 {b.areaNombre && (
-                  <span className="text-xs text-slate-400">
+                  <span className="text-xs text-ink-muted">
                     {b.areaNombre} → {b.subareaNombre}
                   </span>
                 )}
               </div>
 
-              <p className="mb-4 font-medium text-slate-100">{b.enunciado}</p>
+              <p className="mb-4 font-medium text-ink">{b.enunciado}</p>
 
               <ul className="space-y-2 mb-4">
                 {[
@@ -128,37 +128,37 @@ export default function BorradoresPage() {
                     key={op.letra}
                     className={`flex gap-3 p-3 rounded-lg border ${
                       op.letra === b.respuestaCorrecta
-                        ? 'border-emerald-400/30 bg-emerald-400/10'
-                        : 'border-white/10 bg-white/[0.03]'
+                        ? 'border-success/30 bg-success-soft'
+                        : 'border-line bg-surface-muted'
                     }`}
                   >
-                    <span className="font-semibold text-slate-300">
+                    <span className="font-semibold text-ink-muted">
                       {op.letra})
                     </span>
-                    <span className="text-slate-300">{op.texto}</span>
+                    <span className="text-ink-muted">{op.texto}</span>
                   </li>
                 ))}
               </ul>
 
               {b.explicacion && (
-                <div className="mb-4 border-t border-white/10 pt-3">
-                  <p className="mb-1 text-xs font-semibold text-slate-400">
+                <div className="mb-4 border-t border-line pt-3">
+                  <p className="mb-1 text-xs font-semibold text-ink-muted">
                     Explicación
                   </p>
-                  <p className="text-sm text-slate-300">{b.explicacion}</p>
+                  <p className="text-sm text-ink-muted">{b.explicacion}</p>
                 </div>
               )}
 
               <div className="flex gap-3">
                 <button
                   onClick={() => aprobar(b.id)}
-                  className="rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-emerald-500/10 transition hover:brightness-110"
+                  className="rounded-xl bg-success px-4 py-2 text-sm font-semibold text-on-accent transition hover:brightness-110"
                 >
                   Aprobar
                 </button>
                 <button
                   onClick={() => descartar(b.id)}
-                  className="rounded-xl border border-rose-400/30 px-4 py-2 text-sm font-medium text-rose-200 transition hover:bg-rose-400/10"
+                  className="rounded-xl border border-danger/30 px-4 py-2 text-sm font-medium text-danger transition hover:bg-danger-soft"
                 >
                   Descartar
                 </button>

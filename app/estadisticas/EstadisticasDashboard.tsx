@@ -66,21 +66,21 @@ function etiquetaDia(clave: string): string {
 function obtenerColorPrecision(precision: number) {
   if (precision < 50) {
     return {
-      texto: 'text-rose-300',
-      fondo: 'bg-rose-400',
+      texto: 'text-danger',
+      fondo: 'bg-danger',
       etiqueta: 'Reforzar',
     };
   }
   if (precision <= 80) {
     return {
-      texto: 'text-amber-300',
-      fondo: 'bg-amber-400',
+      texto: 'text-warning',
+      fondo: 'bg-warning',
       etiqueta: 'En progreso',
     };
   }
   return {
-    texto: 'text-emerald-300',
-    fondo: 'bg-emerald-400',
+    texto: 'text-success',
+    fondo: 'bg-success',
     etiqueta: 'Dominada',
   };
 }
@@ -210,10 +210,10 @@ export default function EstadisticasDashboard({
 
   if (intentos === null) {
     return (
-      <main className="min-h-screen bg-ios-canvas px-4 py-16">
+      <main className="min-h-screen bg-canvas px-4 py-16">
         <div className="mx-auto max-w-6xl animate-pulse">
-          <div className="h-8 w-56 rounded-lg bg-white/[0.08]" />
-          <div className="mt-8 h-48 rounded-3xl bg-white/[0.05]" />
+          <div className="h-8 w-56 rounded-lg bg-surface-muted" />
+          <div className="mt-8 h-48 rounded-card bg-surface-muted" />
         </div>
       </main>
     );
@@ -221,10 +221,10 @@ export default function EstadisticasDashboard({
 
   if (intentosActuales.length === 0) {
     return (
-      <main className="min-h-screen bg-ios-canvas px-4 py-12 sm:px-6 sm:py-16">
+      <main className="min-h-screen bg-canvas px-4 py-12 sm:px-6 sm:py-16">
         <div className="mx-auto flex min-h-[55vh] max-w-3xl items-center justify-center">
-          <section className="glass-card-strong w-full rounded-[28px] px-6 py-12 text-center sm:px-12">
-            <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl border border-blue-300/15 bg-blue-400/10 text-blue-300">
+          <section className="card w-full rounded-card px-6 py-12 text-center sm:px-12">
+            <div className="mx-auto grid h-16 w-16 place-items-center rounded-card border border-accent/15 bg-accent-soft text-accent">
               <svg
                 className="h-8 w-8"
                 viewBox="0 0 24 24"
@@ -240,15 +240,15 @@ export default function EstadisticasDashboard({
                 />
               </svg>
             </div>
-            <h1 className="mt-6 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <h1 className="mt-6 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               Tus estadísticas aparecerán aquí
             </h1>
-            <p className="mt-3 text-base text-slate-300">
+            <p className="mt-3 text-base text-ink-muted">
               Aún no hay datos. ¡Haz tu primera práctica!
             </p>
             <Link
               href="/simulador"
-              className="tap-scale mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-blue-500 px-6 text-sm font-semibold text-white transition-colors hover:bg-blue-400"
+              className="tap-scale mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
             >
               Ir a practicar
             </Link>
@@ -261,25 +261,25 @@ export default function EstadisticasDashboard({
   const maxActividad = Math.max(...estadisticas.actividad.map((dia) => dia.total), 1);
 
   return (
-    <main className="min-h-screen bg-ios-canvas px-4 pb-16 sm:px-6">
+    <main className="min-h-screen bg-canvas px-4 pb-16 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <header className="pb-8 pt-10 sm:pb-10 sm:pt-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-300">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
             Tu progreso
           </p>
           <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
                 Estadísticas
               </h1>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400 sm:text-base">
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-muted sm:text-base">
                 Un resumen de tus respuestas guardadas y los temas que puedes
                 reforzar.
               </p>
             </div>
             <Link
               href="/simulador"
-              className="tap-scale inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full border border-white/10 bg-white/[0.04] px-4 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/[0.08] sm:self-auto"
+              className="tap-scale inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full border border-line bg-surface-muted px-4 text-sm font-semibold text-ink transition-colors hover:bg-surface-muted sm:self-auto"
             >
               Nueva práctica
               <span aria-hidden="true">→</span>
@@ -291,56 +291,56 @@ export default function EstadisticasDashboard({
           aria-label="Métricas generales"
           className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
         >
-          <article className="glass-card rounded-2xl p-5">
-            <p className="text-sm font-medium text-slate-400">Preguntas respondidas</p>
-            <p className="mt-3 text-3xl font-bold tabular-nums text-white">
+          <article className="card rounded-card p-5">
+            <p className="text-sm font-medium text-ink-muted">Preguntas respondidas</p>
+            <p className="mt-3 text-3xl font-bold tabular-nums text-ink">
               {estadisticas.total.toLocaleString('es-MX')}
             </p>
-            <p className="mt-1 text-xs text-slate-500">Intentos guardados</p>
+            <p className="mt-1 text-xs text-ink-subtle">Intentos guardados</p>
           </article>
-          <article className="glass-card rounded-2xl p-5">
-            <p className="text-sm font-medium text-slate-400">Acierto global</p>
-            <p className="mt-3 text-3xl font-bold tabular-nums text-emerald-300">
+          <article className="card rounded-card p-5">
+            <p className="text-sm font-medium text-ink-muted">Acierto global</p>
+            <p className="mt-3 text-3xl font-bold tabular-nums text-success">
               {estadisticas.precision}%
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-ink-subtle">
               {estadisticas.correctas} de {estadisticas.total} respuestas correctas
             </p>
           </article>
-          <article className="glass-card rounded-2xl p-5">
-            <p className="text-sm font-medium text-slate-400">Racha actual</p>
-            <p className="mt-3 text-3xl font-bold tabular-nums text-amber-300">
+          <article className="card rounded-card p-5">
+            <p className="text-sm font-medium text-ink-muted">Racha actual</p>
+            <p className="mt-3 text-3xl font-bold tabular-nums text-warning">
               {estadisticas.rachaDias}{' '}
               <span className="text-base font-semibold">días</span>
             </p>
-            <p className="mt-1 text-xs text-slate-500">Días consecutivos con actividad</p>
+            <p className="mt-1 text-xs text-ink-subtle">Días consecutivos con actividad</p>
           </article>
-          <article className="glass-card rounded-2xl p-5">
-            <p className="text-sm font-medium text-slate-400">Tiempo de estudio</p>
-            <p className="mt-3 text-3xl font-bold text-slate-200">No registrado</p>
-            <p className="mt-1 text-xs text-slate-500">
+          <article className="card rounded-card p-5">
+            <p className="text-sm font-medium text-ink-muted">Tiempo de estudio</p>
+            <p className="mt-3 text-3xl font-bold text-ink">No registrado</p>
+            <p className="mt-1 text-xs text-ink-subtle">
               El tiempo no se guarda con cada intento
             </p>
           </article>
         </section>
 
         <section className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,0.9fr)]">
-          <article className="glass-card-strong min-w-0 rounded-3xl p-5 sm:p-7">
+          <article className="card min-w-0 rounded-card p-5 sm:p-7">
             <div className="mb-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-rose-300">
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-danger">
                 Prioridad de estudio
               </p>
-              <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">
+              <h2 className="mt-2 text-xl font-bold text-ink sm:text-2xl">
                 Puntos débiles por subárea
               </h2>
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-sm text-ink-muted">
                 Ordenadas de menor a mayor precisión. Sin intentos se muestran al final.
               </p>
             </div>
             <div className="-mx-5 overflow-x-auto sm:mx-0">
               <table className="w-full min-w-[690px] border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-white/[0.08] text-xs uppercase tracking-wide text-slate-500">
+                  <tr className="border-b border-line text-xs uppercase tracking-wide text-ink-subtle">
                     <th scope="col" className="px-5 py-3 font-semibold sm:px-3">Subárea</th>
                     <th scope="col" className="px-3 py-3 text-right font-semibold">Aciertos</th>
                     <th scope="col" className="px-3 py-3 text-right font-semibold">Fallos</th>
@@ -349,7 +349,7 @@ export default function EstadisticasDashboard({
                     <th scope="col" className="px-5 py-3 text-right font-semibold sm:px-3">Acción</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.06]">
+                <tbody className="divide-y divide-line">
                   {estadisticas.porSubarea.map((subarea) => {
                     const color =
                       subarea.precision === null
@@ -359,23 +359,23 @@ export default function EstadisticasDashboard({
                       subarea.precision !== null && subarea.precision <= 80;
 
                     return (
-                      <tr key={subarea.id} className="transition-colors hover:bg-white/[0.025]">
+                      <tr key={subarea.id} className="transition-colors hover:bg-surface-muted">
                         <th scope="row" className="px-5 py-4 font-medium sm:px-3">
-                          <span className="block text-sm text-slate-100">{subarea.nombre}</span>
-                          <span className="mt-1 block text-xs text-slate-500">
+                          <span className="block text-sm text-ink">{subarea.nombre}</span>
+                          <span className="mt-1 block text-xs text-ink-subtle">
                             {color?.etiqueta ?? 'Aún sin practicar'}
                           </span>
                         </th>
-                        <td className="px-3 py-4 text-right text-sm tabular-nums text-emerald-300">
+                        <td className="px-3 py-4 text-right text-sm tabular-nums text-success">
                           {subarea.aciertos}
                         </td>
-                        <td className="px-3 py-4 text-right text-sm tabular-nums text-rose-300">
+                        <td className="px-3 py-4 text-right text-sm tabular-nums text-danger">
                           {subarea.fallos}
                         </td>
-                        <td className="px-3 py-4 text-right text-sm tabular-nums text-slate-300">
+                        <td className="px-3 py-4 text-right text-sm tabular-nums text-ink-muted">
                           {subarea.total}
                         </td>
-                        <td className={`px-3 py-4 text-right text-sm font-semibold tabular-nums ${color?.texto ?? 'text-slate-500'}`}>
+                        <td className={`px-3 py-4 text-right text-sm font-semibold tabular-nums ${color?.texto ?? 'text-ink-subtle'}`}>
                           {subarea.precision === null ? '—' : `${subarea.precision}%`}
                         </td>
                         <td className="px-5 py-4 text-right sm:px-3">
@@ -385,12 +385,12 @@ export default function EstadisticasDashboard({
                               onClick={() =>
                                 guardarPracticaPendiente([subarea.id])
                               }
-                              className="tap-scale inline-flex min-h-9 items-center justify-center whitespace-nowrap rounded-full border border-blue-300/20 bg-blue-400/10 px-3 text-xs font-semibold text-blue-200 transition-colors hover:bg-blue-400/20"
+                              className="tap-scale inline-flex min-h-9 items-center justify-center whitespace-nowrap rounded-full border border-accent/20 bg-accent-soft px-3 text-xs font-semibold text-accent transition-colors hover:bg-accent-soft"
                             >
                               Reforzar ahora
                             </Link>
                           ) : (
-                            <span className="text-xs text-slate-600">—</span>
+                            <span className="text-xs text-ink-subtle">—</span>
                           )}
                         </td>
                       </tr>
@@ -401,12 +401,12 @@ export default function EstadisticasDashboard({
             </div>
           </article>
 
-          <article className="glass-card-strong rounded-3xl p-5 sm:p-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-blue-300">
+          <article className="card rounded-card p-5 sm:p-7">
+            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-accent">
               Últimos 7 días
             </p>
-            <h2 className="mt-2 text-xl font-bold text-white">Actividad</h2>
-            <p className="mt-1 text-sm text-slate-400">
+            <h2 className="mt-2 text-xl font-bold text-ink">Actividad</h2>
+            <p className="mt-1 text-sm text-ink-muted">
               Respuestas por día · zona horaria de Ciudad de México
             </p>
             <div
@@ -419,15 +419,15 @@ export default function EstadisticasDashboard({
                   className="flex h-full flex-col items-center justify-end gap-2"
                   title={`${dia.total} ${dia.total === 1 ? 'respuesta' : 'respuestas'}`}
                 >
-                  <span className="text-[11px] tabular-nums text-slate-400">
+                  <span className="text-[11px] tabular-nums text-ink-muted">
                     {dia.total || ''}
                   </span>
-                  <div className="flex h-28 w-full items-end rounded-lg bg-white/[0.035] p-1">
+                  <div className="flex h-28 w-full items-end rounded-lg bg-surface-muted p-1">
                     <div
                       className={`w-full rounded-md transition-[height] duration-200 ${
                         dia.total > 0
-                          ? 'bg-gradient-to-t from-blue-600 to-cyan-300'
-                          : 'bg-white/[0.08]'
+                          ? ' bg-accent '
+                          : 'bg-surface-muted'
                       }`}
                       style={{
                         height:
@@ -437,7 +437,7 @@ export default function EstadisticasDashboard({
                       }}
                     />
                   </div>
-                  <span className="text-[11px] capitalize text-slate-500">
+                  <span className="text-[11px] capitalize text-ink-subtle">
                     {dia.etiqueta}
                   </span>
                 </div>
@@ -446,39 +446,39 @@ export default function EstadisticasDashboard({
           </article>
         </section>
 
-        <section className="glass-card-strong mt-6 rounded-3xl p-5 sm:p-7">
+        <section className="card mt-6 rounded-card p-5 sm:p-7">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-rose-300">
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-danger">
                 Para repasar
               </p>
-              <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">
+              <h2 className="mt-2 text-xl font-bold text-ink sm:text-2xl">
                 Preguntas con más fallos
               </h2>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-ink-subtle">
               Se cuentan los fallos de cada intento, no solo el último resultado.
             </p>
           </div>
 
           {estadisticas.preguntasFalladas.length > 0 ? (
-            <ol className="mt-5 divide-y divide-white/[0.06]">
+            <ol className="mt-5 divide-y divide-line">
               {estadisticas.preguntasFalladas.map((pregunta, indice) => (
                 <li
                   key={pregunta.id}
                   className="flex gap-4 py-4 first:pt-0 last:pb-0"
                 >
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-rose-400/10 text-sm font-bold tabular-nums text-rose-300">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-danger-soft text-sm font-bold tabular-nums text-danger">
                     {indice + 1}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm leading-6 text-slate-200">
+                    <p className="text-sm leading-6 text-ink">
                       {pregunta.enunciado}
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-ink-subtle">
                       {pregunta.total}{' '}
                       {pregunta.total === 1 ? 'intento' : 'intentos'} ·{' '}
-                      <span className="font-semibold text-rose-300">
+                      <span className="font-semibold text-danger">
                         {pregunta.fallidas}{' '}
                         {pregunta.fallidas === 1 ? 'fallo' : 'fallos'}
                       </span>
@@ -488,7 +488,7 @@ export default function EstadisticasDashboard({
               ))}
             </ol>
           ) : (
-            <p className="mt-5 rounded-2xl border border-emerald-300/10 bg-emerald-300/[0.04] px-4 py-5 text-sm text-emerald-200">
+            <p className="mt-5 rounded-card border border-success/10 bg-success-soft px-4 py-5 text-sm text-success">
               Aún no hay preguntas falladas. ¡Sigue así!
             </p>
           )}

@@ -33,23 +33,23 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-ios-canvas flex items-center justify-center px-5">
-      <div className="glass-card-strong rounded-[22px] p-8 w-full max-w-sm">
+    <main className="min-h-screen bg-canvas flex items-center justify-center px-5">
+      <div className="card rounded-card p-8 w-full max-w-sm">
         <div className="text-center mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#007AFF] to-[#5856D6] flex items-center justify-center mx-auto mb-3">
-            <span className="text-white font-bold text-lg">E</span>
+          <div className="w-12 h-12 rounded-card bg-accent flex items-center justify-center mx-auto mb-3">
+            <span className="text-on-accent font-bold text-lg">E</span>
           </div>
-          <h1 className="text-xl font-bold text-black tracking-tight">
+          <h1 className="text-xl font-bold text-ink tracking-tight">
             Acceso administrador
           </h1>
-          <p className="text-sm text-black/50 mt-1">
+          <p className="text-sm text-ink-muted mt-1">
             Solo para el administrador del sitio
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-black mb-2">
+            <label className="block text-sm font-medium text-ink mb-2">
               Correo
             </label>
             <input
@@ -57,13 +57,13 @@ export default function LoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400/40"
+              className="w-full bg-surface border border-line-strong rounded-xl px-4 py-3 text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-accent/40"
               placeholder="admin@egel.local"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-black mb-2">
+            <label className="block text-sm font-medium text-ink mb-2">
               Contraseña
             </label>
             <input
@@ -71,13 +71,13 @@ export default function LoginPage() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400/40"
+              className="w-full bg-surface border border-line-strong rounded-xl px-4 py-3 text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-accent/40"
               placeholder="********"
             />
           </div>
 
           {error && (
-            <div className="bg-[#FF3B30]/10 border border-[#FF3B30]/30 text-[#FF3B30] text-sm rounded-xl p-3">
+            <div className="bg-danger-soft border border-danger/30 text-danger text-sm rounded-xl p-3">
               {error}
             </div>
           )}
@@ -85,7 +85,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={cargando}
-            className="w-full bg-[#007AFF] hover:bg-[#0066DD] disabled:opacity-50 text-white font-semibold py-3.5 rounded-xl tap-scale transition-all"
+            className="w-full bg-accent hover:bg-accent-hover disabled:opacity-50 text-on-accent font-semibold py-3.5 rounded-xl tap-scale transition-all"
           >
             {cargando ? 'Entrando...' : 'Entrar'}
           </button>

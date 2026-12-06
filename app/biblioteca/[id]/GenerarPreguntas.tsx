@@ -44,11 +44,11 @@ export default function GenerarPreguntas({
   }
 
   return (
-    <div className="bg-blue-50 border border-blue-200 rounded-xl p-6">
-      <h3 className="font-semibold text-blue-900 mb-2">
+    <div className="bg-accent-soft border border-accent rounded-xl p-6">
+      <h3 className="font-semibold text-surface mb-2">
         Generar preguntas automáticamente
       </h3>
-      <p className="text-sm text-blue-700 mb-4">
+      <p className="text-sm text-accent mb-4">
         La IA generará 5 preguntas de opción múltiple basadas en el texto
         extraído. Se guardarán como borradores para que las revises.
       </p>
@@ -57,8 +57,8 @@ export default function GenerarPreguntas({
         <div
           className={`text-sm rounded-lg p-3 mb-4 ${
             mensaje.tipo === 'ok'
-              ? 'bg-green-50 text-green-700 border border-green-200'
-              : 'bg-red-50 text-red-700 border border-red-200'
+              ? 'bg-success-soft text-success border border-success'
+              : 'bg-danger-soft text-danger border border-danger'
           }`}
         >
           {mensaje.texto}
@@ -68,7 +68,7 @@ export default function GenerarPreguntas({
       <button
         onClick={generar}
         disabled={generando}
-        className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-medium px-5 py-2.5 rounded-lg"
+        className="bg-accent hover:bg-accent-hover disabled:opacity-50 text-on-accent font-medium px-5 py-2.5 rounded-lg"
       >
         {generando ? 'Generando...' : 'Generar preguntas con IA'}
       </button>
@@ -76,7 +76,7 @@ export default function GenerarPreguntas({
       {mensaje?.tipo === 'ok' && (
         <button
           onClick={() => router.push('/admin/borradores')}
-          className="ml-3 border border-blue-300 text-blue-700 font-medium px-5 py-2.5 rounded-lg hover:bg-blue-100"
+          className="ml-3 border border-accent text-accent font-medium px-5 py-2.5 rounded-lg hover:bg-accent-soft"
         >
           Ver borradores
         </button>
