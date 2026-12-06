@@ -7,8 +7,9 @@ import Footer from '@/components/Footer';
 import ConditionalFooter from '@/components/ConditionalFooter';
 import CookieBanner from '@/components/CookieBanner';
 import 'katex/dist/katex.min.css';
+import { SCRIPT_TEMA } from '@/lib/tema';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'Simulador EGEL ICOMPU',
@@ -39,8 +40,12 @@ export default async function RootLayout({
   const session = await auth();
 
   return (
-    <html lang="es">
-      <body className={`${inter.className} bg-ios-canvas min-h-screen flex flex-col overflow-x-hidden`}>
+    // suppressHydrationWarning: SCRIPT_TEMA añade la clase .dark antes de hidratar.
+    <html lang="es" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
+      </head>
+      <body className="flex min-h-screen flex-col overflow-x-hidden bg-canvas font-sans text-ink">
         <Navbar isAuthenticated={Boolean(session?.user)} />
         <div className="flex-1">{children}</div>
         <ConditionalFooter>

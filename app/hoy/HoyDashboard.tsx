@@ -145,23 +145,25 @@ export default function HoyDashboard({
       .filter((subarea) => subarea.preguntasDisponibles > 0)
       .sort((a, b) => b.preguntasDisponibles - a.preguntasDisponibles)[0];
 
+  const flecha = (
+    <svg aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14m-6-6 6 6-6 6" />
+    </svg>
+  );
+
   return (
-    <main className="bg-ios-canvas min-h-screen">
-      <header className="glass-nav">
-        <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-          <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2">
-            Tu progreso
-          </p>
-          <h1 className="text-3xl md:text-4xl font-bold text-slate-100 tracking-tight">
-            Hoy
-          </h1>
-          <p className="text-sm text-slate-300 mt-2">
-            Un resumen de tus respuestas guardadas en este dispositivo.
-          </p>
-        </div>
+    <main className="min-h-screen bg-canvas">
+      <header className="mx-auto max-w-3xl px-4 pb-2 pt-10 sm:px-6 sm:pt-14">
+        <p className="eyebrow">Tu progreso</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+          Hoy
+        </h1>
+        <p className="mt-2 text-base text-ink-muted">
+          Un resumen de tus respuestas guardadas en este dispositivo.
+        </p>
       </header>
 
-      <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6">
+      <div className="mx-auto max-w-3xl space-y-5 px-4 py-8 sm:px-6">
         <LogroModal
           abierto={mostrarCelebracion}
           titulo="¡Meta diaria cumplida!"
@@ -171,26 +173,24 @@ export default function HoyDashboard({
           onClose={() => setMostrarCelebracion(false)}
         />
         <section
-          className={`glass-card-strong rounded-[22px] p-6 transition-colors ${
+          className={`card p-6 transition-colors ${
             estadisticas.preguntasHoy >= metaDiaria
-              ? 'border-emerald-400/40 bg-emerald-400/[0.1] shadow-[0_0_32px_rgba(52,211,153,0.12)]'
+              ? 'border-success/40 bg-success-soft'
               : ''
           }`}
           aria-labelledby="meta-diaria-titulo"
         >
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2">
-                Tu objetivo de hoy
-              </p>
+              <p className="eyebrow mb-2">Tu objetivo de hoy</p>
               <h2
                 id="meta-diaria-titulo"
-                className="text-xl font-semibold text-slate-100"
+                className="text-xl font-semibold text-ink"
               >
                 Responde {metaDiaria} preguntas hoy
               </h2>
               {estadisticas.preguntasHoy >= metaDiaria && (
-                <p className="mt-2 text-sm font-semibold text-emerald-300">
+                <p className="mt-2 text-sm font-semibold text-success">
                   Meta cumplida
                   {estadisticas.preguntasHoy > metaDiaria &&
                     `: llevas ${estadisticas.preguntasHoy - metaDiaria} más. ¡Buen trabajo!`}
@@ -199,7 +199,7 @@ export default function HoyDashboard({
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold text-slate-200">
+              <span className="mr-1 text-sm font-semibold tabular-nums text-ink">
                 {estadisticas.preguntasHoy}/{metaDiaria}
               </span>
               <button
@@ -210,7 +210,7 @@ export default function HoyDashboard({
                   setMetaDiaria(nuevaMeta);
                   guardarMetaDiaria(nuevaMeta);
                 }}
-                className="h-9 w-9 rounded-full bg-slate-700/80 text-slate-100 font-semibold hover:bg-slate-600 tap-scale"
+                className="btn btn-secondary h-10 w-10 p-0 text-lg"
                 aria-label="Disminuir meta diaria"
               >
                 −
@@ -223,7 +223,7 @@ export default function HoyDashboard({
                   setMetaDiaria(nuevaMeta);
                   guardarMetaDiaria(nuevaMeta);
                 }}
-                className="h-9 w-9 rounded-full bg-slate-700/80 text-slate-100 font-semibold hover:bg-slate-600 tap-scale"
+                className="btn btn-secondary h-10 w-10 p-0 text-lg"
                 aria-label="Aumentar meta diaria"
               >
                 +
@@ -232,7 +232,7 @@ export default function HoyDashboard({
           </div>
 
           <div
-            className="mt-5 h-3 rounded-full bg-slate-700/80 overflow-hidden"
+            className="progress-track mt-5"
             role="progressbar"
             aria-label="Progreso de la meta diaria"
             aria-valuenow={Math.min(estadisticas.preguntasHoy, metaDiaria)}
@@ -240,12 +240,8 @@ export default function HoyDashboard({
             aria-valuemax={metaDiaria}
           >
             <div
-              className={`h-full rounded-full transition-[width] duration-300 ${
-                estadisticas.preguntasHoy >= metaDiaria
-                  ? 'bg-gradient-to-r from-emerald-400 to-cyan-300 shadow-[0_0_16px_rgba(52,211,153,0.65)]'
-                  : estadisticas.preguntasHoy / metaDiaria >= 0.75
-                    ? 'bg-gradient-to-r from-violet-400 via-cyan-300 to-emerald-300 shadow-[0_0_14px_rgba(34,211,238,0.42)]'
-                    : 'bg-gradient-to-r from-blue-400 to-violet-400'
+              className={`progress-fill ${
+                estadisticas.preguntasHoy >= metaDiaria ? 'bg-success' : ''
               }`}
               style={{
                 width: `${Math.min(
@@ -257,22 +253,16 @@ export default function HoyDashboard({
           </div>
         </section>
 
-        <section className="relative isolate overflow-hidden glass-elevated rounded-[30px] border-2 border-[#007AFF]/20 p-7 md:p-9">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(0,122,255,0.14),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(88,86,214,0.10),transparent_55%)]"
-          />
-          <p className="text-xs font-semibold text-cyan-300 uppercase tracking-widest mb-3">
-            Recomendación de hoy
-          </p>
+        <section className="card p-6 md:p-8">
+          <p className="eyebrow mb-3 text-accent">Recomendación de hoy</p>
           {recomendacionConIntentos ? (
             <>
-              <h2 className="max-w-2xl text-2xl md:text-3xl font-semibold text-slate-100 tracking-tight">
+              <h2 className="max-w-2xl text-2xl font-semibold tracking-tight text-ink">
                 Hoy toca practicar {recomendacionConIntentos.nombre}
               </h2>
-              <p className="text-sm md:text-base text-slate-300 mt-3 max-w-xl leading-relaxed">
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-muted">
                 Tu precisión en esta subárea es de{' '}
-                <strong                 className="text-white">
+                <strong className="font-semibold text-ink">
                   {recomendacionConIntentos.resultado!.precision}%
                 </strong>
                 , la más baja entre las que ya has practicado. Reforzarla puede
@@ -283,20 +273,18 @@ export default function HoyDashboard({
                 onClick={() =>
                   guardarPracticaPendiente([recomendacionConIntentos.id])
                 }
-                className="interactive-glow inline-flex min-h-14 items-center justify-center gap-3 mt-6 rounded-2xl bg-gradient-to-r from-indigo-500 to-violet-500 px-7 py-4 text-base font-semibold text-white shadow-[0_12px_32px_-12px_rgba(99,102,241,0.55)] transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-12px_rgba(139,92,246,0.55)] active:scale-[0.97]"
+                className="btn btn-primary mt-6 min-h-12 px-6"
               >
                 Practicar ahora
-                <svg aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14m-6-6 6 6-6 6" />
-                </svg>
+                {flecha}
               </Link>
             </>
           ) : recomendacionInicial ? (
             <>
-              <h2 className="max-w-2xl text-2xl md:text-3xl font-semibold text-slate-100 tracking-tight">
+              <h2 className="max-w-2xl text-2xl font-semibold tracking-tight text-ink">
                 Empieza con {recomendacionInicial.nombre}
               </h2>
-              <p className="text-sm md:text-base text-slate-300 mt-3 max-w-xl leading-relaxed">
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-muted">
                 Tiene {recomendacionInicial.preguntasDisponibles} reactivos
                 disponibles. Practica algunos y después podremos recomendarte
                 una subárea según tus resultados.
@@ -306,16 +294,14 @@ export default function HoyDashboard({
                 onClick={() =>
                   guardarPracticaPendiente([recomendacionInicial.id])
                 }
-                className="interactive-glow inline-flex min-h-14 items-center justify-center gap-3 mt-6 rounded-2xl bg-gradient-to-r from-indigo-500 to-violet-500 px-7 py-4 text-base font-semibold text-white shadow-[0_12px_32px_-12px_rgba(99,102,241,0.55)] transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-12px_rgba(139,92,246,0.55)] active:scale-[0.97]"
+                className="btn btn-primary mt-6 min-h-12 px-6"
               >
                 Practicar ahora
-                <svg aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14m-6-6 6 6-6 6" />
-                </svg>
+                {flecha}
               </Link>
             </>
           ) : (
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-ink-muted">
               Aún no hay subáreas con preguntas aprobadas para practicar.
             </p>
           )}
@@ -325,33 +311,33 @@ export default function HoyDashboard({
 
         <Link
           href="/repasar"
-          className="flex items-center justify-between gap-4 glass-card-strong rounded-[24px] p-5 transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-0.5 hover:border-[#007AFF]/25 hover:shadow-[0_14px_36px_-16px_rgba(0,0,0,0.18)] group"
+          className="card card-interactive group flex items-center justify-between gap-4 p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <span>
-            <span className="block text-base font-semibold text-slate-100 group-hover:text-cyan-200 transition-colors">
+            <span className="block text-base font-semibold text-ink">
               Repasar mis errores
             </span>
-            <span className="block text-sm text-slate-300 mt-1">
+            <span className="mt-1 block text-sm text-ink-muted">
               {erroresPendientes}{' '}
               {erroresPendientes === 1
                 ? 'pregunta pendiente'
                 : 'preguntas pendientes'}
             </span>
           </span>
-          <span className="flex items-center gap-2 text-cyan-300 text-sm font-semibold whitespace-nowrap">
+          <span className="flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-accent">
             Repasar
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
           </span>
         </Link>
 
         {srPendientes > 0 && (
-          <div className="glass-card-strong rounded-[24px] p-5 border border-violet-400/20 bg-violet-400/[0.04]">
+          <div className="card p-5">
             <div className="flex items-center justify-between gap-4">
               <span>
-                <span className="block text-base font-semibold text-slate-100">
+                <span className="block text-base font-semibold text-ink">
                   Repaso espaciado
                 </span>
-                <span className="block text-sm text-slate-300 mt-1">
+                <span className="mt-1 block text-sm text-ink-muted">
                   {srPendientes}{' '}
                   {srPendientes === 1
                     ? 'tarjeta pendiente hoy'
@@ -360,7 +346,7 @@ export default function HoyDashboard({
               </span>
               <Link
                 href="/repasar/sr"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-500 px-4 text-sm font-semibold text-white shadow-md shadow-violet-500/20 transition-all hover:brightness-110 active:scale-[0.97] whitespace-nowrap"
+                className="btn btn-primary whitespace-nowrap text-sm"
               >
                 Repasar ahora
                 <span aria-hidden="true">→</span>
@@ -369,50 +355,50 @@ export default function HoyDashboard({
           </div>
         )}
 
-        <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="glass-card-strong rounded-[22px] p-6">
-            <p className="text-sm font-medium text-slate-300">Racha de días</p>
-            <p className="text-4xl font-bold text-[#5856D6] mt-2">
+        <section className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="card p-6">
+            <p className="text-sm font-medium text-ink-muted">Racha de días</p>
+            <p className="mt-2 text-4xl font-semibold tabular-nums text-ink">
               {estadisticas.rachaDias}
             </p>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="mt-1 text-sm text-ink-subtle">
               {estadisticas.rachaDias === 1 ? 'día consecutivo' : 'días consecutivos'}
             </p>
           </div>
-          <div className="glass-card-strong rounded-[22px] p-6">
-            <p className="text-sm font-medium text-slate-300">
+          <div className="card p-6">
+            <p className="text-sm font-medium text-ink-muted">
               Preguntas respondidas hoy
             </p>
-            <p className="text-4xl font-bold text-[#007AFF] mt-2">
+            <p className="mt-2 text-4xl font-semibold tabular-nums text-ink">
               {estadisticas.preguntasHoy}
             </p>
-            <p className="text-xs text-slate-400 mt-1">en banco y simuladores</p>
+            <p className="mt-1 text-sm text-ink-subtle">en banco y simuladores</p>
           </div>
         </section>
 
-        <section className="glass-card-strong rounded-[22px] p-6">
+        <section className="card p-6">
           <div className="mb-5">
-            <h2 className="text-lg font-semibold text-slate-100">Logros</h2>
-            <p className="text-sm text-slate-300 mt-1">
+            <h2 className="text-lg font-semibold text-ink">Logros</h2>
+            <p className="mt-1 text-sm text-ink-muted">
               Se desbloquean automáticamente con tu práctica.
             </p>
           </div>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {logros.map((logro) => (
               <li
                 key={logro.id}
-                className={`flex items-center gap-3 rounded-2xl border p-4 transition-colors ${
+                className={`flex items-center gap-3 rounded-card border p-4 ${
                   logro.logrado
-                    ? 'border-[#007AFF]/15 bg-[#007AFF]/[0.04]'
-                    : 'border-black/[0.06] bg-black/[0.02]'
+                    ? 'border-success/30 bg-success-soft'
+                    : 'border-line bg-surface-muted'
                 }`}
                 aria-label={`${logro.nombre}: ${logro.logrado ? 'logrado' : 'pendiente'}`}
               >
                 <span
-                  className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl text-2xl ${
+                  className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full ${
                     logro.logrado
-                      ? 'bg-[#007AFF]/10 text-[#007AFF]'
-                      : 'bg-black/[0.05] grayscale opacity-45'
+                      ? 'bg-success text-surface'
+                      : 'border border-line bg-surface text-ink-subtle'
                   }`}
                   aria-hidden="true"
                 >
@@ -451,16 +437,12 @@ export default function HoyDashboard({
                 <span className="min-w-0">
                   <span
                     className={`block text-sm font-semibold ${
-                      logro.logrado ? 'text-slate-100' : 'text-slate-400'
+                      logro.logrado ? 'text-ink' : 'text-ink-muted'
                     }`}
                   >
                     {logro.nombre}
                   </span>
-                  <span
-                    className={`mt-0.5 block text-xs ${
-                      logro.logrado ? 'text-slate-300' : 'text-slate-500'
-                    }`}
-                  >
+                  <span className="mt-0.5 block text-xs text-ink-muted">
                     {logro.descripcion}
                   </span>
                 </span>
@@ -469,36 +451,36 @@ export default function HoyDashboard({
           </ul>
         </section>
 
-        <section className="glass-card-strong rounded-[22px] p-6">
+        <section className="card p-6">
           <div className="mb-5">
-            <h2 className="text-lg font-semibold text-slate-100">
+            <h2 className="text-lg font-semibold text-ink">
               Precisión por subárea
             </h2>
-            <p className="text-sm text-slate-300 mt-1">
+            <p className="mt-1 text-sm text-ink-muted">
               Porcentaje de respuestas correctas desde que empezaste a practicar.
             </p>
           </div>
 
           {subareasPracticadas.length > 0 ? (
             <ul className="space-y-4">
-              {subareasPracticadas.map((subarea, index) => {
+              {subareasPracticadas.map((subarea) => {
                 const resultado = subarea.resultado;
                 if (!resultado) return null;
                 const precision = resultado.precision;
                 return (
                   <li key={subarea.slug}>
-                    <div className="flex items-center justify-between gap-4 mb-2">
-                      <span className="text-sm font-medium text-slate-200">
+                    <div className="mb-2 flex items-center justify-between gap-4">
+                      <span className="text-sm font-medium text-ink">
                         {subarea.nombre}
                       </span>
-                      <span className="text-xs text-slate-300 whitespace-nowrap">
+                      <span className="whitespace-nowrap text-xs tabular-nums text-ink-muted">
                         {resultado
                           ? `${precision}% · ${resultado.total} respuestas`
                           : 'Sin respuestas'}
                       </span>
                     </div>
                     <div
-                      className="h-2 bg-black/[0.06] rounded-full overflow-hidden"
+                      className="progress-track"
                       role="progressbar"
                       aria-label={`Precisión en ${subarea.nombre}`}
                       aria-valuenow={precision}
@@ -506,11 +488,7 @@ export default function HoyDashboard({
                       aria-valuemax={100}
                     >
                       <div
-                        className={`h-full rounded-full bg-gradient-to-r transition-all ${
-                          index % 2 === 0
-                            ? 'from-cyan-400 via-blue-500 to-violet-500'
-                            : 'from-emerald-400 via-teal-400 to-cyan-400'
-                        }`}
+                        className="progress-fill"
                         style={{ width: `${precision}%` }}
                       />
                     </div>
@@ -519,7 +497,7 @@ export default function HoyDashboard({
               })}
             </ul>
           ) : (
-            <p className="rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.06] p-5 text-sm leading-relaxed text-slate-300">
+            <p className="rounded-card bg-surface-muted p-5 text-sm leading-relaxed text-ink-muted">
               Aún no hay datos. ¡Haz tu primer simulacro para ver tu progreso
               aquí!
             </p>
@@ -528,7 +506,7 @@ export default function HoyDashboard({
 
         <Link
           href="/simulador"
-          className="flex items-center justify-center w-full bg-gradient-to-r from-[#007AFF] to-[#5856D6] hover:opacity-95 text-white text-base font-semibold py-4 rounded-2xl tap-scale shadow-lg shadow-[#007AFF]/20 transition-opacity"
+          className="btn btn-primary min-h-12 w-full"
         >
           Continuar practicando
         </Link>

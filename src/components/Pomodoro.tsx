@@ -191,19 +191,19 @@ export default function Pomodoro({ compacto = false }: { compacto?: boolean }) {
   }
 
   return (
-    <section className="glass-card-strong rounded-[22px] p-6">
+    <section className="card p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-black">Pomodoro</h2>
-          <p className="text-sm text-black/55 mt-1">
+          <h2 className="text-lg font-semibold text-ink">Pomodoro</h2>
+          <p className="mt-1 text-sm text-ink-muted">
             25 minutos de estudio y 5 minutos de descanso.
           </p>
         </div>
         <span
-          className={`text-xs font-semibold px-3 py-1.5 rounded-full ${
+          className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
             fase === 'estudio'
-              ? 'bg-[#007AFF]/10 text-[#007AFF]'
-              : 'bg-[#34C759]/10 text-[#248A3D]'
+              ? 'bg-accent-soft text-accent'
+              : 'bg-success-soft text-success'
           }`}
         >
           {fase === 'estudio' ? 'Tiempo de estudio' : 'Tiempo de descanso'}
@@ -211,7 +211,7 @@ export default function Pomodoro({ compacto = false }: { compacto?: boolean }) {
       </div>
 
       <p
-        className="text-6xl sm:text-7xl font-bold font-mono text-black text-center tracking-tight py-7"
+        className="py-7 text-center text-6xl font-semibold tabular-nums tracking-tight text-ink sm:text-7xl"
         role="timer"
         aria-label={`${formatoTiempo(restante)} restantes`}
       >
@@ -219,7 +219,7 @@ export default function Pomodoro({ compacto = false }: { compacto?: boolean }) {
       </p>
 
       <div
-        className="h-2 bg-black/[0.06] rounded-full overflow-hidden mb-6"
+        className="progress-track mb-6"
         role="progressbar"
         aria-label="Tiempo restante del ciclo"
         aria-valuenow={Math.round(progreso)}
@@ -227,8 +227,8 @@ export default function Pomodoro({ compacto = false }: { compacto?: boolean }) {
         aria-valuemax={100}
       >
         <div
-          className={`h-full rounded-full transition-[width] duration-200 ${
-            fase === 'estudio' ? 'bg-[#007AFF]' : 'bg-[#34C759]'
+          className={`progress-fill ${
+            fase === 'estudio' ? '' : 'bg-success'
           }`}
           style={{ width: `${progreso}%` }}
         />
@@ -238,14 +238,14 @@ export default function Pomodoro({ compacto = false }: { compacto?: boolean }) {
         <button
           type="button"
           onClick={iniciarOPausar}
-          className="min-w-32 bg-[#007AFF] hover:bg-[#0066DD] text-white font-semibold px-6 py-3 rounded-xl tap-scale transition-colors"
+          className="btn btn-primary min-w-32 px-6"
         >
           {activo ? 'Pausar' : 'Iniciar'}
         </button>
         <button
           type="button"
           onClick={reiniciar}
-          className="bg-black/[0.05] hover:bg-black/[0.08] text-black/75 font-semibold px-6 py-3 rounded-xl tap-scale transition-colors"
+          className="btn btn-secondary px-6"
         >
           Reiniciar
         </button>
@@ -253,7 +253,7 @@ export default function Pomodoro({ compacto = false }: { compacto?: boolean }) {
 
       {aviso && (
         <p
-          className="mt-5 rounded-xl border border-[#34C759]/25 bg-[#34C759]/10 px-4 py-3 text-center text-sm font-medium text-[#248A3D]"
+          className="mt-5 rounded-card border border-success/30 bg-success-soft px-4 py-3 text-center text-sm font-medium text-success"
           role="status"
           aria-live="polite"
         >
