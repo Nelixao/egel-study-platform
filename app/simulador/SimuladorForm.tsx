@@ -15,8 +15,10 @@ import PistaBoton from '@/components/PistaBoton';
 import OpcionRespuesta, { type EstadoOpcion } from '@/components/OpcionRespuesta';
 import { EtiquetaResultado, Retroalimentacion } from '@/components/Retroalimentacion';
 import PanelLeccion, { type SolicitudLeccion } from '@/components/leccion/PanelLeccion';
+import PantallaResultados from '@/components/resultados/PantallaResultados';
+import type { PreguntaResultado } from '@/lib/resultados';
 
-type Subarea = { id: number; nombre: string; slug: string };
+type Subarea = { id: number; nombre: string; slug: string; totalReactivos?: number | null };
 type Area = { id: number; nombre: string; subareas: Subarea[] };
 type Seccion = { id: number; nombre: string; areas: Area[] };
 type Pregunta = EstudioErrorPregunta & {
@@ -46,6 +48,8 @@ type SesionGuardada = {
   respuestas: Record<number, string>;
   /** Momento (ms) en que se acaba el tiempo del examen */
   finEn: number | null;
+  /** Identificador de la sesión (para el historial de resultados) */
+  sesionId?: string;
   subareasSel: number[];
   cantidad: number;
   minutos: number;
@@ -90,6 +94,7 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
   } | null>(null);
   const [segundos, setSegundos] = useState(0);
   const [finEn, setFinEn] = useState<number | null>(null);
+  const [sesionId, setSesionId] = useState('');
   const [panelLeccion, setPanelLeccion] = useState<SolicitudLeccion | null>(null);
   const [mostrarCelebracion, setMostrarCelebracion] = useState(false);
   const [detalleCelebracion, setDetalleCelebracion] = useState('');
@@ -174,6 +179,7 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
       setModo(modoElegido);
       finalizadoRef.current = false;
       setMostrarCelebracion(false);
+      setSesionId(`simulador-${Date.now()}`);
       setFase(modoElegido);
     },
     [cantidad, minutos, subareasSel]
@@ -207,6 +213,7 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
           setCantidad(sesion.cantidad ?? 10);
           setMinutos(sesion.minutos ?? 15);
           setFinEn(sesion.finEn);
+          setSesionId(sesion.sesionId ?? `simulador-${Date.now()}`);
           if (sesion.finEn) setSegundos(segundosHasta(sesion.finEn));
           setFase(sesion.fase);
           return;
@@ -314,6 +321,7 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
         indice,
         respuestas,
         finEn,
+        sesionId,
         subareasSel,
         cantidad,
         minutos,
@@ -322,7 +330,7 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
     } catch {
       // Sin almacenamiento disponible la sesión simplemente no se recupera.
     }
-  }, [fase, modo, preguntas, indice, respuestas, finEn, subareasSel, cantidad, minutos]);
+  }, [fase, modo, preguntas, indice, respuestas, finEn, sesionId, subareasSel, cantidad, minutos]);
 
   useEffect(() => {
     if (!modoEnfoque) {
@@ -815,11 +823,38 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
     );
   }
 
-  const correctas = preguntas.filter(
-    (p) => respuestas[p.id] === p.respuestaCorrecta
-  ).length;
-  const porcentaje = Math.round((correctas / preguntas.length) * 100);
-  const aprobado = porcentaje >= 60;
+  const subareaPorId = new Map(
+    estructura.flatMap((seccion) =>
+      seccion.areas.flatMap((area) => area.subareas.map((sub) => [sub.id, sub] as const))
+    )
+  );
+  const preguntasResultado: PreguntaResultado[] = preguntas.map((pregunta) => {
+    const subarea = pregunta.subareaId ? subareaPorId.get(pregunta.subareaId) : undefined;
+    return {
+      ...pregunta,
+      subareaNombre: subarea?.nombre ?? pregunta.subareaSlug,
+      subareaPeso: subarea?.totalReactivos ?? null,
+    };
+  });
+
+  /** Nueva sesión en modo práctica solo con las preguntas falladas. */
+  function repasarFalladas(falladas: PreguntaResultado[]) {
+    const ids = new Set(falladas.map((pregunta) => pregunta.id));
+    const seleccion = preguntas.filter((pregunta) => ids.has(pregunta.id));
+    if (seleccion.length === 0) return;
+    preguntasRef.current = seleccion;
+    respuestasRef.current = {};
+    finalizadoRef.current = false;
+    setPreguntas(seleccion);
+    setRespuestas({});
+    setIndice(0);
+    setModo('practica');
+    setFinEn(null);
+    setMostrarCelebracion(false);
+    setSesionId(`simulador-${Date.now()}`);
+    setFase('practica');
+    window.scrollTo({ top: 0 });
+  }
 
   return (
     <div className="space-y-6">
@@ -835,30 +870,21 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
         textoBoton="Revisar mi resultado"
         onClose={() => setMostrarCelebracion(false)}
       />
-      <div className="card p-8 text-center">
-        <p className="eyebrow mb-4">Resultado final</p>
-        <p className="mb-2 text-6xl font-semibold tabular-nums tracking-tight text-ink">
-          {correctas}
-          <span className="text-ink-subtle">/{preguntas.length}</span>
-        </p>
-        <p
-          className={`text-3xl font-semibold tabular-nums ${
-            aprobado ? 'text-success' : 'text-danger'
-          }`}
-        >
-          {porcentaje}%
-        </p>
-        <p className="mt-4 text-sm text-ink-muted">
-          {aprobado
-            ? '¡Excelente trabajo! Sigue así.'
-            : 'Necesitas más práctica. Repasa las subáreas débiles.'}
-        </p>
-      </div>
-
-      <div className="space-y-4">
-        <h2 className="px-1 text-lg font-semibold text-ink">
-          Revisión detallada
-        </h2>
+      <PantallaResultados
+        key={sesionId}
+        sesionId={sesionId}
+        modo={modo}
+        preguntas={preguntasResultado}
+        respuestas={respuestas}
+        onRepasarFalladas={repasarFalladas}
+        onNuevaSesion={reiniciar}
+      >
+      <details className="group card p-5">
+        <summary className="cursor-pointer list-none font-semibold text-ink">
+          <span className="mr-2 inline-block text-ink-muted transition-transform group-open:rotate-90" aria-hidden="true">›</span>
+          Revisión detallada de todas las preguntas
+        </summary>
+      <div className="mt-5 space-y-4">
         {preguntas.map((p, i) => {
           const respuesta = respuestas[p.id];
           const esCorrecta = respuesta === p.respuestaCorrecta;
@@ -932,15 +958,10 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
         })}
       </div>
 
-      <div className="flex justify-center gap-3 pt-4">
-        <button
-          type="button"
-          onClick={reiniciar}
-          className="btn btn-primary min-h-12 px-8"
-        >
-          Nuevo simulador
-        </button>
-        <Link href="/" className="btn btn-secondary min-h-12 px-8">
+      </details>
+      </PantallaResultados>
+      <div className="flex justify-center">
+        <Link href="/" className="btn btn-ghost min-h-12">
           Volver al inicio
         </Link>
       </div>

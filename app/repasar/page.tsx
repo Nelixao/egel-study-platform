@@ -23,6 +23,7 @@ export default async function RepasarPage() {
       leccionTitulo: lecciones.titulo,
       subareaSlug: subareas.slug,
       subareaNombre: subareas.nombre,
+      subareaPeso: subareas.totalReactivos,
     })
     .from(preguntas)
     .innerJoin(subareas, eq(preguntas.subareaId, subareas.id))
