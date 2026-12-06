@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import Flashcards from '../banco/[slug]/Flashcards';
+import PantallaResultados from '@/components/resultados/PantallaResultados';
+import type { PreguntaResultado } from '@/lib/resultados';
 import {
   obtenerIdsErroresPendientes,
   obtenerIntentos,
@@ -22,6 +24,7 @@ type PreguntaRepaso = {
   leccionTitulo: string | null;
   subareaSlug: string;
   subareaNombre: string;
+  subareaPeso: number | null;
 };
 
 export default function RepasarSession({
@@ -33,11 +36,21 @@ export default function RepasarSession({
   const [visitadas, setVisitadas] = useState<number[]>([]);
   const [preguntaResuelta, setPreguntaResuelta] = useState(false);
   const [cargado, setCargado] = useState(false);
+  // Respuestas de esta ronda, en el orden en que se contestaron.
+  const [respuestasSesion, setRespuestasSesion] = useState<Record<number, string>>({});
+  const [ordenSesion, setOrdenSesion] = useState<number[]>([]);
+  const [sesionId, setSesionId] = useState('');
+  // Si se eligió "Repasar solo las falladas", limita la ronda a esas preguntas.
+  const [soloIds, setSoloIds] = useState<number[] | null>(null);
   const preguntasPorId = useMemo(
     () => new Map(preguntas.map((pregunta) => [pregunta.id, pregunta])),
     [preguntas]
   );
   const preguntasPendientes = idsPendientes
+    .filter((id) => soloIds === null || soloIds.includes(id))
+    .map((id) => preguntasPorId.get(id))
+    .filter((pregunta): pregunta is PreguntaRepaso => pregunta !== undefined);
+  const preguntasRespondidas = ordenSesion
     .map((id) => preguntasPorId.get(id))
     .filter((pregunta): pregunta is PreguntaRepaso => pregunta !== undefined);
   const siguientePregunta = preguntasPendientes.find(
@@ -52,6 +65,7 @@ export default function RepasarSession({
           disponibles.has(id)
         )
       );
+      setSesionId(`repaso-${Date.now()}`);
       setCargado(true);
     });
     return () => window.cancelAnimationFrame(frame);
@@ -63,9 +77,21 @@ export default function RepasarSession({
     setVisitadas((actuales) => [...actuales, siguientePregunta.id]);
   }
 
-  function reiniciarSesion() {
+  function reiniciarSesion(ids: number[] | null = null) {
     setVisitadas([]);
     setPreguntaResuelta(false);
+    setRespuestasSesion({});
+    setOrdenSesion([]);
+    setSoloIds(ids);
+    setSesionId(`repaso-${Date.now()}`);
+    window.scrollTo({ top: 0 });
+  }
+
+  function registrarRespuesta(preguntaId: number, letra: string) {
+    setRespuestasSesion((actuales) => ({ ...actuales, [preguntaId]: letra }));
+    setOrdenSesion((actuales) =>
+      actuales.includes(preguntaId) ? actuales : [...actuales, preguntaId]
+    );
   }
 
   return (
@@ -125,7 +151,8 @@ export default function RepasarSession({
             <Flashcards
               key={siguientePregunta.id}
               preguntas={[siguientePregunta]}
-              onRespuesta={(preguntaId, correcta) => {
+              onRespuesta={(preguntaId, correcta, letra) => {
+                registrarRespuesta(preguntaId, letra);
                 if (correcta) {
                   setIdsPendientes((actuales) =>
                     actuales.filter((id) => id !== preguntaId)
@@ -141,6 +168,19 @@ export default function RepasarSession({
               }
             />
           </div>
+        ) : preguntasRespondidas.length > 0 ? (
+          <PantallaResultados
+            key={sesionId}
+            sesionId={sesionId}
+            modo="repaso"
+            preguntas={preguntasRespondidas satisfies PreguntaResultado[]}
+            respuestas={respuestasSesion}
+            onRepasarFalladas={(falladas) =>
+              reiniciarSesion(falladas.map((pregunta) => pregunta.id))
+            }
+            onNuevaSesion={() => reiniciarSesion()}
+            textoNuevaSesion="Repasar todos mis errores"
+          />
         ) : preguntasPendientes.length > 0 ? (
           <div className="card p-8 text-center">
             <p className="text-4xl mb-3" aria-hidden="true">
@@ -158,7 +198,7 @@ export default function RepasarSession({
             </p>
             <button
               type="button"
-              onClick={reiniciarSesion}
+              onClick={() => reiniciarSesion()}
               className="btn btn-primary mt-5"
             >
               Repasar errores pendientes

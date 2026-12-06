@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import Flashcards from '../../banco/[slug]/Flashcards';
+import PantallaResultados from '@/components/resultados/PantallaResultados';
+import type { PreguntaResultado } from '@/lib/resultados';
 import { obtenerIdsPendientesHoy } from '@/lib/repaso-espaciado';
 
 type PreguntaSR = {
@@ -19,6 +21,7 @@ type PreguntaSR = {
   leccionTitulo: string | null;
   subareaSlug: string;
   subareaNombre: string;
+  subareaPeso: number | null;
 };
 
 export default function SRSession({
@@ -29,6 +32,9 @@ export default function SRSession({
   const [idsPendientes, setIdsPendientes] = useState<number[]>([]);
   const [visitadas, setVisitadas] = useState<Set<number>>(() => new Set());
   const [cargado, setCargado] = useState(false);
+  const [respuestasSesion, setRespuestasSesion] = useState<Record<number, string>>({});
+  const [ordenSesion, setOrdenSesion] = useState<number[]>([]);
+  const [sesionId, setSesionId] = useState('');
 
   const preguntasPorId = useMemo(
     () => new Map(preguntas.map((p) => [p.id, p])),
@@ -41,6 +47,7 @@ export default function SRSession({
       setIdsPendientes(
         obtenerIdsPendientesHoy().filter((id) => disponibles.has(id))
       );
+      setSesionId(`repaso-sr-${Date.now()}`);
       setCargado(true);
     });
     return () => window.cancelAnimationFrame(frame);
@@ -53,6 +60,30 @@ export default function SRSession({
   const actual = pendientes.find((p) => !visitadas.has(p.id));
   const total = idsPendientes.length;
   const completadas = visitadas.size;
+
+  const preguntasRespondidas = ordenSesion
+    .map((id) => preguntasPorId.get(id))
+    .filter((p): p is PreguntaSR => p !== undefined);
+
+  function registrarRespuesta(preguntaId: number, letra: string) {
+    setRespuestasSesion((actuales) => ({ ...actuales, [preguntaId]: letra }));
+    setOrdenSesion((actuales) =>
+      actuales.includes(preguntaId) ? actuales : [...actuales, preguntaId]
+    );
+  }
+
+  /** Nueva ronda con las tarjetas indicadas (o las pendientes de hoy). */
+  function nuevaRonda(ids?: number[]) {
+    const disponibles = new Set(preguntas.map((p) => p.id));
+    setIdsPendientes(
+      ids ?? obtenerIdsPendientesHoy().filter((id) => disponibles.has(id))
+    );
+    setVisitadas(new Set());
+    setRespuestasSesion({});
+    setOrdenSesion([]);
+    setSesionId(`repaso-sr-${Date.now()}`);
+    window.scrollTo({ top: 0 });
+  }
 
   function avanzar(preguntaId: number) {
     setVisitadas((prev) => {
@@ -124,7 +155,9 @@ export default function SRSession({
             <Flashcards
               key={actual.id}
               preguntas={[actual]}
-              onRespuesta={(preguntaId) => avanzar(preguntaId)}
+              onRespuesta={(preguntaId, _correcta, letra) =>
+                registrarRespuesta(preguntaId, letra)
+              }
               onComplete={() => avanzar(actual.id)}
               onCompleteLabel={
                 pendientes.filter((p) => !visitadas.has(p.id) && p.id !== actual.id).length > 0
@@ -133,6 +166,17 @@ export default function SRSession({
               }
             />
           </div>
+        ) : preguntasRespondidas.length > 0 ? (
+          <PantallaResultados
+            key={sesionId}
+            sesionId={sesionId}
+            modo="repaso-espaciado"
+            preguntas={preguntasRespondidas satisfies PreguntaResultado[]}
+            respuestas={respuestasSesion}
+            onRepasarFalladas={(falladas) => nuevaRonda(falladas.map((p) => p.id))}
+            onNuevaSesion={() => nuevaRonda()}
+            textoNuevaSesion="Volver a las tarjetas de hoy"
+          />
         ) : (
           <div className="card p-8 text-center">
             <p className="text-4xl mb-3" aria-hidden="true">

@@ -30,7 +30,7 @@ export default function Flashcards({
 }: {
   preguntas: Pregunta[];
   subareaSlug?: string;
-  onRespuesta?: (preguntaId: number, correcta: boolean) => void;
+  onRespuesta?: (preguntaId: number, correcta: boolean, letra: string) => void;
   onComplete?: () => void;
   onCompleteLabel?: string;
 }) {
@@ -103,7 +103,7 @@ export default function Flashcards({
       });
     }
     registrarRespuestaSR(p.id, correcta);
-    onRespuesta?.(p.id, correcta);
+    onRespuesta?.(p.id, correcta, letra);
   }
 
   return (
