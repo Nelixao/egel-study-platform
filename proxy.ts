@@ -1,26 +1,14 @@
 import { auth } from '@/auth';
 import { NextResponse } from 'next/server';
 
+// Solo el panel de administración requiere sesión. El modo estudio
+// (inicio, lecciones, simulador, banco, juegos, repaso) es público.
 export const proxy = auth((req) => {
-  const isLoggedIn = !!req.auth;
-  const isLoginPage = req.nextUrl.pathname === '/login';
-
-  if (!isLoggedIn && !isLoginPage) {
-    const loginUrl = new URL('/login', req.nextUrl.origin);
-    return NextResponse.redirect(loginUrl);
-  }
-
-  if (isLoggedIn && isLoginPage) {
-    return NextResponse.redirect(new URL('/admin/preguntas', req.nextUrl.origin));
+  if (!req.auth) {
+    return NextResponse.redirect(new URL('/login', req.nextUrl.origin));
   }
 });
 
 export const config = {
-  matcher: [
-    '/admin',
-    '/admin/:path*',
-    '/biblioteca/:id/editar',
-    '/simulador',
-    '/banco/:path*',
-  ],
+  matcher: ['/admin/:path*', '/admin'],
 };

@@ -129,8 +129,7 @@ export async function agregarNotaError(
   leccionId: number,
   nota: string
 ): Promise<AgregarNotaErrorResult> {
-  await requireAdmin();
-
+  // Sin requireAdmin: se usa desde la práctica pública (EstudioErrorModal).
   if (!Number.isSafeInteger(leccionId) || leccionId < 1) {
     return { error: 'El identificador de la lección no es válido.' };
   }
