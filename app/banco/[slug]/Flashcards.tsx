@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { guardarIntento } from '@/lib/progreso';
+import { registrarRespuestaSR } from '@/lib/repaso-espaciado';
 import EstudioErrorModal, {
   type EstudioErrorLeccion,
   type EstudioErrorPregunta,
@@ -91,6 +92,7 @@ export default function Flashcards({
         fecha: new Date().toISOString(),
       });
     }
+    registrarRespuestaSR(p.id, correcta);
     onRespuesta?.(p.id, correcta);
   }
 

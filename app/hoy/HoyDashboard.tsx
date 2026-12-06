@@ -15,6 +15,7 @@ import {
 import Pomodoro from '@/components/Pomodoro';
 import LogroModal from '@/components/LogroModal';
 import { guardarPracticaPendiente } from '@/lib/practica-pendiente';
+import { obtenerIdsPendientesHoy } from '@/lib/repaso-espaciado';
 
 type Subarea = {
   id: number;
@@ -55,6 +56,7 @@ export default function HoyDashboard({
   const [estadisticas, setEstadisticas] = useState(estadisticasIniciales);
   const [logros, setLogros] = useState(logrosIniciales);
   const [erroresPendientes, setErroresPendientes] = useState(0);
+  const [srPendientes, setSrPendientes] = useState(0);
   const [metaDiaria, setMetaDiaria] = useState(10);
   const [mostrarCelebracion, setMostrarCelebracion] = useState(false);
   const ultimoProgresoRef = useRef<number | null>(null);
@@ -83,6 +85,10 @@ export default function HoyDashboard({
         obtenerIdsErroresPendientes(intentos).filter((id) =>
           preguntasDisponibles.has(id)
         ).length
+      );
+      setSrPendientes(
+        obtenerIdsPendientesHoy().filter((id) => preguntasDisponibles.has(id))
+          .length
       );
     }
 
@@ -337,6 +343,31 @@ export default function HoyDashboard({
             <span aria-hidden="true">→</span>
           </span>
         </Link>
+
+        {srPendientes > 0 && (
+          <div className="glass-card-strong rounded-[24px] p-5 border border-violet-400/20 bg-violet-400/[0.04]">
+            <div className="flex items-center justify-between gap-4">
+              <span>
+                <span className="block text-base font-semibold text-slate-100">
+                  Repaso espaciado
+                </span>
+                <span className="block text-sm text-slate-300 mt-1">
+                  {srPendientes}{' '}
+                  {srPendientes === 1
+                    ? 'tarjeta pendiente hoy'
+                    : 'tarjetas pendientes hoy'}
+                </span>
+              </span>
+              <Link
+                href="/repasar/sr"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-500 px-4 text-sm font-semibold text-white shadow-md shadow-violet-500/20 transition-all hover:brightness-110 active:scale-[0.97] whitespace-nowrap"
+              >
+                Repasar ahora
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+        )}
 
         <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="glass-card-strong rounded-[22px] p-6">

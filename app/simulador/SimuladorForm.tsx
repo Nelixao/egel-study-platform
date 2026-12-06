@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { obtenerPreguntasAleatorias } from '@/app/actions/simulador';
 import { guardarIntento } from '@/lib/progreso';
+import { registrarRespuestaSR } from '@/lib/repaso-espaciado';
 import LogroModal from '@/components/LogroModal';
 import Pomodoro from '@/components/Pomodoro';
 import EstudioErrorModal, {
@@ -71,12 +72,14 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
         : undefined;
 
       if (modo === 'examen' && respuesta && subareaSlug) {
+        const correcta = respuesta === pregunta.respuestaCorrecta;
         guardarIntento({
           subareaSlug,
           preguntaId: pregunta.id,
-          correcta: respuesta === pregunta.respuestaCorrecta,
+          correcta,
           fecha,
         });
+        registrarRespuestaSR(pregunta.id, correcta);
       }
     }
 
@@ -269,14 +272,16 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
         .flatMap((seccion) => seccion.areas)
         .flatMap((area) => area.subareas)
         .find((subarea) => subarea.id === preguntaActual.subareaId)?.slug;
+      const correcta = opcion === preguntaActual.respuestaCorrecta;
       if (slug) {
         guardarIntento({
           subareaSlug: slug,
           preguntaId: preguntaActual.id,
-          correcta: opcion === preguntaActual.respuestaCorrecta,
+          correcta,
           fecha: new Date().toISOString(),
         });
       }
+      registrarRespuestaSR(preguntaActual.id, correcta);
     }
   }
 
