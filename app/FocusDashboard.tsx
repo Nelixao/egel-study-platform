@@ -176,7 +176,7 @@ export default function FocusDashboard({
         >
           <div className="card dashboard-card dashboard-enter relative min-h-[300px] overflow-hidden rounded-card p-7 sm:p-9 lg:p-12">
             <div className="relative flex h-full flex-col items-start justify-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent/80">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-ink/80">
                 EGEL Plus ICOMPU
               </p>
               <h1 className="mt-4 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl">
@@ -356,7 +356,7 @@ export default function FocusDashboard({
                   {subareasPracticadas} de {totalSubareas} subáreas
                 </h2>
               </div>
-              <span className="text-xl font-semibold tabular-nums text-accent">
+              <span className="text-xl font-semibold tabular-nums text-accent-ink">
                 {porcentaje}%
               </span>
             </div>
@@ -442,7 +442,7 @@ export default function FocusDashboard({
               <button
                 type="button"
                 onClick={() => setMostrarTodas((mostrar) => !mostrar)}
-                className="min-h-12 rounded-lg px-3 py-2 font-semibold text-accent transition-colors duration-150 hover:bg-accent-soft hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="min-h-12 rounded-lg px-3 py-2 font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-soft hover:text-accent-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 aria-expanded={mostrarTodas}
               >
                 {mostrarTodas ? 'Mostrar menos' : 'Ver todas las subáreas'}

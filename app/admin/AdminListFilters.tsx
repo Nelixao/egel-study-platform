@@ -135,7 +135,7 @@ export default function AdminListFilters({
                     setDificultadSeleccionada(dificultad.id);
                     actualizarFilas(busqueda, subareaSeleccionada, dificultad.id);
                   }}
-                  className={`min-h-10 shrink-0 rounded-lg px-3 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${dificultadSeleccionada === dificultad.id ? 'bg-accent-soft text-accent' : 'text-ink-muted hover:bg-surface-muted hover:text-ink'}`}
+                  className={`min-h-10 shrink-0 rounded-lg px-3 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${dificultadSeleccionada === dificultad.id ? 'bg-accent-soft text-accent-ink' : 'text-ink-muted hover:bg-surface-muted hover:text-ink'}`}
                 >
                   {dificultad.nombre}
                 </button>

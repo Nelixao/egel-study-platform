@@ -132,7 +132,7 @@ export default function BuscadorLecciones() {
     <main className="bg-canvas min-h-screen">
       <section className="mx-auto max-w-4xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent-ink">
             Biblioteca de lecciones
           </p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -145,7 +145,7 @@ export default function BuscadorLecciones() {
 
         <div className="card mx-auto mt-8 flex max-w-2xl items-center gap-3 rounded-card p-3 sm:mt-10 sm:p-4">
           <svg
-            className="ml-2 h-6 w-6 shrink-0 text-accent"
+            className="ml-2 h-6 w-6 shrink-0 text-accent-ink"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -227,17 +227,17 @@ export default function BuscadorLecciones() {
                       className="card group block rounded-card p-5 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-6"
                     >
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                        <h2 className="text-lg font-semibold leading-snug text-ink group-hover:text-accent sm:text-xl">
+                        <h2 className="text-lg font-semibold leading-snug text-ink group-hover:text-accent-ink sm:text-xl">
                           {resultado.titulo}
                         </h2>
-                        <span className="inline-flex w-fit shrink-0 items-center rounded-full border border-accent/15 bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
+                        <span className="inline-flex w-fit shrink-0 items-center rounded-full border border-accent/15 bg-accent-soft px-3 py-1 text-xs font-medium text-accent-ink">
                           {resultado.subareaNombre}
                         </span>
                       </div>
                       <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
                         {obtenerFragmento(resultado.contenido, termino.trim())}
                       </p>
-                      <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent">
+                      <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent-ink">
                         Ir a la lección
                         <span
                           aria-hidden="true"

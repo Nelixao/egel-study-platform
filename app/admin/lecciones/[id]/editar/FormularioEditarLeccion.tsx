@@ -45,7 +45,7 @@ export default function FormularioEditarLeccion({
       {children}
       <div className="px-5 py-4">
         {pendiente && (
-          <p role="status" className="mb-3 text-sm font-medium text-accent">
+          <p role="status" className="mb-3 text-sm font-medium text-accent-ink">
             Guardando cambios…
           </p>
         )}

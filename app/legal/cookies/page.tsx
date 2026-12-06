@@ -10,7 +10,7 @@ export default function CookiesPage() {
       <div className="max-w-3xl mx-auto px-5 py-12">
         <Link
           href="/"
-          className="text-sm text-accent hover:underline mb-6 inline-block"
+          className="text-sm text-accent-ink hover:underline mb-6 inline-block"
         >
           ← Volver al inicio
         </Link>
@@ -37,7 +37,7 @@ export default function CookiesPage() {
           prose-p:leading-relaxed prose-p:text-ink
           prose-strong:text-ink
           prose-ul:text-ink prose-li:my-1
-          prose-a:text-accent prose-a:font-medium">
+          prose-a:text-accent-ink prose-a:font-medium">
 
           <h2>1. ¿Qué son las cookies?</h2>
           <p>

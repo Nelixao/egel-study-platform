@@ -68,7 +68,7 @@ export default function SRSession({
         <div className="mx-auto max-w-3xl px-5 pb-2 pt-10 sm:pt-14">
           <Link
             href="/hoy"
-            className="mb-4 inline-block text-sm font-medium text-accent hover:text-accent-hover"
+            className="mb-4 inline-block text-sm font-medium text-accent-ink hover:text-accent-hover"
           >
             ← Volver a Hoy
           </Link>

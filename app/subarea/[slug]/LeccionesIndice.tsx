@@ -170,7 +170,7 @@ export default function LeccionesIndice({
                     {leccion.titulo}
                   </span>
                 </span>
-                <span className="inline-flex shrink-0 items-center gap-2 rounded-card px-3 py-2 text-sm font-semibold text-accent transition-colors group-hover:bg-accent-soft">
+                <span className="inline-flex shrink-0 items-center gap-2 rounded-card px-3 py-2 text-sm font-semibold text-accent-ink transition-colors group-hover:bg-accent-soft">
                   <svg
                     className="h-4 w-4"
                     fill="none"

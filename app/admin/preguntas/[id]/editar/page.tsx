@@ -50,7 +50,7 @@ export default async function EditarPreguntaPage({ params }: Props) {
         <div className="mx-auto max-w-3xl px-5 py-5">
           <Link
             href="/admin/preguntas"
-            className="mb-3 inline-flex min-h-12 items-center text-sm font-medium text-accent transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+            className="mb-3 inline-flex min-h-12 items-center text-sm font-medium text-accent-ink transition-colors hover:text-accent-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
           >
             Volver a preguntas
           </Link>

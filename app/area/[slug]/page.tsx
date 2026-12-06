@@ -101,7 +101,7 @@ export default async function AreaPage({ params }: Props) {
               <div className="border-t border-line bg-surface-muted px-6 py-4">
                 <Link
                   href={`/subarea/${sub.slug}`}
-                  className="text-sm font-semibold text-accent hover:underline"
+                  className="text-sm font-semibold text-accent-ink hover:underline"
                 >
                   Ver preguntas de esta subárea →
                 </Link>

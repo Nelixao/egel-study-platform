@@ -29,7 +29,7 @@ export default async function SimuladorPage() {
       <header className="mx-auto max-w-3xl px-4 pb-2 pt-10 sm:px-6 sm:pt-14">
         <Link
           href="/"
-          className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover"
+          className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent-ink hover:text-accent-hover"
         >
           <span aria-hidden="true">←</span>
           Volver al inicio

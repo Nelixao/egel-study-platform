@@ -45,7 +45,7 @@ export default function CookieBanner() {
               estudio. No usamos cookies de rastreo publicitario.{' '}
               <Link
                 href="/legal/cookies"
-                className="font-medium text-accent hover:underline"
+                className="font-medium text-accent-ink hover:underline"
               >
                 Más información
               </Link>

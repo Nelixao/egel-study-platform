@@ -101,7 +101,7 @@ export default function EstudioErrorModal({
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
-            <p className="eyebrow text-accent">
+            <p className="eyebrow text-accent-ink">
               Active recall · Aprender del error
             </p>
             <h2

@@ -23,32 +23,37 @@
   /* Texto */
   --ink: #1c1917;
   --ink-muted: #57534e;
-  --ink-subtle: #78716c;      /* solo para texto pequeño no esencial */
+  --ink-subtle: #6f6862;      /* solo para texto pequeño no esencial */
 
   /* Acento */
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-soft: #eef2ff;
+  --accent: #7c3aed;          /* rellenos, bordes, foco */
+  --accent-hover: #6d28d9;
+  --accent-soft: #f5f3ff;
+  --accent-ink: #6d28d9;      /* texto en color de acento (contraste AA) */
   --on-accent: #ffffff;       /* texto sobre un fondo de acento */
   --overlay: rgb(28 25 23 / 0.45); /* fondo detrás de los modales */
 
-  /* Estados */
-  --success: #16a34a;
+  /* Estados (tonos oscuros para que el texto cumpla 4.5:1) */
+  --success: #15803d;
   --success-soft: #dcfce7;
-  --danger: #dc2626;
+  --danger: #b91c1c;
   --danger-soft: #fee2e2;
-  --warning: #d97706;
+  --warning: #b45309;
   --warning-soft: #fef3c7;
 
   /* Áreas del examen */
   --area-hardware: #b45309;
   --area-hardware-soft: #fef3c7;
-  --area-redes: #0369a1;
+  --area-redes: #0e7490;
   --area-redes-soft: #e0f2fe;
-  --area-software: #7c3aed;
+  --area-software: #6d28d9;
   --area-software-soft: #ede9fe;
   --area-lenguaje: #047857;
   --area-lenguaje-soft: #d1fae5;
+
+  /* Negritas de lectura como marcatexto */
+  --mark-ink: #92400e;
+  --mark-bg: #fef3c7;
 
   /* Lectura */
   --reading-size: 1.125rem;   /* 18px */
@@ -63,20 +68,21 @@
 .dark {
   color-scheme: dark;
 
-  --canvas: #121110;
-  --surface: #1c1a18;
-  --surface-muted: #262320;
-  --line: #2f2c29;
-  --line-strong: #44403c;
+  --canvas: #0f1117;
+  --surface: #171a23;
+  --surface-muted: #1e2230;
+  --line: #2a2f3a;
+  --line-strong: #3a4150;
 
-  --ink: #f5f5f4;
-  --ink-muted: #b8b2ac;
-  --ink-subtle: #8f8983;
+  --ink: #e7e9ee;
+  --ink-muted: #a1a7b3;
+  --ink-subtle: #8b92a0;
 
-  --accent: #818cf8;
-  --accent-hover: #a5b4fc;
-  --accent-soft: #23224a;
-  --on-accent: #0f0e2a;
+  --accent: #8b5cf6;
+  --accent-hover: #a78bfa;
+  --accent-soft: #251d45;
+  --accent-ink: #a78bfa;
+  --on-accent: #0b0a12;
   --overlay: rgb(0 0 0 / 0.65);
 
   --success: #4ade80;
@@ -88,13 +94,26 @@
 
   --area-hardware: #f59e0b;
   --area-hardware-soft: #2e2009;
-  --area-redes: #38bdf8;
-  --area-redes-soft: #0b2633;
+  --area-redes: #22d3ee;
+  --area-redes-soft: #0a2a33;
   --area-software: #a78bfa;
-  --area-software-soft: #241b3d;
+  --area-software-soft: #251d45;
   --area-lenguaje: #34d399;
   --area-lenguaje-soft: #0b2c23;
+
+  --mark-ink: #fcd34d;
+  --mark-bg: rgb(252 211 77 / 0.12);
 }
+
+/*
+ * Color del área activa. Se aplica en un contenedor (p. ej. el artículo de
+ * una lección) y lo heredan títulos, tablas y ejemplos con var(--area).
+ */
+.tema-area-acento   { --area: var(--accent-ink);     --area-fill: var(--accent);         --area-soft: var(--accent-soft); }
+.tema-area-hardware { --area: var(--area-hardware); --area-fill: var(--area-hardware); --area-soft: var(--area-hardware-soft); }
+.tema-area-redes    { --area: var(--area-redes);    --area-fill: var(--area-redes);    --area-soft: var(--area-redes-soft); }
+.tema-area-software { --area: var(--area-software); --area-fill: var(--area-software); --area-soft: var(--area-software-soft); }
+.tema-area-lenguaje { --area: var(--area-lenguaje); --area-fill: var(--area-lenguaje); --area-soft: var(--area-lenguaje-soft); }
 
 @theme inline {
   --color-canvas: var(--canvas);
@@ -108,6 +127,7 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
   --color-on-accent: var(--on-accent);
   --color-overlay: var(--overlay);
   --color-success: var(--success);
@@ -152,7 +172,10 @@ body {
   }
 
   .card-interactive {
-    transition: border-color 150ms ease, background-color 150ms ease;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease,
+      transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
   }
   .card-interactive:hover {
     border-color: var(--line-strong);
@@ -170,7 +193,14 @@ body {
     font-size: 0.9375rem;
     font-weight: 600;
     line-height: 1.25rem;
-    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
   }
   .btn:focus-visible {
     outline: 2px solid var(--accent);
@@ -225,6 +255,7 @@ body {
     border-radius: 9999px;
     background-color: var(--accent);
     transition: width 300ms ease;
+    animation: progresoLlenar 700ms cubic-bezier(0.23, 1, 0.32, 1) both;
   }
 
   /*
@@ -330,42 +361,16 @@ body {
     font-size: var(--reading-size);
     line-height: var(--reading-leading);
     color: var(--ink);
-    --tw-prose-body: var(--ink);
-    --tw-prose-headings: var(--ink);
-    --tw-prose-lead: var(--ink-muted);
-    --tw-prose-links: var(--accent);
-    --tw-prose-bold: var(--ink);
-    --tw-prose-counters: var(--ink-muted);
-    --tw-prose-bullets: var(--line-strong);
-    --tw-prose-hr: var(--line);
-    --tw-prose-quotes: var(--ink);
-    --tw-prose-quote-borders: var(--line-strong);
-    --tw-prose-captions: var(--ink-muted);
-    --tw-prose-code: var(--ink);
-    --tw-prose-pre-code: var(--ink);
-    --tw-prose-pre-bg: var(--surface-muted);
-    --tw-prose-th-borders: var(--line-strong);
-    --tw-prose-td-borders: var(--line);
   }
   .lectura :where(p, li) {
     line-height: var(--reading-leading);
   }
-  .lectura :where(table),
-  .prose.lectura :where(table) {
-    display: block;
-    width: 100%;
+  /* La tabla va dentro de .lectura-tabla, que hace el scroll horizontal */
+  .lectura-tabla {
+    margin: 2rem 0;
     overflow-x: auto;
     border: 1px solid var(--line);
     border-radius: var(--radius-card);
-    border-collapse: separate;
-    border-spacing: 0;
-    font-size: 0.9375rem;
-  }
-  .lectura :where(thead) {
-    background-color: var(--surface-muted);
-  }
-  .lectura :where(th, td) {
-    padding: 0.625rem 0.875rem;
   }
   .lectura :where(:not(pre) > code) {
     border-radius: 6px;
@@ -393,6 +398,158 @@ body {
     overflow-x: auto;
     overflow-y: hidden;
     padding: 0.25rem 0;
+  }
+}
+
+/* ── Lectura: colores de prosa y del área ─────────────────────────────────
+   Va FUERA de @layer a propósito: la clase .prose del plugin de tipografía
+   vive en la capa utilities y, si esto estuviera en components, sus grises
+   azulados (#101828) pisarían estos colores y en modo oscuro las negritas y
+   los encabezados de tabla saldrían azul marino sobre negro. */
+.prose.lectura {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-lead: var(--ink-muted);
+  --tw-prose-links: var(--accent-ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--ink-muted);
+  --tw-prose-bullets: var(--line-strong);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--line-strong);
+  --tw-prose-captions: var(--ink-muted);
+  --tw-prose-kbd: var(--ink);
+  --tw-prose-code: var(--ink);
+  --tw-prose-pre-code: var(--ink);
+  --tw-prose-pre-bg: var(--surface-muted);
+  --tw-prose-th-borders: var(--line-strong);
+  --tw-prose-td-borders: var(--line);
+}
+
+/* Negritas como marcatexto (no en títulos ni encabezados de tabla) */
+.lectura strong:not(:where(h1, h2, h3, h4, th) strong) {
+  border-radius: 4px;
+  background-color: var(--mark-bg);
+  padding: 0.05em 0.3em;
+  color: var(--mark-ink);
+  font-weight: 600;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Títulos ## en el color del área */
+.lectura h2.lectura-h2 {
+  color: var(--area, var(--ink));
+}
+.lectura-h2-icono {
+  background-color: var(--area-soft, var(--accent-soft));
+  color: var(--area, var(--accent-ink));
+}
+
+/* Tablas: encabezado con el fondo suave del área y filas alternadas */
+.lectura .lectura-tabla table {
+  margin: 0;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.lectura .lectura-tabla :is(th, td) {
+  padding: 0.625rem 0.875rem;
+}
+.lectura .lectura-tabla tbody tr:last-child {
+  border-bottom: 0;
+}
+.lectura thead {
+  background-color: var(--area-soft, var(--surface-muted));
+}
+.lectura thead th {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--line-strong);
+}
+.lectura tbody tr:nth-child(even) {
+  background-color: var(--surface-muted);
+}
+
+/* Ejemplos: tarjeta con borde izquierdo del área */
+.lectura-ejemplo {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--area-fill, var(--accent));
+  background-color: var(--area-soft, var(--accent-soft));
+}
+.lectura-ejemplo-icono {
+  background-color: var(--surface);
+  color: var(--area, var(--accent-ink));
+}
+.lectura-ejemplo-titulo {
+  color: var(--area, var(--accent-ink));
+}
+
+/* ── Movimiento sutil ─────────────────────────────────────────────────── */
+@keyframes progresoLlenar {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes aciertoPop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.015);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes aciertoIcono {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-20deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.2) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+.opcion[data-estado='correcta'] {
+  animation: aciertoPop 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.opcion[data-estado='correcta'] .opcion-icono {
+  animation: aciertoIcono 420ms 80ms cubic-bezier(0.28, 1.4, 0.55, 1) both;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  .card-interactive:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill,
+  .opcion[data-estado='correcta'],
+  .opcion[data-estado='correcta'] .opcion-icono {
+    animation: none;
+  }
+  .btn:hover:not(:disabled),
+  .btn:active:not(:disabled),
+  .card-interactive:hover,
+  .dashboard-card:hover,
+  .dashboard-map-card:hover,
+  .dashboard-action:hover {
+    transform: none;
   }
 }
 

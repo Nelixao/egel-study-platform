@@ -6,7 +6,7 @@ import UploadForm from './UploadForm';
 
 const coloresPortada = [
   'bg-area-redes-soft text-area-redes',
-  'bg-accent-soft text-accent',
+  'bg-accent-soft text-accent-ink',
   'bg-area-hardware-soft text-area-hardware',
   'bg-area-software-soft text-area-software',
   'bg-area-lenguaje-soft text-area-lenguaje',
@@ -41,7 +41,7 @@ export default async function BibliotecaPage() {
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent-ink">
               Tu espacio de lectura
             </p>
             <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -78,7 +78,7 @@ export default async function BibliotecaPage() {
       <div className="mx-auto max-w-6xl space-y-12 px-6 py-10">
         <section id="subir-pdf" className="scroll-mt-24">
           <div className="mb-4 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-accent/15 bg-accent-soft text-accent">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-accent/15 bg-accent-soft text-accent-ink">
               <svg
                 className="h-5 w-5"
                 fill="none"
@@ -122,7 +122,7 @@ export default async function BibliotecaPage() {
 
           {todosDocumentos.length === 0 ? (
             <div className="card rounded-card border-dashed p-10 text-center">
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-card bg-accent-soft text-accent">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-card bg-accent-soft text-accent-ink">
                 <svg
                   className="h-6 w-6"
                   fill="none"
@@ -190,7 +190,7 @@ export default async function BibliotecaPage() {
                         </span>
                       )}
                       <svg
-                        className="h-4 w-4 shrink-0 text-ink-subtle transition group-hover:translate-x-0.5 group-hover:text-accent"
+                        className="h-4 w-4 shrink-0 text-ink-subtle transition group-hover:translate-x-0.5 group-hover:text-accent-ink"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"

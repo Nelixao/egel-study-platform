@@ -224,7 +224,7 @@ export default function EstadisticasDashboard({
       <main className="min-h-screen bg-canvas px-4 py-12 sm:px-6 sm:py-16">
         <div className="mx-auto flex min-h-[55vh] max-w-3xl items-center justify-center">
           <section className="card w-full rounded-card px-6 py-12 text-center sm:px-12">
-            <div className="mx-auto grid h-16 w-16 place-items-center rounded-card border border-accent/15 bg-accent-soft text-accent">
+            <div className="mx-auto grid h-16 w-16 place-items-center rounded-card border border-accent/15 bg-accent-soft text-accent-ink">
               <svg
                 className="h-8 w-8"
                 viewBox="0 0 24 24"
@@ -264,7 +264,7 @@ export default function EstadisticasDashboard({
     <main className="min-h-screen bg-canvas px-4 pb-16 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <header className="pb-8 pt-10 sm:pb-10 sm:pt-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-ink">
             Tu progreso
           </p>
           <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -385,7 +385,7 @@ export default function EstadisticasDashboard({
                               onClick={() =>
                                 guardarPracticaPendiente([subarea.id])
                               }
-                              className="tap-scale inline-flex min-h-9 items-center justify-center whitespace-nowrap rounded-full border border-accent/20 bg-accent-soft px-3 text-xs font-semibold text-accent transition-colors hover:bg-accent-soft"
+                              className="tap-scale inline-flex min-h-9 items-center justify-center whitespace-nowrap rounded-full border border-accent/20 bg-accent-soft px-3 text-xs font-semibold text-accent-ink transition-colors hover:bg-accent-soft"
                             >
                               Reforzar ahora
                             </Link>
@@ -402,7 +402,7 @@ export default function EstadisticasDashboard({
           </article>
 
           <article className="card rounded-card p-5 sm:p-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-accent">
+            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-accent-ink">
               Últimos 7 días
             </p>
             <h2 className="mt-2 text-xl font-bold text-ink">Actividad</h2>

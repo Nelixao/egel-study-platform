@@ -33,7 +33,7 @@ export default async function EditarDocumentoPage({ params }: Props) {
         <div className="max-w-3xl mx-auto px-5 py-4">
           <Link
             href={`/biblioteca/${doc.id}`}
-            className="mb-3 inline-block text-sm text-accent hover:text-accent"
+            className="mb-3 inline-block text-sm text-accent-ink hover:text-accent-ink"
           >
             ← Volver al documento
           </Link>
