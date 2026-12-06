@@ -2,7 +2,13 @@
 
 import Link from 'next/link';
 import { isValidElement, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Lightbulb, Sparkles, type LucideIcon } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Lightbulb,
+  Sparkles,
+  type LucideIcon,
+} from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -18,6 +24,13 @@ import {
   quitarTituloDuplicado,
 } from './secciones';
 import { IndiceDesplegable, IndiceLateral, type EstadoSeccion } from './IndiceLeccion';
+import {
+  guardarModoLector,
+  guardarUltimaSeccion,
+  leerModoLector,
+  leerUltimaSeccion,
+  type ModoLector,
+} from './preferencias-lector';
 
 /** Desplazamiento suave salvo que el sistema pida reducir el movimiento. */
 function comportamientoScroll(): ScrollBehavior {
@@ -258,18 +271,49 @@ export default function LectorLeccion({
   );
   const mostrarIndice = secciones.some((seccion) => seccion.titulo !== null);
   const encabezadoRef = useRef<HTMLDivElement>(null);
-  const [seccionActiva, setSeccionActiva] = useState<string | null>(
+  const inicioContenidoRef = useRef<HTMLDivElement>(null);
+  const [seccionVisible, setSeccionVisible] = useState<string | null>(
     secciones[0]?.id ?? null
   );
   const estadosSecciones: Record<string, EstadoSeccion> = {};
+
+  // Modo paso a paso: una sección a la vez.
+  const [modoElegido, setModoElegido] = useState<ModoLector>('completa');
+  const [paso, setPaso] = useState(0);
+  // Evita sobrescribir la última sección guardada antes de haberla leído.
+  const [preferenciasCargadas, setPreferenciasCargadas] = useState(false);
+  const hayVariasSecciones = secciones.length > 1;
+  const modo: ModoLector = hayVariasSecciones ? modoElegido : 'completa';
+  const pasoActual = Math.min(paso, Math.max(0, secciones.length - 1));
+  const esUltimoPaso = pasoActual === secciones.length - 1;
+  const seccionActiva =
+    modo === 'pasos' ? (secciones[pasoActual]?.id ?? null) : seccionVisible;
+  const seccionesMostradas =
+    modo === 'pasos' ? secciones.slice(pasoActual, pasoActual + 1) : secciones;
 
   /** Borde inferior de la barra fija: lo que tapa el inicio de una sección. */
   function bordeEncabezado() {
     return encabezadoRef.current?.getBoundingClientRect().bottom ?? 0;
   }
 
-  // Resalta en el índice la sección que se está leyendo.
+  /** Desplaza la ventana para que el elemento quede justo bajo la barra fija. */
+  function desplazarHasta(elemento: HTMLElement | null) {
+    if (!elemento) return;
+    const destino =
+      elemento.getBoundingClientRect().top + window.scrollY - bordeEncabezado() - 16;
+    window.scrollTo({ top: Math.max(0, destino), behavior: comportamientoScroll() });
+  }
+
+  // Guarda la última sección vista.
   useEffect(() => {
+    if (preferenciasCargadas && seccionActiva) {
+      guardarUltimaSeccion(leccionId, seccionActiva);
+    }
+  }, [leccionId, seccionActiva, preferenciasCargadas]);
+
+  // Resalta en el índice la sección que se está leyendo (lectura completa).
+  useEffect(() => {
+    if (modo === 'pasos') return;
     let frameId: number | null = null;
 
     function detectarSeccion() {
@@ -284,7 +328,7 @@ export default function LectorLeccion({
       }
       // Al llegar al final, la última sección cuenta como actual aunque sea corta.
       if (alFinal && secciones.length > 0) actual = secciones[secciones.length - 1].id;
-      setSeccionActiva(actual);
+      setSeccionVisible(actual);
     }
 
     function programar() {
@@ -303,17 +347,81 @@ export default function LectorLeccion({
       window.removeEventListener('resize', programar);
       if (frameId !== null) window.cancelAnimationFrame(frameId);
     };
-  }, [secciones, modoLectura]);
+  }, [secciones, modoLectura, modo]);
+
+  /** En paso a paso, el avance de lectura es la proporción de secciones vistas. */
+  function registrarAvancePasos(indice: number) {
+    const porcentaje = Math.round(((indice + 1) / secciones.length) * 100);
+    setProgresoLectura((actual) => Math.max(actual, porcentaje));
+  }
+
+  function mostrarPaso(indice: number) {
+    const destino = Math.min(Math.max(indice, 0), secciones.length - 1);
+    setPaso(destino);
+    registrarAvancePasos(destino);
+    // Tras pintar la nueva sección, vuelve al inicio del contenido.
+    window.requestAnimationFrame(() => {
+      desplazarHasta(inicioContenidoRef.current);
+      document.getElementById(secciones[destino].id)?.focus({ preventScroll: true });
+    });
+  }
 
   function irASeccion(id: string) {
+    if (modo === 'pasos') {
+      const indice = secciones.findIndex((seccion) => seccion.id === id);
+      if (indice >= 0) mostrarPaso(indice);
+      return;
+    }
     const elemento = document.getElementById(id);
     if (!elemento) return;
-    const destino =
-      elemento.getBoundingClientRect().top + window.scrollY - bordeEncabezado() - 16;
-    window.scrollTo({ top: Math.max(0, destino), behavior: comportamientoScroll() });
+    desplazarHasta(elemento);
     elemento.focus({ preventScroll: true });
-    setSeccionActiva(id);
+    setSeccionVisible(id);
   }
+
+  function cambiarModo(nuevo: ModoLector) {
+    if (nuevo === modo) return;
+    if (!guardarModoLector(nuevo)) {
+      setErrorProgreso('No pudimos guardar el modo de lectura en este navegador.');
+    }
+    setModoElegido(nuevo);
+    if (nuevo === 'pasos') {
+      // Empieza en la sección que se estaba leyendo.
+      const indice = Math.max(
+        0,
+        secciones.findIndex((seccion) => seccion.id === seccionVisible)
+      );
+      mostrarPaso(indice);
+    } else {
+      const id = secciones[pasoActual]?.id;
+      setSeccionVisible(id ?? null);
+      window.requestAnimationFrame(() => {
+        desplazarHasta(id ? document.getElementById(id) : null);
+      });
+    }
+  }
+
+  // Atajos de teclado del modo paso a paso: flechas izquierda y derecha.
+  useEffect(() => {
+    if (modo !== 'pasos') return;
+    function alPulsarTecla(evento: KeyboardEvent) {
+      if (evento.key !== 'ArrowRight' && evento.key !== 'ArrowLeft') return;
+      if (evento.defaultPrevented || evento.altKey || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+      const objetivo = evento.target as HTMLElement | null;
+      // No interferir con campos de texto ni con tablas que se desplazan con flechas.
+      if (
+        objetivo?.closest('input, textarea, select, [contenteditable="true"], .lectura-tabla')
+      ) {
+        return;
+      }
+      const siguiente = pasoActual + (evento.key === 'ArrowRight' ? 1 : -1);
+      if (siguiente < 0 || siguiente >= secciones.length) return;
+      evento.preventDefault();
+      mostrarPaso(siguiente);
+    }
+    window.addEventListener('keydown', alPulsarTecla);
+    return () => window.removeEventListener('keydown', alPulsarTecla);
+  });
 
   useEffect(() => {
     const frameId = window.requestAnimationFrame(() => {
@@ -323,6 +431,20 @@ export default function LectorLeccion({
           setPreferirModoLectura(true);
           setModoLectura(true);
         }
+        // Modo completa / paso a paso y última sección vista de esta lección.
+        const modoGuardado = leerModoLector();
+        setModoElegido(modoGuardado);
+        if (modoGuardado === 'pasos' && secciones.length > 1) {
+          const ultima = leerUltimaSeccion(leccionId);
+          const indice = Math.max(
+            0,
+            secciones.findIndex((seccion) => seccion.id === ultima)
+          );
+          setPaso(indice);
+          const porcentaje = Math.round(((indice + 1) / secciones.length) * 100);
+          setProgresoLectura((actual) => Math.max(actual, porcentaje));
+        }
+        setPreferenciasCargadas(true);
       } catch {
         setErrorProgreso(
           'No pudimos leer tu preferencia de modo lectura desde este navegador.'
@@ -331,9 +453,10 @@ export default function LectorLeccion({
     });
 
     return () => window.cancelAnimationFrame(frameId);
-  }, []);
+  }, [leccionId, secciones]);
 
   useEffect(() => {
+    if (modo === 'pasos') return;
     let frameId: number | null = null;
 
     function actualizarProgreso() {
@@ -371,7 +494,7 @@ export default function LectorLeccion({
       window.removeEventListener('resize', programarActualizacion);
       if (frameId !== null) window.cancelAnimationFrame(frameId);
     };
-  }, [modoLectura]);
+  }, [modoLectura, modo]);
 
   useEffect(() => {
     if (!modoLectura) {
@@ -666,14 +789,67 @@ export default function LectorLeccion({
             {titulo}
           </h1>
           <div className="my-8 h-px bg-line sm:my-10" />
+          {hayVariasSecciones && (
+            <div ref={inicioContenidoRef} className="mb-8 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div role="group" aria-label="Modo de lectura" className="segmentado">
+                  <button
+                    type="button"
+                    aria-pressed={modo === 'completa'}
+                    onClick={() => cambiarModo('completa')}
+                  >
+                    Lectura completa
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={modo === 'pasos'}
+                    onClick={() => cambiarModo('pasos')}
+                  >
+                    Paso a paso
+                  </button>
+                </div>
+                {modo === 'pasos' && (
+                  <p className="hidden text-xs text-ink-muted sm:block">
+                    Usa las flechas <kbd className="tecla">←</kbd>{' '}
+                    <kbd className="tecla">→</kbd> para cambiar de sección
+                  </p>
+                )}
+              </div>
+              {modo === 'pasos' && (
+                <div>
+                  <div className="mb-2 flex items-baseline justify-between gap-3 text-sm">
+                    <span className="font-semibold text-ink">
+                      Sección {pasoActual + 1} de {secciones.length}
+                    </span>
+                    <span className="truncate text-ink-muted">
+                      {nombreDeSeccion(secciones[pasoActual])}
+                    </span>
+                  </div>
+                  <div
+                    className="progress-track"
+                    role="progressbar"
+                    aria-label="Secciones recorridas"
+                    aria-valuenow={pasoActual + 1}
+                    aria-valuemin={1}
+                    aria-valuemax={secciones.length}
+                  >
+                    <div
+                      className="progress-fill progress-fill-area"
+                      style={{ width: `${((pasoActual + 1) / secciones.length) * 100}%` }}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
           <div className="prose lectura prose-headings:font-semibold prose-headings:tracking-tight prose-h3:mt-8 prose-h3:text-xl">
-            {secciones.map((seccion) => (
+            {seccionesMostradas.map((seccion) => (
               <section
                 key={seccion.id}
                 id={seccion.id}
                 tabIndex={-1}
                 aria-label={nombreDeSeccion(seccion)}
-                className="lectura-seccion"
+                className={`lectura-seccion ${modo === 'pasos' ? 'lectura-paso' : ''}`}
               >
                 <ReactMarkdown
                   components={componentesMarkdown}
@@ -685,6 +861,34 @@ export default function LectorLeccion({
               </section>
             ))}
           </div>
+          {modo === 'pasos' && (
+            <nav
+              aria-label="Navegación entre secciones"
+              className="mt-10 flex items-center justify-between gap-3 border-t border-line pt-6"
+            >
+              <button
+                type="button"
+                onClick={() => mostrarPaso(pasoActual - 1)}
+                disabled={pasoActual === 0}
+                className="btn btn-secondary"
+              >
+                <ChevronLeft aria-hidden="true" className="h-4 w-4" />
+                Anterior
+              </button>
+              <span className="text-sm tabular-nums text-ink-muted">
+                {pasoActual + 1} / {secciones.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => mostrarPaso(pasoActual + 1)}
+                disabled={esUltimoPaso}
+                className="btn btn-primary"
+              >
+                Siguiente
+                <ChevronRight aria-hidden="true" className="h-4 w-4" />
+              </button>
+            </nav>
+          )}
         </article>
 
         {errorProgreso && (
@@ -696,6 +900,7 @@ export default function LectorLeccion({
           </p>
         )}
 
+        {(modo === 'completa' || esUltimoPaso) && (
         <div className="mt-12 border-t border-line pt-8 sm:mt-16">
           {lecturaCompletada && (
             <div className="mb-6 flex flex-col items-center gap-2 text-center">
@@ -752,6 +957,7 @@ export default function LectorLeccion({
             </Link>
           )}
         </div>
+        )}
         </div>
       </div>
     </main>
