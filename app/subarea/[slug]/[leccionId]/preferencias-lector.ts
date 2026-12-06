@@ -3,6 +3,8 @@
  * toleran que el almacenamiento no esté disponible (modo privado, bloqueo).
  */
 
+import type { EstadoSeccion } from './IndiceLeccion';
+
 export type ModoLector = 'completa' | 'pasos';
 
 const PREFIJO = 'egel-study-platform:lector';
@@ -41,4 +43,31 @@ export function leerUltimaSeccion(leccionId: number): string | null {
 
 export function guardarUltimaSeccion(leccionId: number, seccionId: string): boolean {
   return escribir(claveSeccion(leccionId), seccionId);
+}
+
+/** Autoevaluación por sección: id de sección → entendida | repasar. */
+export type Autoevaluacion = Record<string, EstadoSeccion>;
+
+const claveAutoevaluacion = (leccionId: number) => `${PREFIJO}:autoevaluacion:${leccionId}`;
+
+export function leerAutoevaluacion(leccionId: number): Autoevaluacion {
+  try {
+    const datos: unknown = JSON.parse(leer(claveAutoevaluacion(leccionId)) ?? '{}');
+    if (!datos || typeof datos !== 'object') return {};
+    return Object.fromEntries(
+      Object.entries(datos).filter(
+        (par): par is [string, EstadoSeccion] =>
+          par[1] === 'entendida' || par[1] === 'repasar'
+      )
+    );
+  } catch {
+    return {};
+  }
+}
+
+export function guardarAutoevaluacion(
+  leccionId: number,
+  autoevaluacion: Autoevaluacion
+): boolean {
+  return escribir(claveAutoevaluacion(leccionId), JSON.stringify(autoevaluacion));
 }
