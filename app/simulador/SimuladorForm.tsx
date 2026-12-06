@@ -14,6 +14,7 @@ import EstudioErrorModal, {
 import PistaBoton from '@/components/PistaBoton';
 import OpcionRespuesta, { type EstadoOpcion } from '@/components/OpcionRespuesta';
 import { EtiquetaResultado, Retroalimentacion } from '@/components/Retroalimentacion';
+import PanelLeccion, { type SolicitudLeccion } from '@/components/leccion/PanelLeccion';
 
 type Subarea = { id: number; nombre: string; slug: string };
 type Area = { id: number; nombre: string; subareas: Subarea[] };
@@ -30,6 +31,49 @@ type Pregunta = EstudioErrorPregunta & {
 type Modo = 'practica' | 'examen';
 type Fase = 'config' | Modo | 'resultado';
 
+/**
+ * Sesión en curso guardada en sessionStorage: si se recarga la página o se
+ * vuelve con Atrás, continúa donde iba.
+ */
+const CLAVE_SESION = 'egel-study-platform:simulador:sesion';
+
+type SesionGuardada = {
+  version: 1;
+  fase: Exclude<Fase, 'config'>;
+  modo: Modo;
+  preguntas: Pregunta[];
+  indice: number;
+  respuestas: Record<number, string>;
+  /** Momento (ms) en que se acaba el tiempo del examen */
+  finEn: number | null;
+  subareasSel: number[];
+  cantidad: number;
+  minutos: number;
+};
+
+function leerSesionGuardada(): SesionGuardada | null {
+  try {
+    const datos = JSON.parse(window.sessionStorage.getItem(CLAVE_SESION) ?? 'null');
+    if (
+      !datos ||
+      datos.version !== 1 ||
+      !['practica', 'examen', 'resultado'].includes(datos.fase) ||
+      !Array.isArray(datos.preguntas) ||
+      datos.preguntas.length === 0 ||
+      typeof datos.respuestas !== 'object'
+    ) {
+      return null;
+    }
+    return datos as SesionGuardada;
+  } catch {
+    return null;
+  }
+}
+
+function segundosHasta(finEn: number) {
+  return Math.max(0, Math.round((finEn - Date.now()) / 1000));
+}
+
 export default function SimuladorForm({ estructura }: { estructura: Seccion[] }) {
   const [fase, setFase] = useState<Fase>('config');
   const [modo, setModo] = useState<Modo>('examen');
@@ -45,6 +89,8 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
     leccion: EstudioErrorLeccion;
   } | null>(null);
   const [segundos, setSegundos] = useState(0);
+  const [finEn, setFinEn] = useState<number | null>(null);
+  const [panelLeccion, setPanelLeccion] = useState<SolicitudLeccion | null>(null);
   const [mostrarCelebracion, setMostrarCelebracion] = useState(false);
   const [detalleCelebracion, setDetalleCelebracion] = useState('');
   const [modoEnfoque, setModoEnfoque] = useState(false);
@@ -53,6 +99,7 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
   const respuestasRef = useRef<Record<number, string>>({});
   const finalizadoRef = useRef(false);
   const inicioAutomaticoRef = useRef(false);
+  const sesionRestauradaRef = useRef(false);
 
   const terminar = useCallback(() => {
     if (finalizadoRef.current) return;
@@ -123,6 +170,7 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
       setRespuestas({});
       setIndice(0);
       setSegundos(minutos * 60);
+      setFinEn(modoElegido === 'examen' ? Date.now() + minutos * 60 * 1000 : null);
       setModo(modoElegido);
       finalizadoRef.current = false;
       setMostrarCelebracion(false);
@@ -141,8 +189,30 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
       let valorGuardado: string | null;
       try {
         valorGuardado = window.localStorage.getItem('practica-pendiente');
-        if (valorGuardado === null) return;
+        if (valorGuardado === null) {
+          // Sin práctica nueva pendiente: retoma la sesión guardada, si hay
+          // (solo una vez: este efecto se repite al cambiar la configuración).
+          if (sesionRestauradaRef.current) return;
+          const sesion = leerSesionGuardada();
+          sesionRestauradaRef.current = true;
+          if (!sesion) return;
+          preguntasRef.current = sesion.preguntas;
+          respuestasRef.current = sesion.respuestas;
+          finalizadoRef.current = sesion.fase === 'resultado';
+          setPreguntas(sesion.preguntas);
+          setRespuestas(sesion.respuestas);
+          setIndice(Math.min(sesion.indice, sesion.preguntas.length - 1));
+          setModo(sesion.modo);
+          setSubareasSel(sesion.subareasSel ?? []);
+          setCantidad(sesion.cantidad ?? 10);
+          setMinutos(sesion.minutos ?? 15);
+          setFinEn(sesion.finEn);
+          if (sesion.finEn) setSegundos(segundosHasta(sesion.finEn));
+          setFase(sesion.fase);
+          return;
+        }
         window.localStorage.removeItem('practica-pendiente');
+        sesionRestauradaRef.current = true;
       } catch {
         setError(
           'No pudimos leer la práctica pendiente. Revisa el almacenamiento de este navegador.'
@@ -211,20 +281,48 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
   useEffect(() => {
     if (fase !== 'examen') return;
 
-    intervaloRef.current = setInterval(() => {
-      setSegundos((s) => {
-        if (s <= 1) {
-          terminar();
-          return 0;
-        }
-        return s - 1;
-      });
-    }, 1000);
+    function actualizarTiempo() {
+      if (finEn === null) return;
+      const restantes = segundosHasta(finEn);
+      setSegundos(restantes);
+      if (restantes <= 0) terminar();
+    }
+
+    // El tiempo sale de la hora de fin: sigue siendo exacto tras recargar.
+    actualizarTiempo();
+    intervaloRef.current = setInterval(actualizarTiempo, 1000);
 
     return () => {
       if (intervaloRef.current) clearInterval(intervaloRef.current);
     };
-  }, [fase, terminar]);
+  }, [fase, finEn, terminar]);
+
+  // Guarda la sesión en sessionStorage (o la borra al volver a la configuración).
+  useEffect(() => {
+    // Hasta intentar recuperar la sesión guardada, no la sobrescribe.
+    if (!sesionRestauradaRef.current) return;
+    try {
+      if (fase === 'config' || preguntas.length === 0) {
+        window.sessionStorage.removeItem(CLAVE_SESION);
+        return;
+      }
+      const sesion: SesionGuardada = {
+        version: 1,
+        fase,
+        modo,
+        preguntas,
+        indice,
+        respuestas,
+        finEn,
+        subareasSel,
+        cantidad,
+        minutos,
+      };
+      window.sessionStorage.setItem(CLAVE_SESION, JSON.stringify(sesion));
+    } catch {
+      // Sin almacenamiento disponible la sesión simplemente no se recupera.
+    }
+  }, [fase, modo, preguntas, indice, respuestas, finEn, subareasSel, cantidad, minutos]);
 
   useEffect(() => {
     if (!modoEnfoque) {
@@ -288,6 +386,18 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
       registrarRespuestaSR(preguntaActual.id, correcta);
     }
   }
+
+  function verLeccion(pregunta: Pregunta) {
+    setPanelLeccion({
+      leccionId: pregunta.leccionId,
+      subareaSlug: pregunta.subareaSlug,
+      texto: pregunta.enunciado,
+    });
+  }
+
+  const panel = panelLeccion && (
+    <PanelLeccion solicitud={panelLeccion} onClose={() => setPanelLeccion(null)} />
+  );
 
   function abrirEstudioError(pregunta: Pregunta) {
     setEstudioError({
@@ -653,11 +763,7 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
                   correcta={respuestaActual === p.respuestaCorrecta}
                   respuestaCorrecta={p.respuestaCorrecta}
                   explicacion={p.explicacion}
-                  hrefLeccion={
-                    p.leccionId
-                      ? `/subarea/${p.subareaSlug}/${p.leccionId}`
-                      : null
-                  }
+                  onVerLeccion={() => verLeccion(p)}
                   onAnotar={() => abrirEstudioError(p)}
                 />
               )}
@@ -704,6 +810,7 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
             onClose={() => setEstudioError(null)}
           />
         )}
+        {panel}
       </div>
     );
   }
@@ -802,15 +909,14 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
               )}
               {!esCorrecta && (
                 <div className="mt-4 flex flex-wrap gap-2">
-                  {p.leccionId && (
-                    <Link
-                      href={`/subarea/${p.subareaSlug}/${p.leccionId}`}
-                      className="btn btn-secondary"
-                    >
-                      <span aria-hidden="true">📖</span>
-                      Ver lección relacionada
-                    </Link>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => verLeccion(p)}
+                    className="btn btn-secondary"
+                  >
+                    <span aria-hidden="true">📖</span>
+                    Ver lección relacionada
+                  </button>
                   <button
                     type="button"
                     onClick={() => abrirEstudioError(p)}
@@ -846,6 +952,7 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
           onClose={() => setEstudioError(null)}
         />
       )}
+      {panel}
     </div>
   );
 }

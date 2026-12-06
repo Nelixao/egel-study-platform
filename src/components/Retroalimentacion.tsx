@@ -9,12 +9,15 @@ export function Retroalimentacion({
   respuestaCorrecta,
   explicacion,
   hrefLeccion,
+  onVerLeccion,
   onAnotar,
 }: {
   correcta: boolean;
   respuestaCorrecta: string;
   explicacion?: string | null;
   hrefLeccion?: string | null;
+  /** Si se indica, "Ver lección" abre el panel lateral en lugar de navegar */
+  onVerLeccion?: () => void;
   onAnotar?: () => void;
 }) {
   return (
@@ -57,9 +60,14 @@ export function Retroalimentacion({
         </p>
       )}
 
-      {(hrefLeccion || (!correcta && onAnotar)) && (
+      {(hrefLeccion || onVerLeccion || (!correcta && onAnotar)) && (
         <div className="mt-4 flex flex-wrap gap-2">
-          {hrefLeccion && (
+          {onVerLeccion ? (
+            <button type="button" onClick={onVerLeccion} className="btn btn-secondary">
+              <span aria-hidden="true">📖</span>
+              Ver lección relacionada
+            </button>
+          ) : hrefLeccion && (
             <Link href={hrefLeccion} className="btn btn-secondary">
               <span aria-hidden="true">📖</span>
               Ver lección relacionada

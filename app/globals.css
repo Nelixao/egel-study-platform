@@ -692,6 +692,36 @@ body {
   }
 }
 
+/* Panel lateral con una lección (simulador y flashcards) */
+.panel-leccion {
+  animation: panelEntrar 260ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.panel-leccion-fondo {
+  animation: achievementBackdropIn 200ms ease-out both;
+}
+@keyframes panelEntrar {
+  from {
+    transform: translateX(100%);
+  }
+}
+/* En el panel no hay espacio para que las tablas salgan del texto */
+.panel-leccion .lectura .lectura-tabla-ancha {
+  margin-inline: 0;
+}
+.panel-seccion-relacionada {
+  margin-inline: -0.75rem;
+  border-left: 3px solid var(--area-fill, var(--accent));
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  background-color: var(--surface);
+  padding: 0.25rem 0.75rem 0.75rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel-leccion,
+  .panel-leccion-fondo {
+    animation: none;
+  }
+}
+
 /* Índice de secciones de la lección */
 .indice-enlace {
   display: flex;

@@ -10,6 +10,7 @@ import EstudioErrorModal, {
 import PistaBoton from '@/components/PistaBoton';
 import OpcionRespuesta, { type EstadoOpcion } from '@/components/OpcionRespuesta';
 import { Retroalimentacion } from '@/components/Retroalimentacion';
+import PanelLeccion, { type SolicitudLeccion } from '@/components/leccion/PanelLeccion';
 
 type Pregunta = EstudioErrorPregunta & {
   id: number;
@@ -42,6 +43,7 @@ export default function Flashcards({
     pregunta: EstudioErrorPregunta;
     leccion: EstudioErrorLeccion;
   } | null>(null);
+  const [panelLeccion, setPanelLeccion] = useState<SolicitudLeccion | null>(null);
 
   const p = preguntas[indice];
   const total = preguntas.length;
@@ -173,10 +175,15 @@ export default function Flashcards({
             correcta={esCorrecta}
             respuestaCorrecta={p.respuestaCorrecta}
             explicacion={p.explicacion}
-            hrefLeccion={
-              p.leccionId && slugActual
-                ? `/subarea/${slugActual}/${p.leccionId}`
-                : null
+            onVerLeccion={
+              p.leccionId || slugActual
+                ? () =>
+                    setPanelLeccion({
+                      leccionId: p.leccionId ?? null,
+                      subareaSlug: slugActual ?? null,
+                      texto: p.enunciado,
+                    })
+                : undefined
             }
             onAnotar={() =>
               setEstudioError({
@@ -256,6 +263,9 @@ export default function Flashcards({
           leccion={estudioError.leccion}
           onClose={() => setEstudioError(null)}
         />
+      )}
+      {panelLeccion && (
+        <PanelLeccion solicitud={panelLeccion} onClose={() => setPanelLeccion(null)} />
       )}
     </div>
   );

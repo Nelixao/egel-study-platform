@@ -190,3 +190,72 @@ export function extraerResumen(markdown: string): ResumenInteractivo | null {
     despues: lineas.slice(fin).join('\n').trim(),
   };
 }
+
+const PALABRAS_VACIAS = new Set(
+  (
+    'que cual cuales como cuando donde quien para por con sin sobre entre desde hasta ' +
+    'los las del una uno unos unas este esta estos estas ese esa eso esto son ser es ' +
+    'hay tiene tienen puede pueden debe deben mas menos muy sus su se lo le les al ' +
+    'pero sino tambien ya no si o y e u a de en el la un ante bajo segun tras cada ' +
+    'siguiente siguientes correcta correcto opcion afirmacion verdadera falsa respecto ' +
+    'caso tipo mejor principal ejemplo usa usar utiliza'
+  ).split(' ')
+);
+
+/** Raíz aproximada: los primeros 5 caracteres de la palabra normalizada. */
+function raices(texto: string): string[] {
+  return normalizarTexto(texto)
+    .split(' ')
+    .filter((palabra) => palabra.length >= 3 && !PALABRAS_VACIAS.has(palabra))
+    .map((palabra) => palabra.slice(0, 5));
+}
+
+/**
+ * Sección ## más relacionada con un texto (el enunciado de una pregunta).
+ * Puntúa las coincidencias de palabras clave con el título de cada sección;
+ * si ningún título coincide, usa el cuerpo de la sección como desempate.
+ * Devuelve null si no hay ninguna coincidencia.
+ */
+export function seccionMasRelacionada(secciones: Seccion[], texto: string): Seccion | null {
+  const claves = new Set(raices(texto));
+  if (claves.size === 0) return null;
+
+  const contar = (contenido: string) =>
+    new Set(raices(contenido).filter((raiz) => claves.has(raiz))).size;
+
+  const conTitulo = secciones.filter((seccion) => seccion.titulo !== null);
+  let mejor: Seccion | null = null;
+  let mejorPuntaje = 0;
+  for (const seccion of conTitulo) {
+    const puntaje = contar(seccion.titulo ?? '');
+    if (puntaje > mejorPuntaje) {
+      mejor = seccion;
+      mejorPuntaje = puntaje;
+    }
+  }
+  if (mejor) return mejor;
+
+  for (const seccion of conTitulo) {
+    const puntaje = contar(seccion.markdown);
+    if (puntaje > mejorPuntaje) {
+      mejor = seccion;
+      mejorPuntaje = puntaje;
+    }
+  }
+  return mejorPuntaje >= 2 ? mejor : null;
+}
+
+/**
+ * Qué tan relacionada está una lección con un texto: coincidencias de
+ * palabras clave con su título y los títulos ## (peso 3) y con el cuerpo.
+ */
+export function puntuarLeccion(titulo: string, contenido: string, texto: string): number {
+  const claves = new Set(raices(texto));
+  if (claves.size === 0) return 0;
+  const coincidencias = (fragmento: string) =>
+    new Set(raices(fragmento).filter((raiz) => claves.has(raiz))).size;
+  const titulos = dividirEnSecciones(contenido)
+    .map((seccion) => seccion.titulo ?? '')
+    .join(' ');
+  return coincidencias(`${titulo} ${titulos}`) * 3 + coincidencias(contenido);
+}
