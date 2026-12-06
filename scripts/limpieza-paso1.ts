@@ -51,8 +51,14 @@ const MOVIMIENTOS: { desde: string; hacia: string; ids: number[]; motivo: string
   {
     desde: 'circuitos',
     hacia: 'programacion',
-    ids: [75, 76, 77, 78, 79, 80, 82, 83, 84, 85, 86, 87, 88, 89],
-    motivo: 'Sistemas operativos (núcleo, llamadas al sistema, arranque, memoria virtual)',
+    ids: [75, 76, 78, 79, 80, 83, 84, 85, 86, 87, 88, 89],
+    motivo: 'Sistemas operativos (núcleo, llamadas al sistema, arranque)',
+  },
+  {
+    desde: 'circuitos',
+    hacia: 'arquitectura',
+    ids: [77, 82],
+    motivo: 'Memoria virtual y paginación (jerarquía de memoria)',
   },
   {
     desde: 'circuitos',
