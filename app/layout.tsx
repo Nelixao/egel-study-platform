@@ -45,7 +45,7 @@ export default async function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
       </head>
-      <body className="flex min-h-screen flex-col overflow-x-hidden bg-canvas font-sans text-ink">
+      <body className="flex min-h-screen flex-col overflow-x-clip bg-canvas font-sans text-ink">
         <Navbar isAuthenticated={Boolean(session?.user)} />
         <div className="flex-1">{children}</div>
         <ConditionalFooter>
