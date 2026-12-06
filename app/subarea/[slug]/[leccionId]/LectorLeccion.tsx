@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { isValidElement, useEffect, useRef, useState, type ReactNode } from 'react';
+import { isValidElement, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Lightbulb, Sparkles, type LucideIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import ReactMarkdown, { type Components } from 'react-markdown';
@@ -12,6 +12,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
 import { estiloDeSubarea } from '@/lib/area-estilo';
+import { quitarTituloDuplicado } from './secciones';
 
 type LectorLeccionProps = {
   slug: string;
@@ -66,6 +67,22 @@ const DESTACADOS: { patron: RegExp; tipo: TipoDestacado }[] = [
     },
   },
 ];
+
+/** Número de columnas de una tabla (nodo hast de react-markdown). */
+type NodoHast = { type?: string; tagName?: string; children?: NodoHast[] };
+function contarColumnas(nodo: NodoHast | undefined): number {
+  if (!nodo) return 0;
+  if (nodo.tagName === 'tr') {
+    return (nodo.children ?? []).filter(
+      (hijo) => hijo.tagName === 'th' || hijo.tagName === 'td'
+    ).length;
+  }
+  for (const hijo of nodo.children ?? []) {
+    const columnas = contarColumnas(hijo);
+    if (columnas > 0) return columnas;
+  }
+  return 0;
+}
 
 function detectarDestacado(children: ReactNode): TipoDestacado | null {
   const texto = textoPlano(children);
@@ -172,11 +189,20 @@ const componentesMarkdown: Components = {
       {children}
     </blockquote>
   ),
-  table: ({ children }) => (
-    <div className="lectura-tabla">
-      <table>{children}</table>
-    </div>
-  ),
+  table: ({ node, children }) => {
+    // Las tablas de 4 o más columnas pueden salir del ancho del texto en escritorio.
+    const ancha = contarColumnas(node as NodoHast | undefined) >= 4;
+    return (
+      <div
+        className={`lectura-tabla ${ancha ? 'lectura-tabla-ancha' : ''}`}
+        tabIndex={0}
+        role="region"
+        aria-label="Tabla (desplázala horizontalmente si no cabe)"
+      >
+        <table>{children}</table>
+      </div>
+    );
+  },
   img: (props) => (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -210,6 +236,10 @@ export default function LectorLeccion({
   const lecturaCompletada = progresoLectura >= 100;
   const rutaIndice = `/subarea/${encodeURIComponent(slug)}`;
   const estiloArea = estiloDeSubarea(slug);
+  const contenidoVisible = useMemo(
+    () => quitarTituloDuplicado(contenido, titulo),
+    [contenido, titulo]
+  );
 
   useEffect(() => {
     const frameId = window.requestAnimationFrame(() => {
@@ -542,7 +572,7 @@ export default function LectorLeccion({
               remarkPlugins={[remarkGfm, remarkMath]}
               rehypePlugins={[rehypeKatex]}
             >
-              {contenido}
+              {contenidoVisible}
             </ReactMarkdown>
           </div>
         </article>
