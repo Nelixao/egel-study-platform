@@ -596,6 +596,102 @@ body {
   border-style: dashed;
 }
 
+/* Tarjetas del resumen que se voltean */
+.tarjeta-volteo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  perspective: 1200px;
+  border-radius: var(--radius-card);
+  text-align: left;
+  transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.tarjeta-volteo:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.tarjeta-volteo-interior {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tarjeta-volteo[aria-pressed='true'] .tarjeta-volteo-interior {
+  transform: rotateY(180deg);
+}
+.tarjeta-cara {
+  grid-area: 1 / 1;
+  display: flex;
+  min-height: 9rem;
+  flex-direction: column;
+  gap: 0.625rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 1.125rem 1.25rem;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.tarjeta-frente {
+  background-color: var(--area-soft, var(--accent-soft));
+}
+.tarjeta-reverso {
+  transform: rotateY(180deg);
+  border-left: 4px solid var(--area-fill, var(--accent));
+  background-color: var(--surface);
+}
+.tarjeta-numero {
+  display: grid;
+  height: 1.75rem;
+  width: 1.75rem;
+  place-items: center;
+  border-radius: 9999px;
+  background-color: var(--surface);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--area, var(--accent-ink));
+}
+.tarjeta-reverso .tarjeta-numero {
+  background-color: var(--area-soft, var(--accent-soft));
+}
+.tarjeta-frente-texto {
+  flex: 1;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.tarjeta-reverso-texto {
+  flex: 1;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.tarjeta-pista {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta-volteo:hover {
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Sin giro: se muestra una cara u otra al instante */
+  .tarjeta-volteo,
+  .tarjeta-volteo:hover,
+  .tarjeta-volteo-interior,
+  .tarjeta-volteo[aria-pressed='true'] .tarjeta-volteo-interior,
+  .tarjeta-reverso {
+    transform: none;
+    transition: none;
+  }
+  .tarjeta-volteo[aria-pressed='true'] .tarjeta-frente,
+  .tarjeta-volteo[aria-pressed='false'] .tarjeta-reverso {
+    visibility: hidden;
+  }
+}
+
 /* Índice de secciones de la lección */
 .indice-enlace {
   display: flex;

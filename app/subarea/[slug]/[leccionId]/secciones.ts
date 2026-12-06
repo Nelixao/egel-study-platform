@@ -99,3 +99,94 @@ export function dividirEnSecciones(markdown: string): Seccion[] {
 export function nombreDeSeccion(seccion: Seccion): string {
   return seccion.titulo ?? 'Introducción';
 }
+
+export type PuntoResumen = {
+  /** Markdown del frente: solo lo que va en negritas */
+  frente: string;
+  /** Markdown del punto completo */
+  completo: string;
+};
+
+export type ResumenInteractivo = {
+  /** Markdown antes de la lista (incluye el encabezado ##) */
+  antes: string;
+  puntos: PuntoResumen[];
+  /** Markdown después de la lista */
+  despues: string;
+};
+
+/** ¿El título de la sección empieza con "Resumen"? (admite "6. Resumen…") */
+export function esTituloResumen(titulo: string | null): boolean {
+  return titulo !== null && /^(\d+[.)]\s*)?resumen\b/i.test(titulo.trim());
+}
+
+const SEPARADORES_FRENTE = [' = ', ' → ', ': ', '; ', ' ('];
+
+/**
+ * Frente de la tarjeta: el texto en negritas del punto. Si todo el punto
+ * está en negritas, usa solo la primera parte (hasta "=", "→", ":", ";" o
+ * "(") para que al voltear haya algo más que leer.
+ */
+function frenteDePunto(punto: string): string {
+  const negritas = [...punto.matchAll(/\*\*(.+?)\*\*|__(.+?)__/g)].map(
+    (coincidencia) => (coincidencia[1] ?? coincidencia[2]).trim()
+  );
+  if (negritas.length === 0) {
+    const primeraFrase = /^(.+?[.:;])(\s|$)/.exec(punto)?.[1] ?? punto;
+    return primeraFrase.replace(/[:;]$/, '');
+  }
+  const frente = negritas.join(' … ').replace(/:$/, '');
+  if (normalizarTexto(frente) !== normalizarTexto(punto)) return frente;
+
+  const cortes = SEPARADORES_FRENTE.map((separador) => frente.indexOf(separador)).filter(
+    (indice) => indice >= 3
+  );
+  if (cortes.length === 0) return frente;
+  return `${frente.slice(0, Math.min(...cortes)).trim()}…`;
+}
+
+/**
+ * Separa la primera lista numerada de una sección de resumen en puntos.
+ * Devuelve null si la sección no tiene lista numerada.
+ */
+export function extraerResumen(markdown: string): ResumenInteractivo | null {
+  const lineas = markdown.split(/\r?\n/);
+  const inicioPunto = /^\s{0,3}\d+[.)]\s+(.*)$/;
+  const primera = lineas.findIndex((linea) => inicioPunto.test(linea));
+  if (primera < 0) return null;
+
+  const puntos: string[] = [];
+  let fin = primera;
+  for (let i = primera; i < lineas.length; i++) {
+    const linea = lineas[i];
+    const coincidencia = inicioPunto.exec(linea);
+    if (coincidencia) {
+      puntos.push(coincidencia[1]);
+      fin = i + 1;
+      continue;
+    }
+    if (linea.trim() === '') {
+      // Una línea en blanco solo continúa la lista si sigue otro punto o una
+      // línea con sangría.
+      const siguiente = lineas.slice(i + 1).find((l) => l.trim() !== '');
+      if (siguiente && (inicioPunto.test(siguiente) || /^\s{2,}\S/.test(siguiente))) continue;
+      break;
+    }
+    if (/^\s{2,}\S/.test(linea) || !/^\s*([-*+>#|]|\d+[.)])/.test(linea)) {
+      // Continuación del punto anterior (con o sin sangría).
+      puntos[puntos.length - 1] += ` ${linea.trim()}`;
+      fin = i + 1;
+      continue;
+    }
+    break;
+  }
+
+  return {
+    antes: lineas.slice(0, primera).join('\n').trim(),
+    puntos: puntos.map((punto) => ({
+      frente: frenteDePunto(punto.trim()),
+      completo: punto.trim(),
+    })),
+    despues: lineas.slice(fin).join('\n').trim(),
+  };
+}
