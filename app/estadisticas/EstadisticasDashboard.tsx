@@ -85,6 +85,31 @@ function obtenerColorPrecision(precision: number) {
   };
 }
 
+/** Días de calendario (hoy incluido) que cuentan como intentos recientes. */
+const DIAS_RECIENTES = 3;
+
+/** Aciertos y total por subárea de los intentos de los últimos días. */
+function calcularRecientes(intentos: Intento[]) {
+  const desde = desplazarDia(obtenerClaveDia(new Date()), -(DIAS_RECIENTES - 1));
+  const porSlug = new Map<string, { correctas: number; total: number }>();
+  for (const intento of intentos) {
+    const fecha = new Date(intento.fecha);
+    if (Number.isNaN(fecha.getTime()) || obtenerClaveDia(fecha) < desde) continue;
+    const resultado = porSlug.get(intento.subareaSlug) ?? { correctas: 0, total: 0 };
+    resultado.total += 1;
+    if (intento.correcta) resultado.correctas += 1;
+    porSlug.set(intento.subareaSlug, resultado);
+  }
+  return porSlug;
+}
+
+/** Orden ascendente con los valores nulos al final. */
+function compararNulosAlFinal(a: number | null, b: number | null) {
+  if (a === null) return b === null ? 0 : 1;
+  if (b === null) return -1;
+  return a - b;
+}
+
 function calcularActividad(intentos: Intento[]): ActividadDiaria[] {
   const hoy = obtenerClaveDia(new Date());
   const totalesPorDia = new Map<string, number>();
@@ -143,6 +168,7 @@ export default function EstadisticasDashboard({
         resultado,
       ])
     );
+    const recientesPorSlug = calcularRecientes(intentosActuales);
     const porSubarea = subareas
       .map((subarea) => {
         const resultado = porSlug.get(subarea.slug);
@@ -150,6 +176,10 @@ export default function EstadisticasDashboard({
         const aciertos = resultado?.correctas ?? 0;
         const precision =
           totalSubarea > 0 ? Math.round((aciertos / totalSubarea) * 100) : null;
+        const reciente = recientesPorSlug.get(subarea.slug);
+        const precisionReciente = reciente
+          ? Math.round((reciente.correctas / reciente.total) * 100)
+          : null;
 
         return {
           ...subarea,
@@ -157,13 +187,18 @@ export default function EstadisticasDashboard({
           fallos: totalSubarea - aciertos,
           total: totalSubarea,
           precision,
+          precisionReciente,
+          totalReciente: reciente?.total ?? 0,
         };
       })
-      .sort((a, b) => {
-        if (a.precision === null) return b.precision === null ? a.nombre.localeCompare(b.nombre) : 1;
-        if (b.precision === null) return -1;
-        return a.precision - b.precision || a.nombre.localeCompare(b.nombre);
-      });
+      // Por precisión reciente (menor primero); sin intentos recientes, por la
+      // histórica; sin ningún intento, al final.
+      .sort(
+        (a, b) =>
+          compararNulosAlFinal(a.precisionReciente, b.precisionReciente) ||
+          compararNulosAlFinal(a.precision, b.precision) ||
+          a.nombre.localeCompare(b.nombre, 'es')
+      );
 
     const intentosPorPregunta = new Map<
       number,
@@ -334,19 +369,23 @@ export default function EstadisticasDashboard({
                 Puntos débiles por subárea
               </h2>
               <p className="mt-1 text-sm text-ink-muted">
-                Ordenadas de menor a mayor precisión. Sin intentos se muestran al final.
+                Ordenadas de menor a mayor precisión en los últimos {DIAS_RECIENTES} días
+                (hoy incluido). La flecha compara la precisión reciente con la histórica.
               </p>
             </div>
             <div className="-mx-5 overflow-x-auto sm:mx-0">
-              <table className="w-full min-w-[690px] border-collapse text-left">
+              <table className="w-full min-w-[640px] border-collapse text-left">
                 <thead>
                   <tr className="border-b border-line text-xs uppercase tracking-wide text-ink-subtle">
-                    <th scope="col" className="px-5 py-3 font-semibold sm:px-3">Subárea</th>
-                    <th scope="col" className="px-3 py-3 text-right font-semibold">Aciertos</th>
-                    <th scope="col" className="px-3 py-3 text-right font-semibold">Fallos</th>
-                    <th scope="col" className="px-3 py-3 text-right font-semibold">Intentos</th>
-                    <th scope="col" className="px-3 py-3 text-right font-semibold">Precisión</th>
-                    <th scope="col" className="px-5 py-3 text-right font-semibold sm:px-3">Acción</th>
+                    <th scope="col" className="px-5 py-3 font-semibold sm:px-2">Subárea</th>
+                    <th scope="col" className="px-2 py-3 text-right font-semibold">Aciertos</th>
+                    <th scope="col" className="px-2 py-3 text-right font-semibold">Fallos</th>
+                    <th scope="col" className="px-2 py-3 text-right font-semibold">Intentos</th>
+                    <th scope="col" className="px-2 py-3 text-right font-semibold">Histórica</th>
+                    <th scope="col" className="px-2 py-3 text-right font-semibold">
+                      Últimos {DIAS_RECIENTES} días
+                    </th>
+                    <th scope="col" className="px-5 py-3 text-right font-semibold sm:px-2">Acción</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line">
@@ -360,25 +399,48 @@ export default function EstadisticasDashboard({
 
                     return (
                       <tr key={subarea.id} className="transition-colors hover:bg-surface-muted">
-                        <th scope="row" className="px-5 py-4 font-medium sm:px-3">
+                        <th scope="row" className="px-5 py-4 font-medium sm:px-2">
                           <span className="block text-sm text-ink">{subarea.nombre}</span>
                           <span className="mt-1 block text-xs text-ink-subtle">
                             {color?.etiqueta ?? 'Aún sin practicar'}
                           </span>
                         </th>
-                        <td className="px-3 py-4 text-right text-sm tabular-nums text-success">
+                        <td className="px-2 py-4 text-right text-sm tabular-nums text-success">
                           {subarea.aciertos}
                         </td>
-                        <td className="px-3 py-4 text-right text-sm tabular-nums text-danger">
+                        <td className="px-2 py-4 text-right text-sm tabular-nums text-danger">
                           {subarea.fallos}
                         </td>
-                        <td className="px-3 py-4 text-right text-sm tabular-nums text-ink-muted">
+                        <td className="px-2 py-4 text-right text-sm tabular-nums text-ink-muted">
                           {subarea.total}
                         </td>
-                        <td className={`px-3 py-4 text-right text-sm font-semibold tabular-nums ${color?.texto ?? 'text-ink-subtle'}`}>
+                        <td className={`px-2 py-4 text-right text-sm font-semibold tabular-nums ${color?.texto ?? 'text-ink-subtle'}`}>
                           {subarea.precision === null ? '—' : `${subarea.precision}%`}
                         </td>
-                        <td className="px-5 py-4 text-right sm:px-3">
+                        <td className="px-2 py-4 text-right text-sm tabular-nums">
+                          {subarea.precisionReciente === null || subarea.precision === null ? (
+                            <span className="text-ink-subtle">—</span>
+                          ) : (
+                            <span className="inline-flex flex-col items-end">
+                              <span className="inline-flex items-center gap-1.5">
+                                <span
+                                  className={`font-semibold ${obtenerColorPrecision(subarea.precisionReciente).texto}`}
+                                >
+                                  {subarea.precisionReciente}%
+                                </span>
+                                <Tendencia
+                                  reciente={subarea.precisionReciente}
+                                  historica={subarea.precision}
+                                />
+                              </span>
+                              <span className="mt-0.5 text-xs font-normal text-ink-subtle">
+                                {subarea.totalReciente}{' '}
+                                {subarea.totalReciente === 1 ? 'intento' : 'intentos'}
+                              </span>
+                            </span>
+                          )}
+                        </td>
+                        <td className="px-5 py-4 text-right sm:px-2">
                           {esDebil ? (
                             <Link
                               href="/simulador"
@@ -495,5 +557,31 @@ export default function EstadisticasDashboard({
         </section>
       </div>
     </main>
+  );
+}
+
+/** Flecha que compara la precisión reciente con la histórica. */
+function Tendencia({ reciente, historica }: { reciente: number; historica: number }) {
+  const diferencia = reciente - historica;
+  if (diferencia === 0) {
+    return (
+      <span className="w-3 text-ink-subtle" title="Igual que tu precisión histórica">
+        <span aria-hidden="true">=</span>
+        <span className="sr-only">igual que la histórica</span>
+      </span>
+    );
+  }
+  const sube = diferencia > 0;
+  const descripcion = `${sube ? 'Sube' : 'Baja'} ${Math.abs(diferencia)} ${
+    Math.abs(diferencia) === 1 ? 'punto' : 'puntos'
+  } respecto a la histórica`;
+  return (
+    <span
+      className={`w-3 font-semibold ${sube ? 'text-success' : 'text-danger'}`}
+      title={descripcion}
+    >
+      <span aria-hidden="true">{sube ? '↑' : '↓'}</span>
+      <span className="sr-only">{descripcion}</span>
+    </span>
   );
 }
