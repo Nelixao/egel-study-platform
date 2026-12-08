@@ -1,11 +1,13 @@
 export function guardarPracticaPendiente(
   subareas: number[],
-  iniciar = true
+  iniciar = true,
+  /** Si se indica, practica solo estas preguntas (p. ej. las de un tema) */
+  preguntas?: number[]
 ): void {
   try {
     window.localStorage.setItem(
       'practica-pendiente',
-      JSON.stringify({ subareas, iniciar })
+      JSON.stringify(preguntas ? { subareas, iniciar, preguntas } : { subareas, iniciar })
     );
   } catch {
     // Si localStorage no está disponible o está lleno, el simulador

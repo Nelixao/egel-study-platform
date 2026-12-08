@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback, useId } from 'react';
 import Link from 'next/link';
-import { obtenerPreguntasAleatorias } from '@/app/actions/simulador';
+import { obtenerPreguntasAleatorias, obtenerPreguntasPorIds } from '@/app/actions/simulador';
 import { guardarIntento } from '@/lib/progreso';
 import { registrarRespuestaSR } from '@/lib/repaso-espaciado';
 import LogroModal from '@/components/LogroModal';
@@ -152,17 +152,21 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
   }, [estructura, modo]);
 
   const iniciar = useCallback(
-    async (modoElegido: Modo, subareasElegidas: number[] = subareasSel) => {
+    async (
+      modoElegido: Modo,
+      subareasElegidas: number[] = subareasSel,
+      /** Practicar solo estas preguntas (las de un tema del temario) */
+      preguntaIds?: number[]
+    ) => {
       setError(null);
-      if (subareasElegidas.length === 0) {
+      if (!preguntaIds && subareasElegidas.length === 0) {
         setError('Selecciona al menos una subárea');
         return;
       }
 
-      const resultado = await obtenerPreguntasAleatorias(
-        subareasElegidas,
-        cantidad
-      );
+      const resultado = preguntaIds
+        ? await obtenerPreguntasPorIds(preguntaIds)
+        : await obtenerPreguntasAleatorias(subareasElegidas, cantidad);
 
       if ('error' in resultado) {
         setError(resultado.error ?? null);
@@ -254,6 +258,20 @@ export default function SimuladorForm({ estructura }: { estructura: Seccion[] })
           )
         )
       );
+      const preguntasSolicitadas =
+        'preguntas' in practicaPendiente && Array.isArray(practicaPendiente.preguntas)
+          ? practicaPendiente.preguntas.filter(
+              (id): id is number => typeof id === 'number' && Number.isSafeInteger(id) && id > 0
+            )
+          : [];
+      if (preguntasSolicitadas.length > 0) {
+        if (practicaPendiente.iniciar && !inicioAutomaticoRef.current) {
+          inicioAutomaticoRef.current = true;
+          await iniciar('practica', [], preguntasSolicitadas);
+        }
+        return;
+      }
+
       const subareasSolicitadas = [
         ...new Set(
           practicaPendiente.subareas.filter(
