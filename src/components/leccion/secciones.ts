@@ -203,7 +203,7 @@ const PALABRAS_VACIAS = new Set(
 );
 
 /** Raíz aproximada: los primeros 5 caracteres de la palabra normalizada. */
-function raices(texto: string): string[] {
+export function raices(texto: string): string[] {
   return normalizarTexto(texto)
     .split(' ')
     .filter((palabra) => palabra.length >= 3 && !PALABRAS_VACIAS.has(palabra))
