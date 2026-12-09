@@ -12,6 +12,7 @@ const studyLinks = [
   { href: '/simulador', label: 'Practicar' },
   { href: '/juegos', label: 'Juegos' },
   { href: '/temario', label: 'Temario' },
+  { href: '/repaso-final', label: 'Repaso final' },
   { href: '/estadisticas', label: 'Estadísticas' },
 ];
 
